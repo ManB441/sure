@@ -369,6 +369,8 @@ Rails.application.routes.draw do
   patch "dashboard/preferences", to: "pages#update_preferences"
   patch "dashboard/sections/:section_key/hidden", to: "pages#update_section_hidden", as: :dashboard_section_hidden
 
+  resource :zakat, only: :show, controller: "zakats"
+
   resource :current_session, only: %i[update]
 
   resource :registration, only: %i[new create]
