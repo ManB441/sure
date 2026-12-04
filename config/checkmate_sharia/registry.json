@@ -1,0 +1,4739 @@
+{
+  "schema_version": 2,
+  "status": "draft_not_executable",
+  "sources": {
+    "MA": {
+      "institution": "Muslim Aid",
+      "url": "https://www.muslimaid.org/what-we-do/religious-dues/zakah-guide-summary/",
+      "section": "Approach and Zakat Calculator",
+      "verification": "search_excerpt_confirmed_weights_full_page_unavailable_2026-12-04"
+    },
+    "ZC": {
+      "institution": "Zaytuna College",
+      "url": "https://zakatcalculator.zaytuna.edu/",
+      "section": "Nisab Standard, Madhab, Assets and Liabilities",
+      "verification": "page_rechecked_2026-12-04"
+    },
+    "IR": {
+      "institution": "Islamic Relief UK",
+      "url": "https://www.islamic-relief.org.uk/giving/islamic-giving/zakat/zakat-calculator/",
+      "section": "Nisab, calculation, cash, debts",
+      "verification": "page_rechecked_2026-12-04"
+    },
+    "IR-PROPERTY": {
+      "institution": "Islamic Relief UK",
+      "url": "https://www.islamic-relief.org.uk/giving/islamic-giving/zakat/zakat-on-property/",
+      "section": "Asset-specific guidance",
+      "verification": "page_rechecked_2026-12-04"
+    },
+    "IR-JEWELRY": {
+      "institution": "Islamic Relief UK",
+      "url": "https://www.islamic-relief.org.uk/giving/islamic-giving/zakat/zakat-on-jewellery/",
+      "section": "Asset-specific guidance",
+      "verification": "page_rechecked_2026-12-04"
+    },
+    "IR-INVESTMENT": {
+      "institution": "Islamic Relief UK",
+      "url": "https://www.islamic-relief.org.uk/giving/islamic-giving/zakat/zakat-and-investment/",
+      "section": "Asset-specific guidance",
+      "verification": "page_rechecked_2026-12-04"
+    },
+    "IR-CRYPTO": {
+      "institution": "Islamic Relief UK",
+      "url": "https://www.islamic-relief.org.uk/giving/islamic-giving/zakat/zakat-and-cryptocurrency/",
+      "section": "Asset-specific guidance",
+      "verification": "page_rechecked_2026-12-04"
+    },
+    "IR-PENSION": {
+      "institution": "Islamic Relief UK",
+      "url": "https://www.islamic-relief.org.uk/giving/islamic-giving/zakat/zakat-and-pensions/",
+      "section": "Asset-specific guidance",
+      "verification": "page_reviewed"
+    },
+    "MA-CALC": {
+      "institution": "Muslim Aid",
+      "url": "https://www.muslimaid.org/zakat-calculator/",
+      "section": "Assets, liabilities, Nisab, rate and anniversary",
+      "verification": "page_checked_2026-12-04"
+    }
+  },
+  "rules": [
+    {
+      "rule_id": "R01",
+      "version": 1,
+      "category": "nisab",
+      "source_ids": [
+        "MA",
+        "ZC",
+        "IR",
+        "MA-CALC"
+      ],
+      "required_inputs": [
+        "metal_standard",
+        "valuation_date",
+        "dated_metal_price",
+        "currency"
+      ],
+      "calculation_method": "dynamic_nisab",
+      "review_status": "draft",
+      "executable": false,
+      "kind": "religious_candidate",
+      "parameters": {
+        "ZC": {
+          "gold_grams": "85",
+          "silver_grams": "595",
+          "approximate": true
+        },
+        "MA": {
+          "gold_grams": "87.48",
+          "silver_grams": "612.36"
+        },
+        "IR": {
+          "gold_grams": "87.48",
+          "silver_grams": "612.36"
+        }
+      },
+      "explanation_en": "Nisab threshold is derived from the selected metal weight and dated price.",
+      "keywords_ar": [
+        "النصاب",
+        "نصاب الذهب",
+        "نصاب الفضة",
+        "وزن الذهب",
+        "وزن الفضة",
+        "سعر المعدن",
+        "تاريخ التقييم"
+      ],
+      "keywords_en": [
+        "nisab",
+        "threshold",
+        "gold",
+        "silver",
+        "grams",
+        "dated metal price",
+        "valuation date",
+        "zakat threshold"
+      ],
+      "evidence": [
+        {
+          "source_id": "MA",
+          "summary": "87.48 g gold; 612.36 g silver.",
+          "verification_status": "excerpt_only"
+        },
+        {
+          "source_id": "ZC",
+          "summary": "Approximately 85 g gold or 595 g silver; selectable standard.",
+          "verification_status": "page_checked"
+        },
+        {
+          "source_id": "IR",
+          "summary": "87.48 g gold or 612.36 g silver.",
+          "verification_status": "page_checked"
+        },
+        {
+          "source_id": "MA-CALC",
+          "summary": "Gold 87.48 g and silver 612.36 g.",
+          "verification_status": "page_checked"
+        }
+      ],
+      "comparison_status": "disputed_parameters",
+      "comparison_summary": "MA and IR use 87.48/612.36 g; ZC uses approximately 85/595 g. No averaging."
+    },
+    {
+      "rule_id": "R02",
+      "version": 1,
+      "category": "hawl",
+      "source_ids": [
+        "MA",
+        "ZC",
+        "IR",
+        "MA-CALC"
+      ],
+      "required_inputs": [
+        "hawl_start",
+        "hawl_end",
+        "historical_coverage",
+        "dated_balances",
+        "dated_nisab"
+      ],
+      "calculation_method": "policy_hawl",
+      "review_status": "draft",
+      "executable": false,
+      "kind": "religious_candidate",
+      "explanation_en": "Hawl evaluation is policy-specific.",
+      "keywords_ar": [
+        "الحول",
+        "السنة الهجرية",
+        "العام القمري",
+        "ذكرى الزكاة",
+        "استمرار النصاب",
+        "انقطاع الحول",
+        "المال الجديد"
+      ],
+      "keywords_en": [
+        "hawl",
+        "lunar year",
+        "Hijri year",
+        "anniversary",
+        "maintained nisab",
+        "threshold test",
+        "historical balance",
+        "depletion",
+        "reset",
+        "new wealth"
+      ],
+      "evidence": [
+        {
+          "source_id": "MA",
+          "summary": "Calculator describes assets held over a lunar year.",
+          "verification_status": "excerpt_only"
+        },
+        {
+          "source_id": "ZC",
+          "summary": "Hanafi endpoint exception to the maintained-threshold requirement; full exceptions need review.",
+          "verification_status": "page_checked"
+        },
+        {
+          "source_id": "IR",
+          "summary": "Describes a Hijri year after attaining the threshold.",
+          "verification_status": "page_checked"
+        },
+        {
+          "source_id": "MA-CALC",
+          "summary": "Describes a lunar year after reaching the threshold.",
+          "verification_status": "page_checked"
+        }
+      ],
+      "comparison_status": "disputed_conditions",
+      "comparison_summary": "ZC describes endpoint exception and maintained threshold; MA and IR describe lunar-year threshold. Reset and new wealth need review."
+    },
+    {
+      "rule_id": "R03",
+      "version": 1,
+      "category": "cash",
+      "source_ids": [
+        "MA",
+        "ZC",
+        "IR",
+        "MA-CALC"
+      ],
+      "required_inputs": [
+        "owned_cash",
+        "currency",
+        "ownership"
+      ],
+      "calculation_method": "include_eligible_cash",
+      "review_status": "draft",
+      "executable": false,
+      "kind": "religious_candidate",
+      "explanation_en": "Owned cash and savings are assessment candidates.",
+      "keywords_ar": [
+        "النقد",
+        "الرصيد البنكي",
+        "الحساب البنكي",
+        "المدخرات",
+        "الودائع",
+        "المال المملوك"
+      ],
+      "keywords_en": [
+        "cash",
+        "bank balance",
+        "savings",
+        "deposit",
+        "owned cash",
+        "eligible cash",
+        "account balance"
+      ],
+      "evidence": [
+        {
+          "source_id": "MA",
+          "summary": "Cash in bank, on hand and earmarked savings are listed.",
+          "verification_status": "excerpt_only"
+        },
+        {
+          "source_id": "ZC",
+          "summary": "Includes cash and banking balances, including business accounts.",
+          "verification_status": "page_checked"
+        },
+        {
+          "source_id": "IR",
+          "summary": "Cash is assessed alongside other eligible wealth.",
+          "verification_status": "page_checked"
+        },
+        {
+          "source_id": "MA-CALC",
+          "summary": "Includes cash and bank savings.",
+          "verification_status": "page_checked"
+        }
+      ],
+      "comparison_status": "shared_principle",
+      "comparison_summary": "All three identify cash and bank savings as relevant; ownership, aggregation and Hawl still apply."
+    },
+    {
+      "rule_id": "R04",
+      "version": 1,
+      "category": "liabilities",
+      "source_ids": [
+        "MA",
+        "ZC",
+        "IR",
+        "MA-CALC"
+      ],
+      "required_inputs": [
+        "liability_status"
+      ],
+      "calculation_method": "block_if_unresolved",
+      "review_status": "draft",
+      "executable": false,
+      "kind": "religious_candidate",
+      "explanation_en": "Debt deductions require policy-specific timing and eligibility.",
+      "keywords_ar": [
+        "الالتزامات",
+        "الديون",
+        "سداد الدين",
+        "أصل الدين",
+        "تاريخ الاستحقاق",
+        "بطاقة ائتمان",
+        "قرض"
+      ],
+      "keywords_en": [
+        "liability",
+        "debt",
+        "repayment",
+        "principal",
+        "due date",
+        "credit card",
+        "loan",
+        "debt deduction"
+      ],
+      "evidence": [
+        {
+          "source_id": "MA",
+          "summary": "Calculator lists borrowing, credit purchases and immediately due expenses.",
+          "verification_status": "excerpt_only"
+        },
+        {
+          "source_id": "ZC",
+          "summary": "Limits the input to debts intended to be repaid at Zakat payment.",
+          "verification_status": "page_checked"
+        },
+        {
+          "source_id": "IR",
+          "summary": "Discusses eligible upcoming principal and overdue payments; mortgage/student loan wording is narrower. Interest excluded from deductions.",
+          "verification_status": "page_checked"
+        },
+        {
+          "source_id": "MA-CALC",
+          "summary": "Lists borrowing, credit purchases and due expenses; detailed deduction conditions unresolved.",
+          "verification_status": "page_checked"
+        }
+      ],
+      "comparison_status": "disputed_conditions",
+      "comparison_summary": "MA lists debts and due expenses; ZC limits debt input to intended payment; IR has short-term liability guidance. No universal deduction."
+    },
+    {
+      "rule_id": "R05",
+      "version": 1,
+      "category": "rate",
+      "source_ids": [
+        "IR",
+        "MA-CALC"
+      ],
+      "required_inputs": [
+        "eligible_cash",
+        "hawl_status"
+      ],
+      "calculation_method": "cash_lunar_rate",
+      "review_status": "draft",
+      "executable": false,
+      "kind": "religious_candidate",
+      "parameters": {
+        "candidate_lunar_cash_rate": "0.025"
+      },
+      "explanation_en": "Candidate cash rate: 2.5% for a qualifying lunar-year assessment.",
+      "keywords_ar": [
+        "نسبة الزكاة",
+        "٢٫٥٪",
+        "٢.٥٪",
+        "المال المستحق للزكاة"
+      ],
+      "keywords_en": [
+        "zakat rate",
+        "2.5%",
+        "cash rate",
+        "lunar year",
+        "eligible wealth"
+      ],
+      "evidence": [
+        {
+          "source_id": "IR",
+          "summary": "Cash/net eligible wealth example uses 2.5%.",
+          "verification_status": "page_checked"
+        },
+        {
+          "source_id": "MA-CALC",
+          "summary": "States a 2.5% rate on qualifying wealth.",
+          "verification_status": "page_checked"
+        }
+      ],
+      "comparison_status": "partially_corroborated",
+      "comparison_summary": "MA and IR publish 2.5% for qualifying wealth; ZC visible page does not explicitly state rate."
+    },
+    {
+      "rule_id": "R06",
+      "version": 1,
+      "category": "ownership",
+      "source_ids": [],
+      "required_inputs": [
+        "ownership"
+      ],
+      "calculation_method": "require_confirmed",
+      "review_status": "draft",
+      "executable": false,
+      "kind": "engineering_safeguard",
+      "explanation_en": "Engineering safeguard: ascertain beneficial ownership; access permission alone is not ownership.",
+      "keywords_ar": [
+        "الملكية",
+        "الملكية الفعلية",
+        "ملكية مشتركة",
+        "نسبة الملكية",
+        "ملكية الغير",
+        "إمكانية التصرف"
+      ],
+      "keywords_en": [
+        "ownership",
+        "beneficial owner",
+        "joint ownership",
+        "ownership percentage",
+        "third party",
+        "trust",
+        "access permission"
+      ],
+      "evidence": [],
+      "comparison_status": "engineering_only",
+      "comparison_summary": "Verify beneficial ownership separately from access permissions."
+    },
+    {
+      "rule_id": "R07",
+      "version": 1,
+      "category": "external_assets",
+      "source_ids": [],
+      "required_inputs": [
+        "external_asset_status"
+      ],
+      "calculation_method": "require_complete_scope",
+      "review_status": "draft",
+      "executable": false,
+      "kind": "engineering_safeguard",
+      "explanation_en": "Engineering safeguard: ask about unrecorded relevant assets and obligations.",
+      "keywords_ar": [
+        "الأصول الخارجية",
+        "الأصول غير المسجلة",
+        "الأموال خارج التطبيق",
+        "اكتمال البيانات المالية"
+      ],
+      "keywords_en": [
+        "external asset",
+        "unrecorded asset",
+        "outside Sure",
+        "complete financial scope"
+      ],
+      "evidence": [],
+      "comparison_status": "engineering_only",
+      "comparison_summary": "Collect external assets and prevent duplicate counting."
+    },
+    {
+      "rule_id": "R08",
+      "version": 1,
+      "category": "missing_data",
+      "source_ids": [],
+      "required_inputs": [],
+      "calculation_method": "incomplete_not_zero",
+      "review_status": "draft",
+      "executable": false,
+      "kind": "engineering_safeguard",
+      "explanation_en": "Engineering safeguard: unknown values must not silently become zero.",
+      "keywords_ar": [
+        "البيانات الناقصة",
+        "القيمة المجهولة",
+        "بيانات غير مكتملة",
+        "الرصيد المفقود",
+        "المجهول ليس صفرا"
+      ],
+      "keywords_en": [
+        "missing data",
+        "unknown value",
+        "incomplete data",
+        "missing balance",
+        "not zero"
+      ],
+      "evidence": [],
+      "comparison_status": "engineering_only",
+      "comparison_summary": "Unknown is not zero; block unsupported definitive totals."
+    },
+    {
+      "rule_id": "R09",
+      "version": 1,
+      "category": "bullion",
+      "review_status": "draft",
+      "executable": false,
+      "kind": "research_only",
+      "source_ids": [
+        "MA",
+        "ZC",
+        "IR",
+        "MA-CALC"
+      ],
+      "required_inputs": [],
+      "calculation_method": null,
+      "explanation_en": "Precious-metal holdings require a dated valuation and applicable reviewed rule.",
+      "keywords_ar": [
+        "السبائك",
+        "الذهب",
+        "الفضة",
+        "وزن المعدن",
+        "تقييم المعدن الثمين"
+      ],
+      "keywords_en": [
+        "bullion",
+        "precious metal",
+        "gold bullion",
+        "silver bullion",
+        "metal valuation",
+        "metal weight"
+      ],
+      "evidence": [
+        {
+          "source_id": "MA",
+          "summary": "Calculator includes gold and silver.",
+          "verification_status": "excerpt_only"
+        },
+        {
+          "source_id": "ZC",
+          "summary": "Bullion is a separate asset input.",
+          "verification_status": "page_checked"
+        },
+        {
+          "source_id": "IR",
+          "summary": "Gold and silver appear in eligible-wealth examples.",
+          "verification_status": "page_checked"
+        },
+        {
+          "source_id": "MA-CALC",
+          "summary": "Lists gold and silver.",
+          "verification_status": "page_checked"
+        }
+      ],
+      "comparison_status": "shared_principle",
+      "comparison_summary": "All three list gold/silver; purity, valuation and aggregation remain policy-specific."
+    },
+    {
+      "rule_id": "R10",
+      "version": 1,
+      "category": "jewelry",
+      "review_status": "draft",
+      "executable": false,
+      "kind": "religious_candidate",
+      "source_ids": [
+        "ZC",
+        "IR-JEWELRY"
+      ],
+      "required_inputs": [],
+      "calculation_method": null,
+      "explanation_en": "Distinguish jewelry, bullion and other components; treatment requires policy review.",
+      "keywords_ar": [
+        "الحلي",
+        "المجوهرات",
+        "زينة الذهب",
+        "زينة الفضة",
+        "الأحجار الكريمة",
+        "نقاء الذهب"
+      ],
+      "keywords_en": [
+        "jewelry",
+        "jewellery",
+        "personal adornment",
+        "gold jewelry",
+        "silver jewelry",
+        "gemstone",
+        "purity"
+      ],
+      "evidence": [
+        {
+          "source_id": "ZC",
+          "summary": "Calculator includes used and unused gold/silver jewelry, excluding gemstones and other metals.",
+          "verification_status": "page_checked"
+        },
+        {
+          "source_id": "IR-JEWELRY",
+          "summary": "Describes Hanafi inclusion of gold/silver jewelry and differing exemptions for personal adornment in other schools.",
+          "verification_status": "page_checked"
+        }
+      ],
+      "comparison_status": "disputed_conditions",
+      "comparison_summary": "ZC lists used and unused gold/silver jewelry; IR distinguishes personal adornment by school. MA calculator lists jewelry but not a full school comparison."
+    },
+    {
+      "rule_id": "R11",
+      "version": 1,
+      "category": "property",
+      "review_status": "draft",
+      "executable": false,
+      "kind": "religious_candidate",
+      "source_ids": [
+        "IR-PROPERTY",
+        "MA-CALC"
+      ],
+      "required_inputs": [],
+      "calculation_method": null,
+      "explanation_en": "Property purpose determines candidate treatment. Personal use, rental and resale require distinct treatment.",
+      "keywords_ar": [
+        "العقار",
+        "السكن الشخصي",
+        "العقار المؤجر",
+        "دخل الإيجار",
+        "عقار إعادة البيع",
+        "غرض العقار"
+      ],
+      "keywords_en": [
+        "property",
+        "primary residence",
+        "rental property",
+        "rental income",
+        "resale property",
+        "trade property",
+        "property purpose"
+      ],
+      "evidence": [
+        {
+          "source_id": "IR-PROPERTY",
+          "summary": "Personal-use property is exempt; trade property is assessed on value; leased property on rental income. Long-term investment and changed intentions need separate review.",
+          "verification_status": "page_checked"
+        },
+        {
+          "source_id": "MA-CALC",
+          "summary": "Lists investment property broadly, without resolving purpose-specific treatment.",
+          "verification_status": "page_checked"
+        }
+      ],
+      "comparison_status": "source_specific",
+      "comparison_summary": "IR differentiates personal residence, rental income and resale property; its long-term investment wording needs clarification. MA broad investment property statement is not sufficient to resolve this; ZC calculator does not specify property."
+    },
+    {
+      "rule_id": "R12",
+      "version": 1,
+      "category": "investments",
+      "review_status": "draft",
+      "executable": false,
+      "kind": "religious_candidate",
+      "source_ids": [
+        "ZC",
+        "IR-INVESTMENT",
+        "MA-CALC"
+      ],
+      "required_inputs": [],
+      "calculation_method": null,
+      "explanation_en": "Investment type and ownership must be resolved before applying a reviewed rule.",
+      "keywords_ar": [
+        "الاستثمار",
+        "الأسهم",
+        "الصناديق الاستثمارية",
+        "استثمار طويل الأجل",
+        "أسهم المتاجرة",
+        "صندوق التقاعد"
+      ],
+      "keywords_en": [
+        "investment",
+        "stocks",
+        "shares",
+        "long term investment",
+        "trading shares",
+        "retirement fund",
+        "underlying assets"
+      ],
+      "evidence": [
+        {
+          "source_id": "ZC",
+          "summary": "Stocks and retirement funds have separate inputs; specific deduction guidance for retirement funds.",
+          "verification_status": "page_checked"
+        },
+        {
+          "source_id": "IR-INVESTMENT",
+          "summary": "Distinguishes resale shares from long-term shares; discusses underlying eligible assets and a conditional 25% proxy.",
+          "verification_status": "page_checked"
+        },
+        {
+          "source_id": "MA-CALC",
+          "summary": "Lists investments and shares broadly.",
+          "verification_status": "page_checked"
+        }
+      ],
+      "comparison_status": "disputed_conditions",
+      "comparison_summary": "ZC lists permissible stocks at current value; IR distinguishes trading and long-term holdings, with conditional proxy; MA lists investments generally."
+    },
+    {
+      "rule_id": "R13",
+      "version": 1,
+      "category": "business",
+      "review_status": "draft",
+      "executable": false,
+      "kind": "research_only",
+      "source_ids": [
+        "MA",
+        "ZC",
+        "MA-CALC"
+      ],
+      "required_inputs": [],
+      "calculation_method": null,
+      "explanation_en": "Business inventory needs purpose and valuation classification.",
+      "keywords_ar": [
+        "الأعمال التجارية",
+        "المخزون",
+        "بضائع التجارة",
+        "المواد الخام",
+        "البضائع الجاهزة",
+        "أصول التشغيل"
+      ],
+      "keywords_en": [
+        "business",
+        "inventory",
+        "trade stock",
+        "raw materials",
+        "finished goods",
+        "operational assets"
+      ],
+      "evidence": [
+        {
+          "source_id": "MA",
+          "summary": "Trade stock is an input.",
+          "verification_status": "excerpt_only"
+        },
+        {
+          "source_id": "ZC",
+          "summary": "Distinguishes regularly sold goods from non-rotating goods.",
+          "verification_status": "page_checked"
+        },
+        {
+          "source_id": "MA-CALC",
+          "summary": "Lists trade stock.",
+          "verification_status": "page_checked"
+        }
+      ],
+      "comparison_status": "shared_principle",
+      "comparison_summary": "All three list trade stock; ZC distinguishes rotating goods from occasional sales. Valuation details not harmonized."
+    },
+    {
+      "rule_id": "R14",
+      "version": 1,
+      "category": "receivables",
+      "review_status": "draft",
+      "executable": false,
+      "kind": "research_only",
+      "source_ids": [
+        "ZC",
+        "IR"
+      ],
+      "required_inputs": [],
+      "calculation_method": null,
+      "explanation_en": "Receivables need timing and expected recoverability.",
+      "keywords_ar": [
+        "الذمم المدينة",
+        "المبالغ المستحقة",
+        "أموال لك",
+        "المبلغ المتوقع سداده",
+        "إمكانية التحصيل"
+      ],
+      "keywords_en": [
+        "receivable",
+        "money owed",
+        "debt owed to user",
+        "repayment expected",
+        "recoverability"
+      ],
+      "evidence": [
+        {
+          "source_id": "ZC",
+          "summary": "Includes due overdue amounts expected soon.",
+          "verification_status": "page_checked"
+        },
+        {
+          "source_id": "IR",
+          "summary": "Discusses debts owed to the user that are expected to be paid.",
+          "verification_status": "page_checked"
+        }
+      ],
+      "comparison_status": "disputed_conditions",
+      "comparison_summary": "ZC specifies overdue amounts due and expected soon; IR lists expected receivables; MA calculator details require further review."
+    },
+    {
+      "rule_id": "R15",
+      "version": 1,
+      "category": "vehicle",
+      "keywords_ar": [
+        "المركبة",
+        "السيارة الشخصية",
+        "مركبة العمل",
+        "مركبة للبيع",
+        "غرض المركبة"
+      ],
+      "keywords_en": [
+        "vehicle",
+        "personal vehicle",
+        "business vehicle",
+        "resale vehicle",
+        "vehicle purpose"
+      ],
+      "explanation_en": "Classify personal, operational or resale purpose.",
+      "source_ids": [],
+      "evidence": [],
+      "review_status": "draft",
+      "executable": false,
+      "required_inputs": [],
+      "kind": "engineering_classification",
+      "comparison_status": "insufficient_evidence",
+      "comparison_summary": "Vehicle-specific treatment not established across sources. Collect purpose; no automatic inclusion or exclusion."
+    },
+    {
+      "rule_id": "R16",
+      "version": 1,
+      "category": "crypto",
+      "keywords_ar": [
+        "العملات الرقمية",
+        "الأصول الرقمية",
+        "العملات المشفرة",
+        "الرموز الرقمية",
+        "رمز المنفعة"
+      ],
+      "keywords_en": [
+        "crypto",
+        "cryptocurrency",
+        "digital asset",
+        "token",
+        "utility token",
+        "investment token",
+        "crypto valuation"
+      ],
+      "explanation_en": "Classify token type, purpose and accessibility.",
+      "source_ids": [
+        "IR-CRYPTO"
+      ],
+      "evidence": [
+        {
+          "source_id": "IR-CRYPTO",
+          "summary": "Distinguishes monetary coins and resale tokens from utility tokens; uses anniversary valuation for eligible holdings.",
+          "verification_status": "page_checked"
+        }
+      ],
+      "review_status": "draft",
+      "executable": false,
+      "required_inputs": [],
+      "kind": "religious_candidate",
+      "comparison_status": "source_specific",
+      "comparison_summary": "IR distinguishes monetary coins, resale tokens and utility tokens; no matching three-source rule verified."
+    },
+    {
+      "rule_id": "R17",
+      "version": 1,
+      "category": "pension",
+      "keywords_ar": [
+        "التقاعد",
+        "المعاش",
+        "اشتراكات التقاعد",
+        "المبلغ المستحق",
+        "التقاعد الحكومي"
+      ],
+      "keywords_en": [
+        "pension",
+        "retirement",
+        "defined contribution",
+        "defined benefit",
+        "state pension",
+        "vested amount"
+      ],
+      "explanation_en": "Classify retirement arrangement, ownership and access.",
+      "source_ids": [
+        "ZC",
+        "IR-PENSION",
+        "MA-CALC"
+      ],
+      "evidence": [
+        {
+          "source_id": "ZC",
+          "summary": "Retirement funds are an input; estimated taxes and conditional withdrawal penalties are discussed.",
+          "verification_status": "page_checked"
+        },
+        {
+          "source_id": "IR-PENSION",
+          "summary": "Distinguishes defined contribution arrangements from defined benefit/state pensions during employment.",
+          "verification_status": "prior_review_not_rechecked"
+        },
+        {
+          "source_id": "MA-CALC",
+          "summary": "Lists pension funds broadly.",
+          "verification_status": "page_checked"
+        }
+      ],
+      "review_status": "draft",
+      "executable": false,
+      "required_inputs": [],
+      "kind": "religious_candidate",
+      "comparison_status": "disputed_or_incomplete",
+      "comparison_summary": "ZC describes retirement assets and conditional deductions; IR pension guidance requires recheck; MA lists pension funds broadly."
+    },
+    {
+      "rule_id": "R18",
+      "version": 1,
+      "category": "other_assets",
+      "keywords_ar": [
+        "الأصول الأخرى",
+        "الأصول المتخصصة",
+        "الزراعة",
+        "الماشية",
+        "المقتنيات",
+        "أصول غير مدعومة"
+      ],
+      "keywords_en": [
+        "other asset",
+        "specialized asset",
+        "agriculture",
+        "livestock",
+        "collectible",
+        "unsupported asset"
+      ],
+      "explanation_en": "Route unknown and specialized assets for review.",
+      "source_ids": [],
+      "evidence": [],
+      "review_status": "draft",
+      "executable": false,
+      "required_inputs": [],
+      "kind": "engineering_classification",
+      "comparison_status": "unsupported",
+      "comparison_summary": "Specialized agricultural, livestock and other assets require separate research."
+    },
+    {
+      "rule_id": "R19",
+      "version": 1,
+      "category": "payments",
+      "keywords_ar": [
+        "مدفوعات الزكاة",
+        "الزكاة السابقة",
+        "الدفعة السابقة",
+        "فترة التقييم",
+        "سجل الدفع"
+      ],
+      "keywords_en": [
+        "zakat payment",
+        "prior payment",
+        "previous payment",
+        "assessment period",
+        "payment record"
+      ],
+      "explanation_en": "Separate prior Zakat payments from calculated obligation.",
+      "source_ids": [],
+      "evidence": [],
+      "review_status": "draft",
+      "executable": false,
+      "required_inputs": [],
+      "kind": "engineering_classification",
+      "comparison_status": "engineering_only",
+      "comparison_summary": "Record payments separately; no automatic religious payment allocation."
+    }
+  ],
+  "profiles": [
+    {
+      "policy_id": "cash_endpoint_v1",
+      "version": 1,
+      "status": "draft",
+      "executable": false,
+      "hawl_method": "endpoint",
+      "source_ids": [
+        "ZC"
+      ],
+      "candidate_nisab_source": "ZC",
+      "rule_ids": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06",
+        "R07",
+        "R08"
+      ],
+      "supported_scope_candidate": [
+        "cash"
+      ],
+      "activation_blockers": [
+        "Review exact Hawl anniversary and depletion/reset/new-wealth exceptions with qualified reviewer",
+        "Backend must implement and test date-specific Hawl, ownership, cash and market data",
+        "Confirm no unresolved relevant assets or liabilities before any definitive assessment",
+        "Team approves explicit rule versions and production integration tests"
+      ],
+      "nisab_options_candidate": {
+        "gold_grams": "85",
+        "silver_grams": "595",
+        "approximate_source_weights": true
+      },
+      "liability_method_candidate": "intended_repayment_at_zakat_payment_not_enabled_in_cash_only_scope",
+      "rate_candidate": "0.025",
+      "implementation_scope": {
+        "asset_categories": [
+          "cash"
+        ],
+        "ownership": "sole",
+        "liabilities": "none_confirmed",
+        "external_assets": "none_confirmed",
+        "interest": "none_confirmed",
+        "history": "complete_verified",
+        "calendar": "verified_lunar_anniversary",
+        "unsupported_cases": "return incomplete"
+      },
+      "rule_versions": {
+        "R01": 1,
+        "R02": 1,
+        "R03": 1,
+        "R04": 1,
+        "R05": 1,
+        "R06": 1,
+        "R07": 1,
+        "R08": 1
+      },
+      "market_contract": {
+        "provider": "Gold-API.com",
+        "price_unit": "troy_ounce",
+        "grams_per_troy_ounce": "31.1034768",
+        "historical_fallback": "none"
+      },
+      "release_priority": "unranked_candidate",
+      "required_assessment_fields": [
+        "metal_standard",
+        "valuation_date",
+        "historical_coverage",
+        "external_asset_status",
+        "external_liability_status",
+        "scope_complete",
+        "anniversary_status",
+        "previous_zakat_date"
+      ],
+      "required_cash_fields": [
+        "ownership",
+        "access_status",
+        "interest_status",
+        "account_purpose"
+      ],
+      "activation_evidence": {
+        "religious_review": null,
+        "implementation_test_reference": null,
+        "integration_test_reference": null
+      },
+      "default": false
+    },
+    {
+      "policy_id": "cash_continuous_v1",
+      "version": 1,
+      "status": "draft",
+      "executable": false,
+      "hawl_method": "continuous",
+      "source_ids": [
+        "ZC"
+      ],
+      "candidate_nisab_source": "ZC",
+      "rule_ids": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06",
+        "R07",
+        "R08"
+      ],
+      "supported_scope_candidate": [
+        "cash"
+      ],
+      "activation_blockers": [
+        "Review exact Hawl anniversary and depletion/reset/new-wealth exceptions with qualified reviewer",
+        "Backend must implement and test date-specific Hawl, ownership, cash and market data",
+        "Confirm no unresolved relevant assets or liabilities before any definitive assessment",
+        "Team approves explicit rule versions and production integration tests"
+      ],
+      "nisab_options_candidate": {
+        "gold_grams": "85",
+        "silver_grams": "595",
+        "approximate_source_weights": true
+      },
+      "liability_method_candidate": "intended_repayment_at_zakat_payment_not_enabled_in_cash_only_scope",
+      "rate_candidate": "0.025",
+      "implementation_scope": {
+        "asset_categories": [
+          "cash"
+        ],
+        "ownership": "sole",
+        "liabilities": "none_confirmed",
+        "external_assets": "none_confirmed",
+        "interest": "none_confirmed",
+        "history": "complete_verified",
+        "calendar": "verified_lunar_anniversary",
+        "unsupported_cases": "return incomplete"
+      },
+      "rule_versions": {
+        "R01": 1,
+        "R02": 1,
+        "R03": 1,
+        "R04": 1,
+        "R05": 1,
+        "R06": 1,
+        "R07": 1,
+        "R08": 1
+      },
+      "market_contract": {
+        "provider": "Gold-API.com",
+        "price_unit": "troy_ounce",
+        "grams_per_troy_ounce": "31.1034768",
+        "historical_fallback": "none"
+      },
+      "release_priority": "unranked_candidate",
+      "required_assessment_fields": [
+        "metal_standard",
+        "valuation_date",
+        "historical_coverage",
+        "external_asset_status",
+        "external_liability_status",
+        "scope_complete",
+        "anniversary_status",
+        "previous_zakat_date"
+      ],
+      "required_cash_fields": [
+        "ownership",
+        "access_status",
+        "interest_status",
+        "account_purpose"
+      ],
+      "activation_evidence": {
+        "religious_review": null,
+        "implementation_test_reference": null,
+        "integration_test_reference": null
+      },
+      "default": false
+    }
+  ],
+  "questions": [
+    {
+      "question_id": "Q-GEN-01",
+      "category": "general",
+      "scope": "assessment",
+      "field_key": "policy_preference",
+      "input_type": "single_choice",
+      "question_en": "How would you like to review the available Zakat calculation methodologies?",
+      "rule_ids": [
+        "R02"
+      ],
+      "review_status": "draft",
+      "options": [
+        {
+          "value": "guided",
+          "label_en": "Guide me through the documented approaches",
+          "label_ar": "ساعدني في فهم الطرق الموثقة"
+        },
+        {
+          "value": "compare",
+          "label_en": "Compare documented approaches",
+          "label_ar": "قارن الطرق الموثقة"
+        },
+        {
+          "value": "unknown",
+          "label_en": "I am not sure",
+          "label_ar": "غير متأكد"
+        }
+      ],
+      "show_when": {
+        "field_missing": "policy_preference"
+      },
+      "source_ids": [
+        "IR",
+        "MA",
+        "ZC"
+      ],
+      "purpose": "onboarding_preference_not_policy_selection",
+      "question_ar": "كيف تفضل الاطلاع على طرق حساب الزكاة الموثقة؟"
+    },
+    {
+      "question_id": "Q-GEN-02",
+      "category": "general",
+      "scope": "assessment",
+      "field_key": "metal_standard",
+      "input_type": "single_choice",
+      "question_en": "Which permitted Nisab standard do you prefer?",
+      "rule_ids": [
+        "R01"
+      ],
+      "review_status": "draft",
+      "options": [
+        {
+          "value": "gold",
+          "label_en": "Gold"
+        },
+        {
+          "value": "silver",
+          "label_en": "Silver"
+        },
+        {
+          "value": "unknown",
+          "label_en": "Unknown"
+        }
+      ],
+      "show_when": {
+        "field_missing": "metal_standard"
+      },
+      "source_ids": [
+        "IR",
+        "MA",
+        "ZC"
+      ]
+    },
+    {
+      "question_id": "Q-GEN-03",
+      "category": "general",
+      "scope": "assessment",
+      "field_key": "valuation_date",
+      "input_type": "date",
+      "question_en": "Choose the assessment date.",
+      "rule_ids": [
+        "R01"
+      ],
+      "review_status": "draft",
+      "options": [],
+      "show_when": {
+        "field_missing": "valuation_date"
+      },
+      "source_ids": [
+        "IR",
+        "MA",
+        "ZC"
+      ]
+    },
+    {
+      "question_id": "Q-GEN-04",
+      "category": "general",
+      "scope": "assessment",
+      "field_key": "anniversary_status",
+      "input_type": "single_choice",
+      "question_en": "Do you know your previous Zakat anniversary?",
+      "rule_ids": [
+        "R02"
+      ],
+      "review_status": "draft",
+      "options": [
+        {
+          "value": "known",
+          "label_en": "Known"
+        },
+        {
+          "value": "first_time",
+          "label_en": "First time"
+        },
+        {
+          "value": "unknown",
+          "label_en": "Unknown"
+        }
+      ],
+      "show_when": {
+        "field_missing": "anniversary_status"
+      },
+      "source_ids": [
+        "IR",
+        "MA",
+        "ZC"
+      ]
+    },
+    {
+      "question_id": "Q-GEN-04A",
+      "category": "general",
+      "scope": "assessment",
+      "field_key": "previous_zakat_date",
+      "input_type": "date",
+      "question_en": "Previous Zakat anniversary.",
+      "rule_ids": [
+        "R02"
+      ],
+      "review_status": "draft",
+      "options": [],
+      "show_when": {
+        "field_missing": "previous_zakat_date",
+        "answer_condition": {
+          "field_key": "anniversary_status",
+          "values": [
+            "known"
+          ]
+        }
+      },
+      "source_ids": [
+        "IR",
+        "MA",
+        "ZC"
+      ]
+    },
+    {
+      "question_id": "Q-GEN-05",
+      "category": "general",
+      "scope": "assessment",
+      "field_key": "historical_coverage",
+      "input_type": "single_choice",
+      "question_en": "Does the available history cover relevant wealth?",
+      "rule_ids": [
+        "R02"
+      ],
+      "review_status": "draft",
+      "options": [
+        {
+          "value": "complete",
+          "label_en": "Complete"
+        },
+        {
+          "value": "partial",
+          "label_en": "Partial"
+        },
+        {
+          "value": "missing",
+          "label_en": "Missing"
+        },
+        {
+          "value": "unknown",
+          "label_en": "Unknown"
+        }
+      ],
+      "show_when": {
+        "field_missing": "historical_coverage"
+      },
+      "source_ids": [
+        "IR",
+        "MA",
+        "ZC"
+      ]
+    },
+    {
+      "question_id": "Q-GEN-06",
+      "category": "general",
+      "scope": "assessment",
+      "field_key": "hawl_interruption",
+      "input_type": "single_choice",
+      "question_en": "Did eligible wealth ever fall below Nisab?",
+      "rule_ids": [
+        "R02"
+      ],
+      "review_status": "draft",
+      "options": [
+        {
+          "value": "maintained",
+          "label_en": "Maintained"
+        },
+        {
+          "value": "interrupted",
+          "label_en": "Interrupted"
+        },
+        {
+          "value": "depleted",
+          "label_en": "Depleted"
+        },
+        {
+          "value": "unknown",
+          "label_en": "Unknown"
+        }
+      ],
+      "show_when": {
+        "field_missing": "hawl_interruption"
+      },
+      "source_ids": [
+        "IR",
+        "MA",
+        "ZC"
+      ]
+    },
+    {
+      "question_id": "Q-OWN-01",
+      "category": "ownership",
+      "scope": "asset",
+      "field_key": "ownership",
+      "input_type": "single_choice",
+      "question_en": "Who beneficially owns this asset?",
+      "rule_ids": [
+        "R06"
+      ],
+      "review_status": "draft",
+      "options": [
+        {
+          "value": "sole",
+          "label_en": "Sole"
+        },
+        {
+          "value": "joint",
+          "label_en": "Joint"
+        },
+        {
+          "value": "third_party",
+          "label_en": "Third party"
+        },
+        {
+          "value": "organizational",
+          "label_en": "Organizational"
+        },
+        {
+          "value": "trust",
+          "label_en": "Trust"
+        },
+        {
+          "value": "unknown",
+          "label_en": "Unknown"
+        }
+      ],
+      "show_when": {
+        "field_missing": "ownership"
+      },
+      "source_ids": []
+    },
+    {
+      "question_id": "Q-OWN-02",
+      "category": "ownership",
+      "scope": "asset",
+      "field_key": "ownership_percentage",
+      "input_type": "decimal",
+      "question_en": "What percentage belongs to you?",
+      "rule_ids": [
+        "R06"
+      ],
+      "review_status": "draft",
+      "options": [],
+      "show_when": {
+        "field_missing": "ownership_percentage",
+        "answer_condition": {
+          "field_key": "ownership",
+          "values": [
+            "joint"
+          ]
+        }
+      },
+      "source_ids": [],
+      "minimum": 0,
+      "maximum": 100
+    },
+    {
+      "question_id": "Q-OWN-03",
+      "category": "ownership",
+      "scope": "asset",
+      "field_key": "access_status",
+      "input_type": "single_choice",
+      "question_en": "Can you access or dispose of the asset?",
+      "rule_ids": [
+        "R06"
+      ],
+      "review_status": "draft",
+      "options": [
+        {
+          "value": "accessible",
+          "label_en": "Accessible"
+        },
+        {
+          "value": "restricted",
+          "label_en": "Restricted"
+        },
+        {
+          "value": "frozen",
+          "label_en": "Frozen"
+        },
+        {
+          "value": "locked",
+          "label_en": "Locked"
+        },
+        {
+          "value": "unknown",
+          "label_en": "Unknown"
+        }
+      ],
+      "show_when": {
+        "field_missing": "access_status"
+      },
+      "source_ids": []
+    },
+    {
+      "question_id": "Q-CASH-01",
+      "category": "cash",
+      "scope": "asset",
+      "field_key": "account_purpose",
+      "input_type": "single_choice",
+      "question_en": "What is this account used for?",
+      "rule_ids": [
+        "R03"
+      ],
+      "review_status": "draft",
+      "options": [
+        {
+          "value": "personal",
+          "label_en": "Personal"
+        },
+        {
+          "value": "savings",
+          "label_en": "Savings"
+        },
+        {
+          "value": "emergency",
+          "label_en": "Emergency"
+        },
+        {
+          "value": "future_purchase",
+          "label_en": "Future purchase"
+        },
+        {
+          "value": "business",
+          "label_en": "Business"
+        },
+        {
+          "value": "third_party",
+          "label_en": "Third party"
+        },
+        {
+          "value": "mixed",
+          "label_en": "Mixed"
+        },
+        {
+          "value": "other",
+          "label_en": "Other"
+        },
+        {
+          "value": "unknown",
+          "label_en": "Unknown"
+        }
+      ],
+      "show_when": {
+        "field_missing": "account_purpose"
+      },
+      "source_ids": [
+        "IR",
+        "MA",
+        "ZC"
+      ]
+    },
+    {
+      "question_id": "Q-CASH-02",
+      "category": "cash",
+      "scope": "asset",
+      "field_key": "interest_status",
+      "input_type": "single_choice",
+      "question_en": "Does the balance contain interest?",
+      "rule_ids": [
+        "R03"
+      ],
+      "review_status": "draft",
+      "options": [
+        {
+          "value": "none",
+          "label_en": "None"
+        },
+        {
+          "value": "contains_interest",
+          "label_en": "Contains interest"
+        },
+        {
+          "value": "unknown",
+          "label_en": "Unknown"
+        }
+      ],
+      "show_when": {
+        "field_missing": "interest_status"
+      },
+      "source_ids": [
+        "IR",
+        "MA",
+        "ZC"
+      ]
+    },
+    {
+      "question_id": "Q-CASH-02A",
+      "category": "cash",
+      "scope": "asset",
+      "field_key": "interest_amount",
+      "input_type": "decimal",
+      "question_en": "Amount attributable to interest.",
+      "rule_ids": [
+        "R03"
+      ],
+      "review_status": "draft",
+      "options": [],
+      "show_when": {
+        "field_missing": "interest_amount",
+        "answer_condition": {
+          "field_key": "interest_status",
+          "values": [
+            "contains_interest"
+          ]
+        }
+      },
+      "source_ids": [
+        "IR",
+        "MA",
+        "ZC"
+      ]
+    },
+    {
+      "question_id": "Q-CASH-03",
+      "category": "cash",
+      "scope": "asset",
+      "field_key": "mixed_funds",
+      "input_type": "object",
+      "question_en": "Separate personal, business and third-party portions.",
+      "rule_ids": [
+        "R03",
+        "R06"
+      ],
+      "review_status": "draft",
+      "options": [],
+      "show_when": {
+        "field_missing": "mixed_funds",
+        "answer_condition": {
+          "field_key": "account_purpose",
+          "values": [
+            "mixed"
+          ]
+        }
+      },
+      "source_ids": [
+        "IR",
+        "MA",
+        "ZC"
+      ],
+      "fields": [
+        {
+          "key": "personal_amount",
+          "type": "money"
+        },
+        {
+          "key": "business_amount",
+          "type": "money"
+        },
+        {
+          "key": "third_party_amount",
+          "type": "money"
+        },
+        {
+          "key": "unclassified_amount",
+          "type": "money"
+        },
+        {
+          "key": "currency",
+          "type": "currency"
+        }
+      ],
+      "requires_contract_review": true
+    },
+    {
+      "question_id": "Q-CASH-04",
+      "category": "cash",
+      "scope": "asset",
+      "field_key": "historical_balance_details",
+      "input_type": "object",
+      "question_en": "Provide missing dated balance information, if available.",
+      "rule_ids": [
+        "R02",
+        "R03"
+      ],
+      "review_status": "draft",
+      "options": [],
+      "show_when": {
+        "field_missing": "historical_balance_details"
+      },
+      "source_ids": [
+        "IR",
+        "MA",
+        "ZC"
+      ],
+      "fields": [
+        {
+          "key": "date",
+          "type": "date"
+        },
+        {
+          "key": "amount",
+          "type": "money"
+        },
+        {
+          "key": "currency",
+          "type": "currency"
+        },
+        {
+          "key": "reliability",
+          "type": "text"
+        }
+      ],
+      "requires_contract_review": true
+    },
+    {
+      "question_id": "Q-METAL-01",
+      "category": "metal",
+      "scope": "asset",
+      "field_key": "metal_type",
+      "input_type": "single_choice",
+      "question_en": "What precious-metal asset do you own?",
+      "rule_ids": [
+        "R09",
+        "R10"
+      ],
+      "review_status": "draft",
+      "options": [
+        {
+          "value": "gold_bullion",
+          "label_en": "Gold bullion"
+        },
+        {
+          "value": "gold_coins",
+          "label_en": "Gold coins"
+        },
+        {
+          "value": "gold_jewelry",
+          "label_en": "Gold jewelry"
+        },
+        {
+          "value": "silver_bullion",
+          "label_en": "Silver bullion"
+        },
+        {
+          "value": "silver_jewelry",
+          "label_en": "Silver jewelry"
+        },
+        {
+          "value": "mixed_metals",
+          "label_en": "Mixed metals"
+        },
+        {
+          "value": "gold_investment",
+          "label_en": "Gold investment"
+        },
+        {
+          "value": "other_metal",
+          "label_en": "Other metal"
+        },
+        {
+          "value": "unknown",
+          "label_en": "Unknown"
+        }
+      ],
+      "show_when": {
+        "field_missing": "metal_type"
+      },
+      "source_ids": [
+        "IR",
+        "IR-JEWELRY",
+        "MA",
+        "ZC"
+      ]
+    },
+    {
+      "question_id": "Q-METAL-02",
+      "category": "metal",
+      "scope": "asset",
+      "field_key": "metal_purpose",
+      "input_type": "single_choice",
+      "question_en": "Why do you own this item?",
+      "rule_ids": [
+        "R09",
+        "R10"
+      ],
+      "review_status": "draft",
+      "options": [
+        {
+          "value": "investment",
+          "label_en": "Investment"
+        },
+        {
+          "value": "personal_regular",
+          "label_en": "Personal regular"
+        },
+        {
+          "value": "personal_occasional",
+          "label_en": "Personal occasional"
+        },
+        {
+          "value": "stored_jewelry",
+          "label_en": "Stored jewelry"
+        },
+        {
+          "value": "trade",
+          "label_en": "Trade"
+        },
+        {
+          "value": "mixed",
+          "label_en": "Mixed"
+        },
+        {
+          "value": "other",
+          "label_en": "Other"
+        },
+        {
+          "value": "unknown",
+          "label_en": "Unknown"
+        }
+      ],
+      "show_when": {
+        "field_missing": "metal_purpose"
+      },
+      "source_ids": [
+        "IR",
+        "IR-JEWELRY",
+        "MA",
+        "ZC"
+      ]
+    },
+    {
+      "question_id": "Q-METAL-03",
+      "category": "metal",
+      "scope": "asset",
+      "field_key": "weight",
+      "input_type": "object",
+      "question_en": "Provide metal weight and unit.",
+      "rule_ids": [
+        "R09",
+        "R10"
+      ],
+      "review_status": "draft",
+      "options": [],
+      "show_when": {
+        "field_missing": "weight"
+      },
+      "source_ids": [
+        "IR",
+        "IR-JEWELRY",
+        "MA",
+        "ZC"
+      ],
+      "fields": [
+        {
+          "key": "quantity",
+          "type": "decimal"
+        },
+        {
+          "key": "unit",
+          "type": "text"
+        }
+      ],
+      "requires_contract_review": true
+    },
+    {
+      "question_id": "Q-METAL-04",
+      "category": "metal",
+      "scope": "asset",
+      "field_key": "purity",
+      "input_type": "object",
+      "question_en": "Provide fineness or karat with unit.",
+      "rule_ids": [
+        "R09",
+        "R10"
+      ],
+      "review_status": "draft",
+      "options": [],
+      "show_when": {
+        "field_missing": "purity"
+      },
+      "source_ids": [
+        "IR",
+        "IR-JEWELRY",
+        "MA",
+        "ZC"
+      ],
+      "fields": [
+        {
+          "key": "fraction",
+          "type": "decimal"
+        }
+      ],
+      "requires_contract_review": true
+    },
+    {
+      "question_id": "Q-METAL-05",
+      "category": "metal",
+      "scope": "asset",
+      "field_key": "non_metal_components",
+      "input_type": "single_choice",
+      "question_en": "Does the item contain gemstones or other non-metal components?",
+      "rule_ids": [
+        "R10"
+      ],
+      "review_status": "draft",
+      "options": [
+        {
+          "value": "yes",
+          "label_en": "Yes"
+        },
+        {
+          "value": "no",
+          "label_en": "No"
+        },
+        {
+          "value": "unknown",
+          "label_en": "Unknown"
+        }
+      ],
+      "show_when": {
+        "field_missing": "non_metal_components"
+      },
+      "source_ids": [
+        "IR-JEWELRY",
+        "ZC"
+      ]
+    },
+    {
+      "question_id": "Q-METAL-05A",
+      "category": "metal",
+      "scope": "asset",
+      "field_key": "metal_component_weight",
+      "input_type": "object",
+      "question_en": "Weight of precious-metal component.",
+      "rule_ids": [
+        "R10"
+      ],
+      "review_status": "draft",
+      "options": [],
+      "show_when": {
+        "field_missing": "metal_component_weight",
+        "answer_condition": {
+          "field_key": "non_metal_components",
+          "values": [
+            "yes"
+          ]
+        }
+      },
+      "source_ids": [
+        "IR-JEWELRY",
+        "ZC"
+      ],
+      "fields": [
+        {
+          "key": "quantity",
+          "type": "decimal"
+        },
+        {
+          "key": "unit",
+          "type": "text"
+        }
+      ],
+      "requires_contract_review": true
+    },
+    {
+      "question_id": "Q-METAL-06",
+      "category": "metal",
+      "scope": "asset",
+      "field_key": "valuation_status",
+      "input_type": "single_choice",
+      "question_en": "What valuation information is available?",
+      "rule_ids": [
+        "R09",
+        "R10"
+      ],
+      "review_status": "draft",
+      "options": [
+        {
+          "value": "verified_value",
+          "label_en": "Verified value"
+        },
+        {
+          "value": "calculate_from_weight",
+          "label_en": "Calculate from weight"
+        },
+        {
+          "value": "estimated_value",
+          "label_en": "Estimated value"
+        },
+        {
+          "value": "unknown",
+          "label_en": "Unknown"
+        }
+      ],
+      "show_when": {
+        "field_missing": "valuation_status"
+      },
+      "source_ids": [
+        "IR",
+        "IR-JEWELRY",
+        "MA",
+        "ZC"
+      ]
+    },
+    {
+      "question_id": "Q-METAL-07",
+      "category": "metal",
+      "scope": "asset",
+      "field_key": "acquisition_and_usage",
+      "input_type": "object",
+      "question_en": "Provide acquisition date and relevant purpose changes.",
+      "rule_ids": [
+        "R09",
+        "R10"
+      ],
+      "review_status": "draft",
+      "options": [],
+      "show_when": {
+        "field_missing": "acquisition_and_usage"
+      },
+      "source_ids": [
+        "IR",
+        "IR-JEWELRY",
+        "MA",
+        "ZC"
+      ],
+      "fields": [
+        {
+          "key": "acquisition_date",
+          "type": "date"
+        },
+        {
+          "key": "purpose_changed",
+          "type": "boolean"
+        },
+        {
+          "key": "change_date",
+          "type": "date"
+        }
+      ],
+      "requires_contract_review": true
+    },
+    {
+      "question_id": "Q-PROP-01",
+      "category": "property",
+      "scope": "asset",
+      "field_key": "property_purpose",
+      "input_type": "single_choice",
+      "question_en": "What is the main purpose of this property?",
+      "rule_ids": [
+        "R11"
+      ],
+      "review_status": "draft",
+      "options": [
+        {
+          "value": "primary_residence",
+          "label_en": "Primary residence"
+        },
+        {
+          "value": "personal_secondary",
+          "label_en": "Personal secondary"
+        },
+        {
+          "value": "rental",
+          "label_en": "Rental"
+        },
+        {
+          "value": "resale",
+          "label_en": "Resale"
+        },
+        {
+          "value": "business_use",
+          "label_en": "Business use"
+        },
+        {
+          "value": "commercial_rental",
+          "label_en": "Commercial rental"
+        },
+        {
+          "value": "personal_land",
+          "label_en": "Personal land"
+        },
+        {
+          "value": "trade_land",
+          "label_en": "Trade land"
+        },
+        {
+          "value": "agricultural",
+          "label_en": "Agricultural"
+        },
+        {
+          "value": "waqf",
+          "label_en": "Waqf"
+        },
+        {
+          "value": "mixed",
+          "label_en": "Mixed"
+        },
+        {
+          "value": "undecided",
+          "label_en": "Undecided"
+        },
+        {
+          "value": "other",
+          "label_en": "Other"
+        },
+        {
+          "value": "unknown",
+          "label_en": "Unknown"
+        }
+      ],
+      "show_when": {
+        "field_missing": "property_purpose"
+      },
+      "source_ids": [
+        "IR-PROPERTY"
+      ]
+    },
+    {
+      "question_id": "Q-PROP-02",
+      "category": "property",
+      "scope": "asset",
+      "field_key": "original_purpose",
+      "input_type": "single_choice",
+      "question_en": "What was your intention at acquisition?",
+      "rule_ids": [
+        "R11"
+      ],
+      "review_status": "draft",
+      "options": [
+        {
+          "value": "personal",
+          "label_en": "Personal"
+        },
+        {
+          "value": "rental",
+          "label_en": "Rental"
+        },
+        {
+          "value": "resale",
+          "label_en": "Resale"
+        },
+        {
+          "value": "business",
+          "label_en": "Business"
+        },
+        {
+          "value": "undecided",
+          "label_en": "Undecided"
+        },
+        {
+          "value": "other",
+          "label_en": "Other"
+        },
+        {
+          "value": "unknown",
+          "label_en": "Unknown"
+        }
+      ],
+      "show_when": {
+        "field_missing": "original_purpose",
+        "answer_condition": {
+          "field_key": "property_purpose",
+          "values": [
+            "resale",
+            "trade_land",
+            "mixed",
+            "undecided"
+          ]
+        }
+      },
+      "source_ids": [
+        "IR-PROPERTY"
+      ]
+    },
+    {
+      "question_id": "Q-PROP-03",
+      "category": "property",
+      "scope": "asset",
+      "field_key": "purpose_changes",
+      "input_type": "object",
+      "question_en": "Provide any change of purpose and effective date.",
+      "rule_ids": [
+        "R11"
+      ],
+      "review_status": "draft",
+      "options": [],
+      "show_when": {
+        "field_missing": "purpose_changes"
+      },
+      "source_ids": [
+        "IR-PROPERTY"
+      ],
+      "fields": [
+        {
+          "key": "previous_purpose",
+          "type": "text"
+        },
+        {
+          "key": "current_purpose",
+          "type": "text"
+        },
+        {
+          "key": "effective_date",
+          "type": "date"
+        }
+      ],
+      "requires_contract_review": true
+    },
+    {
+      "question_id": "Q-PROP-04",
+      "category": "property",
+      "scope": "asset",
+      "field_key": "rental_income_recorded",
+      "input_type": "single_choice",
+      "question_en": "Is retained rental income already included in Sure?",
+      "rule_ids": [
+        "R11",
+        "R03"
+      ],
+      "review_status": "draft",
+      "options": [
+        {
+          "value": "fully_recorded",
+          "label_en": "Fully recorded"
+        },
+        {
+          "value": "partially_recorded",
+          "label_en": "Partially recorded"
+        },
+        {
+          "value": "not_recorded",
+          "label_en": "Not recorded"
+        },
+        {
+          "value": "none",
+          "label_en": "None"
+        },
+        {
+          "value": "unknown",
+          "label_en": "Unknown"
+        }
+      ],
+      "show_when": {
+        "field_missing": "rental_income_recorded",
+        "answer_condition": {
+          "field_key": "property_purpose",
+          "values": [
+            "rental",
+            "commercial_rental",
+            "mixed"
+          ]
+        }
+      },
+      "source_ids": [
+        "IR",
+        "IR-PROPERTY",
+        "MA",
+        "ZC"
+      ]
+    },
+    {
+      "question_id": "Q-PROP-04A",
+      "category": "property",
+      "scope": "asset",
+      "field_key": "unrecorded_rent",
+      "input_type": "object",
+      "question_en": "Provide retained unrecorded rent and receivables.",
+      "rule_ids": [
+        "R11",
+        "R14"
+      ],
+      "review_status": "draft",
+      "options": [],
+      "show_when": {
+        "field_missing": "unrecorded_rent",
+        "answer_condition": {
+          "field_key": "rental_income_recorded",
+          "values": [
+            "partially_recorded",
+            "not_recorded"
+          ]
+        }
+      },
+      "source_ids": [
+        "IR",
+        "IR-PROPERTY",
+        "ZC"
+      ],
+      "fields": [
+        {
+          "key": "amount",
+          "type": "money"
+        },
+        {
+          "key": "currency",
+          "type": "currency"
+        },
+        {
+          "key": "valuation_date",
+          "type": "date"
+        }
+      ],
+      "requires_contract_review": true
+    },
+    {
+      "question_id": "Q-PROP-05",
+      "category": "property",
+      "scope": "asset",
+      "field_key": "resale_valuation",
+      "input_type": "object",
+      "question_en": "Provide reliable dated market valuation.",
+      "rule_ids": [
+        "R11"
+      ],
+      "review_status": "draft",
+      "options": [],
+      "show_when": {
+        "field_missing": "resale_valuation",
+        "answer_condition": {
+          "field_key": "property_purpose",
+          "values": [
+            "resale",
+            "trade_land"
+          ]
+        }
+      },
+      "source_ids": [
+        "IR-PROPERTY"
+      ],
+      "fields": [
+        {
+          "key": "amount",
+          "type": "money"
+        },
+        {
+          "key": "currency",
+          "type": "currency"
+        },
+        {
+          "key": "valuation_date",
+          "type": "date"
+        },
+        {
+          "key": "source",
+          "type": "text"
+        }
+      ],
+      "requires_contract_review": true
+    },
+    {
+      "question_id": "Q-PROP-06",
+      "category": "property",
+      "scope": "asset",
+      "field_key": "mixed_use",
+      "input_type": "object",
+      "question_en": "Provide separately valued property uses.",
+      "rule_ids": [
+        "R11"
+      ],
+      "review_status": "draft",
+      "options": [],
+      "show_when": {
+        "field_missing": "mixed_use",
+        "answer_condition": {
+          "field_key": "property_purpose",
+          "values": [
+            "mixed"
+          ]
+        }
+      },
+      "source_ids": [
+        "IR-PROPERTY"
+      ],
+      "fields": [
+        {
+          "key": "personal_percentage",
+          "type": "decimal"
+        },
+        {
+          "key": "rental_percentage",
+          "type": "decimal"
+        },
+        {
+          "key": "trade_percentage",
+          "type": "decimal"
+        },
+        {
+          "key": "business_percentage",
+          "type": "decimal"
+        }
+      ],
+      "requires_contract_review": true
+    },
+    {
+      "question_id": "Q-PROP-07",
+      "category": "property",
+      "scope": "asset",
+      "field_key": "mortgage_status",
+      "input_type": "single_choice",
+      "question_en": "Is financing associated with this property?",
+      "rule_ids": [
+        "R04",
+        "R11"
+      ],
+      "review_status": "draft",
+      "options": [
+        {
+          "value": "none",
+          "label_en": "None"
+        },
+        {
+          "value": "recorded",
+          "label_en": "Recorded"
+        },
+        {
+          "value": "unrecorded",
+          "label_en": "Unrecorded"
+        },
+        {
+          "value": "unknown",
+          "label_en": "Unknown"
+        }
+      ],
+      "show_when": {
+        "field_missing": "mortgage_status"
+      },
+      "source_ids": [
+        "IR",
+        "IR-PROPERTY",
+        "MA",
+        "ZC"
+      ]
+    },
+    {
+      "question_id": "Q-VEH-01",
+      "category": "vehicle",
+      "scope": "asset",
+      "field_key": "vehicle_purpose",
+      "input_type": "single_choice",
+      "question_en": "What is the vehicle used for?",
+      "rule_ids": [
+        "R15"
+      ],
+      "review_status": "draft",
+      "options": [
+        {
+          "value": "personal",
+          "label_en": "Personal"
+        },
+        {
+          "value": "business_use",
+          "label_en": "Business use"
+        },
+        {
+          "value": "income_generating",
+          "label_en": "Income generating"
+        },
+        {
+          "value": "rental",
+          "label_en": "Rental"
+        },
+        {
+          "value": "resale",
+          "label_en": "Resale"
+        },
+        {
+          "value": "inventory",
+          "label_en": "Inventory"
+        },
+        {
+          "value": "mixed",
+          "label_en": "Mixed"
+        },
+        {
+          "value": "other",
+          "label_en": "Other"
+        },
+        {
+          "value": "unknown",
+          "label_en": "Unknown"
+        }
+      ],
+      "show_when": {
+        "field_missing": "vehicle_purpose"
+      },
+      "source_ids": []
+    },
+    {
+      "question_id": "Q-VEH-02",
+      "category": "vehicle",
+      "scope": "asset",
+      "field_key": "retained_income",
+      "input_type": "object",
+      "question_en": "Provide retained unrecorded vehicle income.",
+      "rule_ids": [
+        "R15",
+        "R03"
+      ],
+      "review_status": "draft",
+      "options": [],
+      "show_when": {
+        "field_missing": "retained_income",
+        "answer_condition": {
+          "field_key": "vehicle_purpose",
+          "values": [
+            "income_generating",
+            "rental"
+          ]
+        }
+      },
+      "source_ids": [
+        "IR",
+        "MA",
+        "ZC"
+      ],
+      "fields": [
+        {
+          "key": "amount",
+          "type": "money"
+        },
+        {
+          "key": "currency",
+          "type": "currency"
+        },
+        {
+          "key": "valuation_date",
+          "type": "date"
+        }
+      ],
+      "requires_contract_review": true
+    },
+    {
+      "question_id": "Q-VEH-03",
+      "category": "vehicle",
+      "scope": "asset",
+      "field_key": "trading_valuation",
+      "input_type": "object",
+      "question_en": "Provide dated resale valuation.",
+      "rule_ids": [
+        "R15"
+      ],
+      "review_status": "draft",
+      "options": [],
+      "show_when": {
+        "field_missing": "trading_valuation",
+        "answer_condition": {
+          "field_key": "vehicle_purpose",
+          "values": [
+            "resale",
+            "inventory"
+          ]
+        }
+      },
+      "source_ids": [],
+      "fields": [
+        {
+          "key": "amount",
+          "type": "money"
+        },
+        {
+          "key": "currency",
+          "type": "currency"
+        },
+        {
+          "key": "valuation_date",
+          "type": "date"
+        },
+        {
+          "key": "source",
+          "type": "text"
+        }
+      ],
+      "requires_contract_review": true
+    },
+    {
+      "question_id": "Q-VEH-04",
+      "category": "vehicle",
+      "scope": "asset",
+      "field_key": "vehicle_loan",
+      "input_type": "single_choice",
+      "question_en": "Is a vehicle loan associated with this asset?",
+      "rule_ids": [
+        "R04",
+        "R15"
+      ],
+      "review_status": "draft",
+      "options": [
+        {
+          "value": "none",
+          "label_en": "None"
+        },
+        {
+          "value": "recorded",
+          "label_en": "Recorded"
+        },
+        {
+          "value": "unrecorded",
+          "label_en": "Unrecorded"
+        },
+        {
+          "value": "unknown",
+          "label_en": "Unknown"
+        }
+      ],
+      "show_when": {
+        "field_missing": "vehicle_loan"
+      },
+      "source_ids": [
+        "IR",
+        "MA",
+        "ZC"
+      ]
+    },
+    {
+      "question_id": "Q-INV-01",
+      "category": "investments",
+      "scope": "asset",
+      "field_key": "investment_type",
+      "input_type": "single_choice",
+      "question_en": "What type of investment is this holding?",
+      "rule_ids": [
+        "R12"
+      ],
+      "review_status": "draft",
+      "options": [
+        {
+          "value": "stocks",
+          "label_en": "Stocks"
+        },
+        {
+          "value": "etf",
+          "label_en": "Etf"
+        },
+        {
+          "value": "mutual_fund",
+          "label_en": "Mutual fund"
+        },
+        {
+          "value": "private_equity",
+          "label_en": "Private equity"
+        },
+        {
+          "value": "retirement",
+          "label_en": "Retirement"
+        },
+        {
+          "value": "sukuk",
+          "label_en": "Sukuk"
+        },
+        {
+          "value": "bonds",
+          "label_en": "Bonds"
+        },
+        {
+          "value": "metal_fund",
+          "label_en": "Metal fund"
+        },
+        {
+          "value": "brokerage_cash",
+          "label_en": "Brokerage cash"
+        },
+        {
+          "value": "other",
+          "label_en": "Other"
+        },
+        {
+          "value": "unknown",
+          "label_en": "Unknown"
+        }
+      ],
+      "show_when": {
+        "field_missing": "investment_type"
+      },
+      "source_ids": [
+        "IR-INVESTMENT",
+        "ZC"
+      ]
+    },
+    {
+      "question_id": "Q-INV-02",
+      "category": "investments",
+      "scope": "asset",
+      "field_key": "investment_purpose",
+      "input_type": "single_choice",
+      "question_en": "Why do you hold this investment?",
+      "rule_ids": [
+        "R12"
+      ],
+      "review_status": "draft",
+      "options": [
+        {
+          "value": "trading",
+          "label_en": "Trading"
+        },
+        {
+          "value": "long_term",
+          "label_en": "Long term"
+        },
+        {
+          "value": "mixed",
+          "label_en": "Mixed"
+        },
+        {
+          "value": "other",
+          "label_en": "Other"
+        },
+        {
+          "value": "unknown",
+          "label_en": "Unknown"
+        }
+      ],
+      "show_when": {
+        "field_missing": "investment_purpose"
+      },
+      "source_ids": [
+        "IR-INVESTMENT",
+        "ZC"
+      ]
+    },
+    {
+      "question_id": "Q-INV-03",
+      "category": "investments",
+      "scope": "asset",
+      "field_key": "underlying_asset_information",
+      "input_type": "object",
+      "question_en": "Provide underlying asset value, share and source if available.",
+      "rule_ids": [
+        "R12"
+      ],
+      "review_status": "draft",
+      "options": [],
+      "show_when": {
+        "field_missing": "underlying_asset_information",
+        "answer_condition": {
+          "field_key": "investment_purpose",
+          "values": [
+            "long_term"
+          ]
+        }
+      },
+      "source_ids": [
+        "IR-INVESTMENT",
+        "ZC"
+      ],
+      "fields": [
+        {
+          "key": "amount",
+          "type": "money"
+        },
+        {
+          "key": "percentage",
+          "type": "decimal"
+        },
+        {
+          "key": "currency",
+          "type": "currency"
+        },
+        {
+          "key": "statement_date",
+          "type": "date"
+        },
+        {
+          "key": "source",
+          "type": "text"
+        }
+      ],
+      "requires_contract_review": true
+    },
+    {
+      "question_id": "Q-INV-04",
+      "category": "investments",
+      "scope": "asset",
+      "field_key": "proxy_preference",
+      "input_type": "single_choice",
+      "question_en": "Would you use an approved documented estimation method?",
+      "rule_ids": [
+        "R12"
+      ],
+      "review_status": "draft",
+      "options": [
+        {
+          "value": "accept_proxy",
+          "label_en": "Accept proxy"
+        },
+        {
+          "value": "decline_proxy",
+          "label_en": "Decline proxy"
+        },
+        {
+          "value": "review",
+          "label_en": "Review"
+        },
+        {
+          "value": "unknown",
+          "label_en": "Unknown"
+        }
+      ],
+      "show_when": {
+        "field_missing": "proxy_preference"
+      },
+      "source_ids": [
+        "IR-INVESTMENT",
+        "ZC"
+      ]
+    },
+    {
+      "question_id": "Q-INV-05",
+      "category": "investments",
+      "scope": "asset",
+      "field_key": "unrecorded_distributions",
+      "input_type": "object",
+      "question_en": "Provide retained dividends not already recorded.",
+      "rule_ids": [
+        "R12",
+        "R03"
+      ],
+      "review_status": "draft",
+      "options": [],
+      "show_when": {
+        "field_missing": "unrecorded_distributions"
+      },
+      "source_ids": [
+        "IR",
+        "IR-INVESTMENT",
+        "MA",
+        "ZC"
+      ],
+      "fields": [
+        {
+          "key": "amount",
+          "type": "money"
+        },
+        {
+          "key": "currency",
+          "type": "currency"
+        },
+        {
+          "key": "valuation_date",
+          "type": "date"
+        }
+      ],
+      "requires_contract_review": true
+    },
+    {
+      "question_id": "Q-INV-06",
+      "category": "investments",
+      "scope": "asset",
+      "field_key": "compliance_status",
+      "input_type": "single_choice",
+      "question_en": "Has this investment been assessed for Sharia compliance?",
+      "rule_ids": [
+        "R12"
+      ],
+      "review_status": "draft",
+      "options": [
+        {
+          "value": "compliant",
+          "label_en": "Compliant"
+        },
+        {
+          "value": "non_compliant",
+          "label_en": "Non compliant"
+        },
+        {
+          "value": "mixed",
+          "label_en": "Mixed"
+        },
+        {
+          "value": "not_assessed",
+          "label_en": "Not assessed"
+        },
+        {
+          "value": "unknown",
+          "label_en": "Unknown"
+        }
+      ],
+      "show_when": {
+        "field_missing": "compliance_status"
+      },
+      "source_ids": [
+        "IR-INVESTMENT",
+        "ZC"
+      ]
+    },
+    {
+      "question_id": "Q-INV-07",
+      "category": "investments",
+      "scope": "asset",
+      "field_key": "mixed_portfolio",
+      "input_type": "single_choice",
+      "question_en": "Does the account include different investment purposes?",
+      "rule_ids": [
+        "R12"
+      ],
+      "review_status": "draft",
+      "options": [
+        {
+          "value": "yes",
+          "label_en": "Yes"
+        },
+        {
+          "value": "no",
+          "label_en": "No"
+        },
+        {
+          "value": "unknown",
+          "label_en": "Unknown"
+        }
+      ],
+      "show_when": {
+        "field_missing": "mixed_portfolio"
+      },
+      "source_ids": [
+        "IR-INVESTMENT",
+        "ZC"
+      ]
+    },
+    {
+      "question_id": "Q-PEN-01",
+      "category": "pension",
+      "scope": "asset",
+      "field_key": "pension_type",
+      "input_type": "single_choice",
+      "question_en": "What retirement arrangement is this?",
+      "rule_ids": [
+        "R17"
+      ],
+      "review_status": "draft",
+      "options": [
+        {
+          "value": "defined_contribution",
+          "label_en": "Defined contribution"
+        },
+        {
+          "value": "defined_benefit",
+          "label_en": "Defined benefit"
+        },
+        {
+          "value": "state_pension",
+          "label_en": "State pension"
+        },
+        {
+          "value": "personal_retirement",
+          "label_en": "Personal retirement"
+        },
+        {
+          "value": "employer_managed",
+          "label_en": "Employer managed"
+        },
+        {
+          "value": "other",
+          "label_en": "Other"
+        },
+        {
+          "value": "unknown",
+          "label_en": "Unknown"
+        }
+      ],
+      "show_when": {
+        "field_missing": "pension_type"
+      },
+      "source_ids": [
+        "IR-PENSION",
+        "ZC"
+      ]
+    },
+    {
+      "question_id": "Q-PEN-02",
+      "category": "pension",
+      "scope": "asset",
+      "field_key": "vested_amount",
+      "input_type": "object",
+      "question_en": "Provide vested amount or share.",
+      "rule_ids": [
+        "R17"
+      ],
+      "review_status": "draft",
+      "options": [],
+      "show_when": {
+        "field_missing": "vested_amount"
+      },
+      "source_ids": [
+        "IR-PENSION",
+        "ZC"
+      ],
+      "fields": [
+        {
+          "key": "amount",
+          "type": "money"
+        },
+        {
+          "key": "percentage",
+          "type": "decimal"
+        },
+        {
+          "key": "currency",
+          "type": "currency"
+        }
+      ],
+      "requires_contract_review": true
+    },
+    {
+      "question_id": "Q-PEN-03",
+      "category": "pension",
+      "scope": "asset",
+      "field_key": "pension_access",
+      "input_type": "single_choice",
+      "question_en": "Can you withdraw funds?",
+      "rule_ids": [
+        "R17"
+      ],
+      "review_status": "draft",
+      "options": [
+        {
+          "value": "accessible",
+          "label_en": "Accessible"
+        },
+        {
+          "value": "partial",
+          "label_en": "Partial"
+        },
+        {
+          "value": "penalties",
+          "label_en": "Penalties"
+        },
+        {
+          "value": "locked",
+          "label_en": "Locked"
+        },
+        {
+          "value": "unknown",
+          "label_en": "Unknown"
+        }
+      ],
+      "show_when": {
+        "field_missing": "pension_access"
+      },
+      "source_ids": [
+        "IR-PENSION",
+        "ZC"
+      ]
+    },
+    {
+      "question_id": "Q-PEN-04",
+      "category": "pension",
+      "scope": "asset",
+      "field_key": "withdrawal_costs",
+      "input_type": "object",
+      "question_en": "Provide estimated taxes and applicable withdrawal penalties.",
+      "rule_ids": [
+        "R17"
+      ],
+      "review_status": "draft",
+      "options": [],
+      "show_when": {
+        "field_missing": "withdrawal_costs",
+        "answer_condition": {
+          "field_key": "pension_access",
+          "values": [
+            "penalties"
+          ]
+        }
+      },
+      "source_ids": [
+        "IR-PENSION",
+        "ZC"
+      ],
+      "fields": [
+        {
+          "key": "tax_amount",
+          "type": "money"
+        },
+        {
+          "key": "penalty_amount",
+          "type": "money"
+        },
+        {
+          "key": "currency",
+          "type": "currency"
+        }
+      ],
+      "requires_contract_review": true
+    },
+    {
+      "question_id": "Q-PEN-05",
+      "category": "pension",
+      "scope": "asset",
+      "field_key": "pension_underlying_assets",
+      "input_type": "object",
+      "question_en": "Provide underlying asset information if available.",
+      "rule_ids": [
+        "R17"
+      ],
+      "review_status": "draft",
+      "options": [],
+      "show_when": {
+        "field_missing": "pension_underlying_assets"
+      },
+      "source_ids": [
+        "IR-PENSION",
+        "ZC"
+      ],
+      "fields": [
+        {
+          "key": "description",
+          "type": "text"
+        },
+        {
+          "key": "source",
+          "type": "text"
+        }
+      ],
+      "requires_contract_review": true
+    },
+    {
+      "question_id": "Q-CRYPTO-01",
+      "category": "crypto",
+      "scope": "asset",
+      "field_key": "crypto_type",
+      "input_type": "single_choice",
+      "question_en": "Which digital asset is this?",
+      "rule_ids": [
+        "R16"
+      ],
+      "review_status": "draft",
+      "options": [
+        {
+          "value": "currency_coin",
+          "label_en": "Currency coin"
+        },
+        {
+          "value": "stablecoin",
+          "label_en": "Stablecoin"
+        },
+        {
+          "value": "investment_token",
+          "label_en": "Investment token"
+        },
+        {
+          "value": "utility_token",
+          "label_en": "Utility token"
+        },
+        {
+          "value": "nft",
+          "label_en": "Nft"
+        },
+        {
+          "value": "defi",
+          "label_en": "Defi"
+        },
+        {
+          "value": "other",
+          "label_en": "Other"
+        },
+        {
+          "value": "unknown",
+          "label_en": "Unknown"
+        }
+      ],
+      "show_when": {
+        "field_missing": "crypto_type"
+      },
+      "source_ids": [
+        "IR-CRYPTO"
+      ]
+    },
+    {
+      "question_id": "Q-CRYPTO-02",
+      "category": "crypto",
+      "scope": "asset",
+      "field_key": "crypto_purpose",
+      "input_type": "single_choice",
+      "question_en": "Why do you hold this asset?",
+      "rule_ids": [
+        "R16"
+      ],
+      "review_status": "draft",
+      "options": [
+        {
+          "value": "money",
+          "label_en": "Money"
+        },
+        {
+          "value": "trading",
+          "label_en": "Trading"
+        },
+        {
+          "value": "investment",
+          "label_en": "Investment"
+        },
+        {
+          "value": "utility",
+          "label_en": "Utility"
+        },
+        {
+          "value": "collection",
+          "label_en": "Collection"
+        },
+        {
+          "value": "yield",
+          "label_en": "Yield"
+        },
+        {
+          "value": "mixed",
+          "label_en": "Mixed"
+        },
+        {
+          "value": "unknown",
+          "label_en": "Unknown"
+        }
+      ],
+      "show_when": {
+        "field_missing": "crypto_purpose"
+      },
+      "source_ids": [
+        "IR-CRYPTO"
+      ]
+    },
+    {
+      "question_id": "Q-CRYPTO-03",
+      "category": "crypto",
+      "scope": "asset",
+      "field_key": "crypto_access",
+      "input_type": "single_choice",
+      "question_en": "Can you access the digital assets?",
+      "rule_ids": [
+        "R16"
+      ],
+      "review_status": "draft",
+      "options": [
+        {
+          "value": "accessible",
+          "label_en": "Accessible"
+        },
+        {
+          "value": "locked",
+          "label_en": "Locked"
+        },
+        {
+          "value": "restricted",
+          "label_en": "Restricted"
+        },
+        {
+          "value": "lost_keys",
+          "label_en": "Lost keys"
+        },
+        {
+          "value": "unknown",
+          "label_en": "Unknown"
+        }
+      ],
+      "show_when": {
+        "field_missing": "crypto_access"
+      },
+      "source_ids": [
+        "IR-CRYPTO"
+      ]
+    },
+    {
+      "question_id": "Q-CRYPTO-04",
+      "category": "crypto",
+      "scope": "asset",
+      "field_key": "unrecorded_rewards",
+      "input_type": "object",
+      "question_en": "Provide unrecorded rewards if any.",
+      "rule_ids": [
+        "R16"
+      ],
+      "review_status": "draft",
+      "options": [],
+      "show_when": {
+        "field_missing": "unrecorded_rewards"
+      },
+      "source_ids": [
+        "IR-CRYPTO"
+      ],
+      "fields": [
+        {
+          "key": "quantity",
+          "type": "decimal"
+        },
+        {
+          "key": "symbol",
+          "type": "text"
+        },
+        {
+          "key": "receipt_date",
+          "type": "date"
+        }
+      ],
+      "requires_contract_review": true
+    },
+    {
+      "question_id": "Q-CRYPTO-05",
+      "category": "crypto",
+      "scope": "asset",
+      "field_key": "crypto_valuation",
+      "input_type": "object",
+      "question_en": "Provide dated valuation and source if available.",
+      "rule_ids": [
+        "R16"
+      ],
+      "review_status": "draft",
+      "options": [],
+      "show_when": {
+        "field_missing": "crypto_valuation"
+      },
+      "source_ids": [
+        "IR-CRYPTO"
+      ],
+      "fields": [
+        {
+          "key": "amount",
+          "type": "money"
+        },
+        {
+          "key": "currency",
+          "type": "currency"
+        },
+        {
+          "key": "valuation_date",
+          "type": "date"
+        },
+        {
+          "key": "source",
+          "type": "text"
+        }
+      ],
+      "requires_contract_review": true
+    },
+    {
+      "question_id": "Q-BUS-01",
+      "category": "business",
+      "scope": "asset",
+      "field_key": "business_category",
+      "input_type": "single_choice",
+      "question_en": "Which business asset is this?",
+      "rule_ids": [
+        "R13"
+      ],
+      "review_status": "draft",
+      "options": [
+        {
+          "value": "business_cash",
+          "label_en": "Business cash"
+        },
+        {
+          "value": "inventory",
+          "label_en": "Inventory"
+        },
+        {
+          "value": "raw_materials",
+          "label_en": "Raw materials"
+        },
+        {
+          "value": "work_in_progress",
+          "label_en": "Work in progress"
+        },
+        {
+          "value": "finished_goods",
+          "label_en": "Finished goods"
+        },
+        {
+          "value": "receivables",
+          "label_en": "Receivables"
+        },
+        {
+          "value": "machinery",
+          "label_en": "Machinery"
+        },
+        {
+          "value": "equipment",
+          "label_en": "Equipment"
+        },
+        {
+          "value": "premises",
+          "label_en": "Premises"
+        },
+        {
+          "value": "company_interest",
+          "label_en": "Company interest"
+        },
+        {
+          "value": "other",
+          "label_en": "Other"
+        },
+        {
+          "value": "unknown",
+          "label_en": "Unknown"
+        }
+      ],
+      "show_when": {
+        "field_missing": "business_category"
+      },
+      "source_ids": [
+        "MA",
+        "ZC"
+      ]
+    },
+    {
+      "question_id": "Q-BUS-02",
+      "category": "business",
+      "scope": "asset",
+      "field_key": "business_purpose",
+      "input_type": "single_choice",
+      "question_en": "Is this asset for sale or operational use?",
+      "rule_ids": [
+        "R13"
+      ],
+      "review_status": "draft",
+      "options": [
+        {
+          "value": "regular_trade",
+          "label_en": "Regular trade"
+        },
+        {
+          "value": "occasional_trade",
+          "label_en": "Occasional trade"
+        },
+        {
+          "value": "operational",
+          "label_en": "Operational"
+        },
+        {
+          "value": "mixed",
+          "label_en": "Mixed"
+        },
+        {
+          "value": "unknown",
+          "label_en": "Unknown"
+        }
+      ],
+      "show_when": {
+        "field_missing": "business_purpose"
+      },
+      "source_ids": [
+        "MA",
+        "ZC"
+      ]
+    },
+    {
+      "question_id": "Q-BUS-03",
+      "category": "business",
+      "scope": "asset",
+      "field_key": "inventory_valuation",
+      "input_type": "object",
+      "question_en": "Provide dated inventory valuation and basis.",
+      "rule_ids": [
+        "R13"
+      ],
+      "review_status": "draft",
+      "options": [],
+      "show_when": {
+        "field_missing": "inventory_valuation",
+        "answer_condition": {
+          "field_key": "business_purpose",
+          "values": [
+            "regular_trade",
+            "occasional_trade"
+          ]
+        }
+      },
+      "source_ids": [
+        "MA",
+        "ZC"
+      ],
+      "fields": [
+        {
+          "key": "amount",
+          "type": "money"
+        },
+        {
+          "key": "currency",
+          "type": "currency"
+        },
+        {
+          "key": "valuation_date",
+          "type": "date"
+        },
+        {
+          "key": "basis",
+          "type": "text"
+        }
+      ],
+      "requires_contract_review": true
+    },
+    {
+      "question_id": "Q-BUS-04",
+      "category": "business",
+      "scope": "asset",
+      "field_key": "business_ownership",
+      "input_type": "object",
+      "question_en": "Provide attributable business ownership.",
+      "rule_ids": [
+        "R13",
+        "R06"
+      ],
+      "review_status": "draft",
+      "options": [],
+      "show_when": {
+        "field_missing": "business_ownership"
+      },
+      "source_ids": [
+        "MA",
+        "ZC"
+      ],
+      "fields": [
+        {
+          "key": "percentage",
+          "type": "decimal"
+        },
+        {
+          "key": "attributable_amount",
+          "type": "money"
+        },
+        {
+          "key": "currency",
+          "type": "currency"
+        }
+      ],
+      "requires_contract_review": true
+    },
+    {
+      "question_id": "Q-BUS-05",
+      "category": "business",
+      "scope": "asset",
+      "field_key": "business_zakat_paid",
+      "input_type": "single_choice",
+      "question_en": "Has the business paid Zakat for this share and period?",
+      "rule_ids": [
+        "R13",
+        "R19"
+      ],
+      "review_status": "draft",
+      "options": [
+        {
+          "value": "none",
+          "label_en": "None"
+        },
+        {
+          "value": "paid_for_share",
+          "label_en": "Paid for share"
+        },
+        {
+          "value": "partial",
+          "label_en": "Partial"
+        },
+        {
+          "value": "unknown",
+          "label_en": "Unknown"
+        }
+      ],
+      "show_when": {
+        "field_missing": "business_zakat_paid"
+      },
+      "source_ids": [
+        "MA",
+        "ZC"
+      ]
+    },
+    {
+      "question_id": "Q-BUS-06",
+      "category": "business",
+      "scope": "asset",
+      "field_key": "business_overlap",
+      "input_type": "single_choice",
+      "question_en": "Is the asset counted in another account?",
+      "rule_ids": [
+        "R13",
+        "R08"
+      ],
+      "review_status": "draft",
+      "options": [
+        {
+          "value": "no",
+          "label_en": "No"
+        },
+        {
+          "value": "yes",
+          "label_en": "Yes"
+        },
+        {
+          "value": "partial",
+          "label_en": "Partial"
+        },
+        {
+          "value": "unknown",
+          "label_en": "Unknown"
+        }
+      ],
+      "show_when": {
+        "field_missing": "business_overlap"
+      },
+      "source_ids": [
+        "MA",
+        "ZC"
+      ]
+    },
+    {
+      "question_id": "Q-REC-01",
+      "category": "receivables",
+      "scope": "asset",
+      "field_key": "receivable_type",
+      "input_type": "single_choice",
+      "question_en": "What kind of money is owed to you?",
+      "rule_ids": [
+        "R14"
+      ],
+      "review_status": "draft",
+      "options": [
+        {
+          "value": "personal_loan",
+          "label_en": "Personal loan"
+        },
+        {
+          "value": "invoice",
+          "label_en": "Invoice"
+        },
+        {
+          "value": "salary",
+          "label_en": "Salary"
+        },
+        {
+          "value": "rent",
+          "label_en": "Rent"
+        },
+        {
+          "value": "refund",
+          "label_en": "Refund"
+        },
+        {
+          "value": "other",
+          "label_en": "Other"
+        },
+        {
+          "value": "unknown",
+          "label_en": "Unknown"
+        }
+      ],
+      "show_when": {
+        "field_missing": "receivable_type"
+      },
+      "source_ids": [
+        "IR",
+        "ZC"
+      ]
+    },
+    {
+      "question_id": "Q-REC-02",
+      "category": "receivables",
+      "scope": "asset",
+      "field_key": "payment_status",
+      "input_type": "single_choice",
+      "question_en": "What is the payment status?",
+      "rule_ids": [
+        "R14"
+      ],
+      "review_status": "draft",
+      "options": [
+        {
+          "value": "due",
+          "label_en": "Due"
+        },
+        {
+          "value": "overdue",
+          "label_en": "Overdue"
+        },
+        {
+          "value": "future",
+          "label_en": "Future"
+        },
+        {
+          "value": "scheduled",
+          "label_en": "Scheduled"
+        },
+        {
+          "value": "disputed",
+          "label_en": "Disputed"
+        },
+        {
+          "value": "written_off",
+          "label_en": "Written off"
+        },
+        {
+          "value": "unknown",
+          "label_en": "Unknown"
+        }
+      ],
+      "show_when": {
+        "field_missing": "payment_status"
+      },
+      "source_ids": [
+        "IR",
+        "ZC"
+      ]
+    },
+    {
+      "question_id": "Q-REC-03",
+      "category": "receivables",
+      "scope": "asset",
+      "field_key": "recoverability",
+      "input_type": "single_choice",
+      "question_en": "How likely is repayment?",
+      "rule_ids": [
+        "R14"
+      ],
+      "review_status": "draft",
+      "options": [
+        {
+          "value": "recoverable",
+          "label_en": "Recoverable"
+        },
+        {
+          "value": "uncertain",
+          "label_en": "Uncertain"
+        },
+        {
+          "value": "doubtful",
+          "label_en": "Doubtful"
+        },
+        {
+          "value": "unrecoverable",
+          "label_en": "Unrecoverable"
+        },
+        {
+          "value": "unknown",
+          "label_en": "Unknown"
+        }
+      ],
+      "show_when": {
+        "field_missing": "recoverability"
+      },
+      "source_ids": [
+        "IR",
+        "ZC"
+      ]
+    },
+    {
+      "question_id": "Q-REC-04",
+      "category": "receivables",
+      "scope": "asset",
+      "field_key": "expected_recovery",
+      "input_type": "object",
+      "question_en": "Provide expected recoverable amount, currency and date.",
+      "rule_ids": [
+        "R14"
+      ],
+      "review_status": "draft",
+      "options": [],
+      "show_when": {
+        "field_missing": "expected_recovery"
+      },
+      "source_ids": [
+        "IR",
+        "ZC"
+      ],
+      "fields": [
+        {
+          "key": "amount",
+          "type": "money"
+        },
+        {
+          "key": "currency",
+          "type": "currency"
+        },
+        {
+          "key": "expected_date",
+          "type": "date"
+        }
+      ],
+      "requires_contract_review": true
+    },
+    {
+      "question_id": "Q-OTHER-01",
+      "category": "other_assets",
+      "scope": "asset",
+      "field_key": "other_category",
+      "input_type": "single_choice",
+      "question_en": "What is this asset?",
+      "rule_ids": [
+        "R18"
+      ],
+      "review_status": "draft",
+      "options": [
+        {
+          "value": "metal",
+          "label_en": "Metal"
+        },
+        {
+          "value": "cash",
+          "label_en": "Cash"
+        },
+        {
+          "value": "receivables",
+          "label_en": "Receivables"
+        },
+        {
+          "value": "business",
+          "label_en": "Business"
+        },
+        {
+          "value": "gemstones",
+          "label_en": "Gemstones"
+        },
+        {
+          "value": "collectibles",
+          "label_en": "Collectibles"
+        },
+        {
+          "value": "household",
+          "label_en": "Household"
+        },
+        {
+          "value": "equipment",
+          "label_en": "Equipment"
+        },
+        {
+          "value": "livestock",
+          "label_en": "Livestock"
+        },
+        {
+          "value": "agricultural",
+          "label_en": "Agricultural"
+        },
+        {
+          "value": "inheritance",
+          "label_en": "Inheritance"
+        },
+        {
+          "value": "gift",
+          "label_en": "Gift"
+        },
+        {
+          "value": "natural_resources",
+          "label_en": "Natural resources"
+        },
+        {
+          "value": "other",
+          "label_en": "Other"
+        },
+        {
+          "value": "unknown",
+          "label_en": "Unknown"
+        }
+      ],
+      "show_when": {
+        "field_missing": "other_category"
+      },
+      "source_ids": []
+    },
+    {
+      "question_id": "Q-OTHER-02",
+      "category": "other_assets",
+      "scope": "asset",
+      "field_key": "other_purpose",
+      "input_type": "single_choice",
+      "question_en": "What is the intended use?",
+      "rule_ids": [
+        "R18"
+      ],
+      "review_status": "draft",
+      "options": [
+        {
+          "value": "personal",
+          "label_en": "Personal"
+        },
+        {
+          "value": "savings",
+          "label_en": "Savings"
+        },
+        {
+          "value": "income",
+          "label_en": "Income"
+        },
+        {
+          "value": "resale",
+          "label_en": "Resale"
+        },
+        {
+          "value": "operations",
+          "label_en": "Operations"
+        },
+        {
+          "value": "other",
+          "label_en": "Other"
+        },
+        {
+          "value": "unknown",
+          "label_en": "Unknown"
+        }
+      ],
+      "show_when": {
+        "field_missing": "other_purpose"
+      },
+      "source_ids": []
+    },
+    {
+      "question_id": "Q-OTHER-03",
+      "category": "other_assets",
+      "scope": "asset",
+      "field_key": "other_valuation",
+      "input_type": "object",
+      "question_en": "Provide dated valuation.",
+      "rule_ids": [
+        "R18"
+      ],
+      "review_status": "draft",
+      "options": [],
+      "show_when": {
+        "field_missing": "other_valuation"
+      },
+      "source_ids": [],
+      "fields": [
+        {
+          "key": "amount",
+          "type": "money"
+        },
+        {
+          "key": "currency",
+          "type": "currency"
+        },
+        {
+          "key": "valuation_date",
+          "type": "date"
+        },
+        {
+          "key": "source",
+          "type": "text"
+        }
+      ],
+      "requires_contract_review": true
+    },
+    {
+      "question_id": "Q-OTHER-04",
+      "category": "other_assets",
+      "scope": "asset",
+      "field_key": "acquisition_date",
+      "input_type": "date",
+      "question_en": "When did you acquire ownership?",
+      "rule_ids": [
+        "R18"
+      ],
+      "review_status": "draft",
+      "options": [],
+      "show_when": {
+        "field_missing": "acquisition_date"
+      },
+      "source_ids": []
+    },
+    {
+      "question_id": "Q-CC-01",
+      "category": "credit_card",
+      "scope": "liability",
+      "field_key": "credit_interest",
+      "input_type": "single_choice",
+      "question_en": "Does the balance contain interest?",
+      "rule_ids": [
+        "R04"
+      ],
+      "review_status": "draft",
+      "options": [
+        {
+          "value": "no",
+          "label_en": "No"
+        },
+        {
+          "value": "yes",
+          "label_en": "Yes"
+        },
+        {
+          "value": "unknown",
+          "label_en": "Unknown"
+        }
+      ],
+      "show_when": {
+        "field_missing": "credit_interest"
+      },
+      "source_ids": [
+        "IR",
+        "MA",
+        "ZC"
+      ]
+    },
+    {
+      "question_id": "Q-CC-02",
+      "category": "credit_card",
+      "scope": "liability",
+      "field_key": "credit_payment_schedule",
+      "input_type": "object",
+      "question_en": "Provide principal due, arrears, dates and interest separately.",
+      "rule_ids": [
+        "R04"
+      ],
+      "review_status": "draft",
+      "options": [],
+      "show_when": {
+        "field_missing": "credit_payment_schedule"
+      },
+      "source_ids": [
+        "IR",
+        "MA",
+        "ZC"
+      ],
+      "fields": [
+        {
+          "key": "due_principal",
+          "type": "money"
+        },
+        {
+          "key": "overdue_principal",
+          "type": "money"
+        },
+        {
+          "key": "upcoming_principal",
+          "type": "money"
+        },
+        {
+          "key": "currency",
+          "type": "currency"
+        },
+        {
+          "key": "due_date",
+          "type": "date"
+        }
+      ],
+      "requires_contract_review": true
+    },
+    {
+      "question_id": "Q-CC-03",
+      "category": "credit_card",
+      "scope": "liability",
+      "field_key": "intended_repayment",
+      "input_type": "decimal",
+      "question_en": "Principal intended to be repaid at Zakat payment.",
+      "rule_ids": [
+        "R04"
+      ],
+      "review_status": "draft",
+      "options": [],
+      "show_when": {
+        "field_missing": "intended_repayment"
+      },
+      "source_ids": [
+        "IR",
+        "MA",
+        "ZC"
+      ]
+    },
+    {
+      "question_id": "Q-LOAN-01",
+      "category": "loan",
+      "scope": "liability",
+      "field_key": "loan_type",
+      "input_type": "single_choice",
+      "question_en": "What type of financing is this?",
+      "rule_ids": [
+        "R04"
+      ],
+      "review_status": "draft",
+      "options": [
+        {
+          "value": "personal",
+          "label_en": "Personal"
+        },
+        {
+          "value": "mortgage",
+          "label_en": "Mortgage"
+        },
+        {
+          "value": "vehicle",
+          "label_en": "Vehicle"
+        },
+        {
+          "value": "student",
+          "label_en": "Student"
+        },
+        {
+          "value": "business",
+          "label_en": "Business"
+        },
+        {
+          "value": "installment",
+          "label_en": "Installment"
+        },
+        {
+          "value": "interest_free",
+          "label_en": "Interest free"
+        },
+        {
+          "value": "other",
+          "label_en": "Other"
+        },
+        {
+          "value": "unknown",
+          "label_en": "Unknown"
+        }
+      ],
+      "show_when": {
+        "field_missing": "loan_type"
+      },
+      "source_ids": [
+        "IR",
+        "MA",
+        "ZC"
+      ]
+    },
+    {
+      "question_id": "Q-LOAN-02",
+      "category": "loan",
+      "scope": "liability",
+      "field_key": "repayment_structure",
+      "input_type": "single_choice",
+      "question_en": "How is this financing repaid?",
+      "rule_ids": [
+        "R04"
+      ],
+      "review_status": "draft",
+      "options": [
+        {
+          "value": "immediate",
+          "label_en": "Immediate"
+        },
+        {
+          "value": "monthly",
+          "label_en": "Monthly"
+        },
+        {
+          "value": "quarterly",
+          "label_en": "Quarterly"
+        },
+        {
+          "value": "annual",
+          "label_en": "Annual"
+        },
+        {
+          "value": "deferred",
+          "label_en": "Deferred"
+        },
+        {
+          "value": "income_contingent",
+          "label_en": "Income contingent"
+        },
+        {
+          "value": "no_schedule",
+          "label_en": "No schedule"
+        },
+        {
+          "value": "unknown",
+          "label_en": "Unknown"
+        }
+      ],
+      "show_when": {
+        "field_missing": "repayment_structure"
+      },
+      "source_ids": [
+        "IR",
+        "MA",
+        "ZC"
+      ]
+    },
+    {
+      "question_id": "Q-LOAN-03",
+      "category": "loan",
+      "scope": "liability",
+      "field_key": "due_principal",
+      "input_type": "object",
+      "question_en": "Provide currently due and overdue principal separately.",
+      "rule_ids": [
+        "R04"
+      ],
+      "review_status": "draft",
+      "options": [],
+      "show_when": {
+        "field_missing": "due_principal"
+      },
+      "source_ids": [
+        "IR",
+        "MA",
+        "ZC"
+      ],
+      "fields": [
+        {
+          "key": "due_principal",
+          "type": "money"
+        },
+        {
+          "key": "overdue_principal",
+          "type": "money"
+        },
+        {
+          "key": "currency",
+          "type": "currency"
+        }
+      ],
+      "requires_contract_review": true
+    },
+    {
+      "question_id": "Q-LOAN-04",
+      "category": "loan",
+      "scope": "liability",
+      "field_key": "upcoming_principal",
+      "input_type": "object",
+      "question_en": "Provide principal repayments and dates in next 12 months.",
+      "rule_ids": [
+        "R04"
+      ],
+      "review_status": "draft",
+      "options": [],
+      "show_when": {
+        "field_missing": "upcoming_principal"
+      },
+      "source_ids": [
+        "IR",
+        "MA",
+        "ZC"
+      ],
+      "fields": [
+        {
+          "key": "principal_amount",
+          "type": "money"
+        },
+        {
+          "key": "interest_amount",
+          "type": "money"
+        },
+        {
+          "key": "currency",
+          "type": "currency"
+        }
+      ],
+      "requires_contract_review": true
+    },
+    {
+      "question_id": "Q-LOAN-05",
+      "category": "loan",
+      "scope": "liability",
+      "field_key": "intended_repayment",
+      "input_type": "decimal",
+      "question_en": "Principal intended to be repaid at Zakat payment.",
+      "rule_ids": [
+        "R04"
+      ],
+      "review_status": "draft",
+      "options": [],
+      "show_when": {
+        "field_missing": "intended_repayment"
+      },
+      "source_ids": [
+        "IR",
+        "MA",
+        "ZC"
+      ]
+    },
+    {
+      "question_id": "Q-LOAN-06",
+      "category": "loan",
+      "scope": "liability",
+      "field_key": "repayment_required",
+      "input_type": "single_choice",
+      "question_en": "Are repayments currently required?",
+      "rule_ids": [
+        "R04"
+      ],
+      "review_status": "draft",
+      "options": [
+        {
+          "value": "yes",
+          "label_en": "Yes"
+        },
+        {
+          "value": "future",
+          "label_en": "Future"
+        },
+        {
+          "value": "income_contingent",
+          "label_en": "Income contingent"
+        },
+        {
+          "value": "no",
+          "label_en": "No"
+        },
+        {
+          "value": "unknown",
+          "label_en": "Unknown"
+        }
+      ],
+      "show_when": {
+        "field_missing": "repayment_required"
+      },
+      "source_ids": [
+        "IR",
+        "MA",
+        "ZC"
+      ]
+    },
+    {
+      "question_id": "Q-LIAB-01",
+      "category": "liabilities",
+      "scope": "liability",
+      "field_key": "liability_category",
+      "input_type": "single_choice",
+      "question_en": "What obligation is this?",
+      "rule_ids": [
+        "R04"
+      ],
+      "review_status": "draft",
+      "options": [
+        {
+          "value": "tax",
+          "label_en": "Tax"
+        },
+        {
+          "value": "wages",
+          "label_en": "Wages"
+        },
+        {
+          "value": "rent",
+          "label_en": "Rent"
+        },
+        {
+          "value": "utilities",
+          "label_en": "Utilities"
+        },
+        {
+          "value": "supplier",
+          "label_en": "Supplier"
+        },
+        {
+          "value": "credit_purchase",
+          "label_en": "Credit purchase"
+        },
+        {
+          "value": "personal",
+          "label_en": "Personal"
+        },
+        {
+          "value": "business",
+          "label_en": "Business"
+        },
+        {
+          "value": "other",
+          "label_en": "Other"
+        },
+        {
+          "value": "unknown",
+          "label_en": "Unknown"
+        }
+      ],
+      "show_when": {
+        "field_missing": "liability_category"
+      },
+      "source_ids": [
+        "IR",
+        "MA",
+        "ZC"
+      ]
+    },
+    {
+      "question_id": "Q-LIAB-02",
+      "category": "liabilities",
+      "scope": "liability",
+      "field_key": "obligation_status",
+      "input_type": "single_choice",
+      "question_en": "When is this obligation payable?",
+      "rule_ids": [
+        "R04"
+      ],
+      "review_status": "draft",
+      "options": [
+        {
+          "value": "due",
+          "label_en": "Due"
+        },
+        {
+          "value": "overdue",
+          "label_en": "Overdue"
+        },
+        {
+          "value": "future",
+          "label_en": "Future"
+        },
+        {
+          "value": "estimated",
+          "label_en": "Estimated"
+        },
+        {
+          "value": "disputed",
+          "label_en": "Disputed"
+        },
+        {
+          "value": "unknown",
+          "label_en": "Unknown"
+        }
+      ],
+      "show_when": {
+        "field_missing": "obligation_status"
+      },
+      "source_ids": [
+        "IR",
+        "MA",
+        "ZC"
+      ]
+    },
+    {
+      "question_id": "Q-LIAB-03",
+      "category": "liabilities",
+      "scope": "liability",
+      "field_key": "obligation_details",
+      "input_type": "object",
+      "question_en": "Provide principal, due date, schedule and interest separately.",
+      "rule_ids": [
+        "R04"
+      ],
+      "review_status": "draft",
+      "options": [],
+      "show_when": {
+        "field_missing": "obligation_details"
+      },
+      "source_ids": [
+        "IR",
+        "MA",
+        "ZC"
+      ],
+      "fields": [
+        {
+          "key": "amount",
+          "type": "money"
+        },
+        {
+          "key": "due_amount",
+          "type": "money"
+        },
+        {
+          "key": "currency",
+          "type": "currency"
+        },
+        {
+          "key": "due_date",
+          "type": "date"
+        }
+      ],
+      "requires_contract_review": true
+    },
+    {
+      "question_id": "Q-LIAB-04",
+      "category": "liabilities",
+      "scope": "liability",
+      "field_key": "liability_overlap",
+      "input_type": "single_choice",
+      "question_en": "Is this liability recorded elsewhere?",
+      "rule_ids": [
+        "R04",
+        "R08"
+      ],
+      "review_status": "draft",
+      "options": [
+        {
+          "value": "no",
+          "label_en": "No"
+        },
+        {
+          "value": "yes",
+          "label_en": "Yes"
+        },
+        {
+          "value": "partial",
+          "label_en": "Partial"
+        },
+        {
+          "value": "unknown",
+          "label_en": "Unknown"
+        }
+      ],
+      "show_when": {
+        "field_missing": "liability_overlap"
+      },
+      "source_ids": [
+        "IR",
+        "MA",
+        "ZC"
+      ]
+    },
+    {
+      "question_id": "Q-EXT-01",
+      "category": "general",
+      "scope": "assessment",
+      "field_key": "external_asset_status",
+      "input_type": "multiple_choice",
+      "question_en": "Which assets are not recorded in Sure?",
+      "rule_ids": [
+        "R07"
+      ],
+      "review_status": "draft",
+      "options": [
+        {
+          "value": "cash",
+          "label_en": "Cash"
+        },
+        {
+          "value": "metal",
+          "label_en": "Metal"
+        },
+        {
+          "value": "investments",
+          "label_en": "Investments"
+        },
+        {
+          "value": "pension",
+          "label_en": "Pension"
+        },
+        {
+          "value": "crypto",
+          "label_en": "Crypto"
+        },
+        {
+          "value": "property",
+          "label_en": "Property"
+        },
+        {
+          "value": "vehicle",
+          "label_en": "Vehicle"
+        },
+        {
+          "value": "business",
+          "label_en": "Business"
+        },
+        {
+          "value": "receivables",
+          "label_en": "Receivables"
+        },
+        {
+          "value": "other_assets",
+          "label_en": "Other Assets"
+        },
+        {
+          "value": "none",
+          "label_en": "None"
+        },
+        {
+          "value": "unknown",
+          "label_en": "Unknown"
+        }
+      ],
+      "show_when": {
+        "field_missing": "external_asset_status"
+      },
+      "source_ids": []
+    },
+    {
+      "question_id": "Q-EXT-02",
+      "category": "general",
+      "scope": "assessment",
+      "field_key": "external_asset_details",
+      "input_type": "object",
+      "question_en": "Provide category, amount, ownership, currency and dates for each unrecorded asset.",
+      "rule_ids": [
+        "R07"
+      ],
+      "review_status": "draft",
+      "options": [],
+      "show_when": {
+        "field_missing": "external_asset_details",
+        "answer_condition": {
+          "field_key": "external_asset_status",
+          "values": [
+            "cash",
+            "metal",
+            "investments",
+            "pension",
+            "crypto",
+            "property",
+            "vehicle",
+            "business",
+            "receivables",
+            "other_assets"
+          ]
+        }
+      },
+      "source_ids": [],
+      "fields": [
+        {
+          "key": "category",
+          "type": "text"
+        },
+        {
+          "key": "amount",
+          "type": "money"
+        },
+        {
+          "key": "currency",
+          "type": "currency"
+        },
+        {
+          "key": "acquisition_date",
+          "type": "date"
+        },
+        {
+          "key": "valuation_date",
+          "type": "date"
+        }
+      ],
+      "requires_contract_review": true
+    },
+    {
+      "question_id": "Q-EXT-03",
+      "category": "general",
+      "scope": "assessment",
+      "field_key": "external_liability_status",
+      "input_type": "multiple_choice",
+      "question_en": "Which liabilities are not recorded in Sure?",
+      "rule_ids": [
+        "R04",
+        "R07"
+      ],
+      "review_status": "draft",
+      "options": [
+        {
+          "value": "loan",
+          "label_en": "Loan"
+        },
+        {
+          "value": "credit_card",
+          "label_en": "Credit Card"
+        },
+        {
+          "value": "tax",
+          "label_en": "Tax"
+        },
+        {
+          "value": "rent",
+          "label_en": "Rent"
+        },
+        {
+          "value": "wages",
+          "label_en": "Wages"
+        },
+        {
+          "value": "supplier",
+          "label_en": "Supplier"
+        },
+        {
+          "value": "other",
+          "label_en": "Other"
+        },
+        {
+          "value": "none",
+          "label_en": "None"
+        },
+        {
+          "value": "unknown",
+          "label_en": "Unknown"
+        }
+      ],
+      "show_when": {
+        "field_missing": "external_liability_status"
+      },
+      "source_ids": [
+        "IR",
+        "MA",
+        "ZC"
+      ]
+    },
+    {
+      "question_id": "Q-EXT-04",
+      "category": "general",
+      "scope": "assessment",
+      "field_key": "scope_complete",
+      "input_type": "single_choice",
+      "question_en": "Have all relevant assets and liabilities been included?",
+      "rule_ids": [
+        "R07",
+        "R08"
+      ],
+      "review_status": "draft",
+      "options": [
+        {
+          "value": "complete",
+          "label_en": "Complete"
+        },
+        {
+          "value": "partial",
+          "label_en": "Partial"
+        },
+        {
+          "value": "unknown",
+          "label_en": "Unknown"
+        }
+      ],
+      "show_when": {
+        "field_missing": "scope_complete"
+      },
+      "source_ids": []
+    },
+    {
+      "question_id": "Q-PAY-01",
+      "category": "general",
+      "scope": "assessment",
+      "field_key": "prior_zakat_payment",
+      "input_type": "single_choice",
+      "question_en": "Have you made Zakat payments for this assessment period?",
+      "rule_ids": [
+        "R19"
+      ],
+      "review_status": "draft",
+      "options": [
+        {
+          "value": "none",
+          "label_en": "None"
+        },
+        {
+          "value": "partial",
+          "label_en": "Partial"
+        },
+        {
+          "value": "paid_full",
+          "label_en": "Paid full"
+        },
+        {
+          "value": "unknown",
+          "label_en": "Unknown"
+        }
+      ],
+      "show_when": {
+        "field_missing": "prior_zakat_payment"
+      },
+      "source_ids": []
+    },
+    {
+      "question_id": "Q-PAY-02",
+      "category": "general",
+      "scope": "assessment",
+      "field_key": "prior_payment_details",
+      "input_type": "object",
+      "question_en": "Provide amount, date, currency and intended period.",
+      "rule_ids": [
+        "R19"
+      ],
+      "review_status": "draft",
+      "options": [],
+      "show_when": {
+        "field_missing": "prior_payment_details",
+        "answer_condition": {
+          "field_key": "prior_zakat_payment",
+          "values": [
+            "partial",
+            "paid_full"
+          ]
+        }
+      },
+      "source_ids": [],
+      "fields": [
+        {
+          "key": "amount",
+          "type": "money"
+        },
+        {
+          "key": "currency",
+          "type": "currency"
+        },
+        {
+          "key": "payment_date",
+          "type": "date"
+        },
+        {
+          "key": "assessment_period",
+          "type": "text"
+        }
+      ],
+      "requires_contract_review": true
+    }
+  ],
+  "legacy_question_aliases": {
+    "Q01": "Q-GEN-02",
+    "Q02": "Q-OWN-01",
+    "Q03": "Q-EXT-01",
+    "Q04": null,
+    "Q05": "Q-GEN-05"
+  },
+  "methodology_strategy": {
+    "mode": "common_ground_first",
+    "default_policy_id": null,
+    "mandatory_madhhab_selection": false,
+    "selection_rule": "explicit consent to a supported coherent methodology; no automatic default or mixing",
+    "source_agreement_is_not_scholarly_consensus": true
+  }
+}
