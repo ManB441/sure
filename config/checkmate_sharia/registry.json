@@ -6,7 +6,7 @@
       "institution": "Muslim Aid",
       "url": "https://www.muslimaid.org/what-we-do/religious-dues/zakah-guide-summary/",
       "section": "Approach and Zakat Calculator",
-      "verification": "search_excerpt_confirmed_weights_full_page_unavailable_2026-12-04"
+      "verification": "official_search_excerpt_rechecked_calculator_only"
     },
     "ZC": {
       "institution": "Zaytuna College",
@@ -101,7 +101,11 @@
         "وزن الذهب",
         "وزن الفضة",
         "سعر المعدن",
-        "تاريخ التقييم"
+        "تاريخ التقييم",
+        "النصاب حد الذهب الفضة",
+        "حد",
+        "الذهب",
+        "الفضة"
       ],
       "keywords_en": [
         "nisab",
@@ -111,13 +115,15 @@
         "grams",
         "dated metal price",
         "valuation date",
-        "zakat threshold"
+        "zakat threshold",
+        "nisab threshold gold silver"
       ],
       "evidence": [
         {
           "source_id": "MA",
           "summary": "87.48 g gold; 612.36 g silver.",
-          "verification_status": "excerpt_only"
+          "verification_status": "search_excerpt_rechecked",
+          "verification_note": "Official calculator excerpt rechecked; full distribution guide and detailed jurisprudence not reviewed."
         },
         {
           "source_id": "ZC",
@@ -136,7 +142,11 @@
         }
       ],
       "comparison_status": "disputed_parameters",
-      "comparison_summary": "MA and IR use 87.48/612.36 g; ZC uses approximately 85/595 g. No averaging."
+      "comparison_summary": "MA and IR use 87.48/612.36 g; ZC uses approximately 85/595 g. No averaging.",
+      "question_ids": [
+        "Q-GEN-02",
+        "Q-GEN-03"
+      ]
     },
     {
       "rule_id": "R02",
@@ -167,7 +177,11 @@
         "ذكرى الزكاة",
         "استمرار النصاب",
         "انقطاع الحول",
-        "المال الجديد"
+        "المال الجديد",
+        "الحول السنة القمرية حولان الحول",
+        "السنة",
+        "القمرية",
+        "حولان"
       ],
       "keywords_en": [
         "hawl",
@@ -179,13 +193,17 @@
         "historical balance",
         "depletion",
         "reset",
-        "new wealth"
+        "new wealth",
+        "hawl lunar year anniversary",
+        "lunar",
+        "year"
       ],
       "evidence": [
         {
           "source_id": "MA",
           "summary": "Calculator describes assets held over a lunar year.",
-          "verification_status": "excerpt_only"
+          "verification_status": "search_excerpt_rechecked",
+          "verification_note": "Official calculator excerpt rechecked; full distribution guide and detailed jurisprudence not reviewed."
         },
         {
           "source_id": "ZC",
@@ -204,7 +222,15 @@
         }
       ],
       "comparison_status": "disputed_conditions",
-      "comparison_summary": "ZC describes endpoint exception and maintained threshold; MA and IR describe lunar-year threshold. Reset and new wealth need review."
+      "comparison_summary": "ZC describes endpoint exception and maintained threshold; MA and IR describe lunar-year threshold. Reset and new wealth need review.",
+      "question_ids": [
+        "Q-GEN-01",
+        "Q-GEN-04",
+        "Q-GEN-04A",
+        "Q-GEN-05",
+        "Q-GEN-06",
+        "Q-CASH-04"
+      ]
     },
     {
       "rule_id": "R03",
@@ -232,7 +258,12 @@
         "الحساب البنكي",
         "المدخرات",
         "الودائع",
-        "المال المملوك"
+        "المال المملوك",
+        "النقد النقود المدخرات الحساب البنكي المال",
+        "النقود",
+        "الحساب",
+        "البنكي",
+        "المال"
       ],
       "keywords_en": [
         "cash",
@@ -241,13 +272,18 @@
         "deposit",
         "owned cash",
         "eligible cash",
-        "account balance"
+        "account balance",
+        "cash savings bank deposits money",
+        "bank",
+        "deposits",
+        "money"
       ],
       "evidence": [
         {
           "source_id": "MA",
           "summary": "Cash in bank, on hand and earmarked savings are listed.",
-          "verification_status": "excerpt_only"
+          "verification_status": "search_excerpt_rechecked",
+          "verification_note": "Official calculator excerpt rechecked; full distribution guide and detailed jurisprudence not reviewed."
         },
         {
           "source_id": "ZC",
@@ -266,7 +302,17 @@
         }
       ],
       "comparison_status": "shared_principle",
-      "comparison_summary": "All three identify cash and bank savings as relevant; ownership, aggregation and Hawl still apply."
+      "comparison_summary": "All three identify cash and bank savings as relevant; ownership, aggregation and Hawl still apply.",
+      "question_ids": [
+        "Q-CASH-01",
+        "Q-CASH-02",
+        "Q-CASH-02A",
+        "Q-CASH-03",
+        "Q-CASH-04",
+        "Q-PROP-04",
+        "Q-VEH-02",
+        "Q-INV-05"
+      ]
     },
     {
       "rule_id": "R04",
@@ -293,7 +339,10 @@
         "أصل الدين",
         "تاريخ الاستحقاق",
         "بطاقة ائتمان",
-        "قرض"
+        "قرض",
+        "الديون الالتزامات القروض الدين",
+        "القروض",
+        "الدين"
       ],
       "keywords_en": [
         "liability",
@@ -303,13 +352,19 @@
         "due date",
         "credit card",
         "loan",
-        "debt deduction"
+        "debt deduction",
+        "debts liabilities loans credit",
+        "debts",
+        "liabilities",
+        "loans",
+        "credit"
       ],
       "evidence": [
         {
           "source_id": "MA",
           "summary": "Calculator lists borrowing, credit purchases and immediately due expenses.",
-          "verification_status": "excerpt_only"
+          "verification_status": "search_excerpt_rechecked",
+          "verification_note": "Official calculator excerpt rechecked; full distribution guide and detailed jurisprudence not reviewed."
         },
         {
           "source_id": "ZC",
@@ -328,7 +383,25 @@
         }
       ],
       "comparison_status": "disputed_conditions",
-      "comparison_summary": "MA lists debts and due expenses; ZC limits debt input to intended payment; IR has short-term liability guidance. No universal deduction."
+      "comparison_summary": "MA lists debts and due expenses; ZC limits debt input to intended payment; IR has short-term liability guidance. No universal deduction.",
+      "question_ids": [
+        "Q-PROP-07",
+        "Q-VEH-04",
+        "Q-CC-01",
+        "Q-CC-02",
+        "Q-CC-03",
+        "Q-LOAN-01",
+        "Q-LOAN-02",
+        "Q-LOAN-03",
+        "Q-LOAN-04",
+        "Q-LOAN-05",
+        "Q-LOAN-06",
+        "Q-LIAB-01",
+        "Q-LIAB-02",
+        "Q-LIAB-03",
+        "Q-LIAB-04",
+        "Q-EXT-03"
+      ]
     },
     {
       "rule_id": "R05",
@@ -354,14 +427,22 @@
         "نسبة الزكاة",
         "٢٫٥٪",
         "٢.٥٪",
-        "المال المستحق للزكاة"
+        "المال المستحق للزكاة",
+        "نسبة الزكاة مقدار الزكاة",
+        "نسبة",
+        "الزكاة",
+        "مقدار"
       ],
       "keywords_en": [
         "zakat rate",
         "2.5%",
         "cash rate",
         "lunar year",
-        "eligible wealth"
+        "eligible wealth",
+        "rate percentage zakat",
+        "rate",
+        "percentage",
+        "zakat"
       ],
       "evidence": [
         {
@@ -376,7 +457,8 @@
         }
       ],
       "comparison_status": "partially_corroborated",
-      "comparison_summary": "MA and IR publish 2.5% for qualifying wealth; ZC visible page does not explicitly state rate."
+      "comparison_summary": "MA and IR publish 2.5% for qualifying wealth; ZC visible page does not explicitly state rate.",
+      "question_ids": []
     },
     {
       "rule_id": "R06",
@@ -397,7 +479,11 @@
         "ملكية مشتركة",
         "نسبة الملكية",
         "ملكية الغير",
-        "إمكانية التصرف"
+        "إمكانية التصرف",
+        "الملكية المشتركة ملكية المال",
+        "المشتركة",
+        "ملكية",
+        "المال"
       ],
       "keywords_en": [
         "ownership",
@@ -406,11 +492,21 @@
         "ownership percentage",
         "third party",
         "trust",
-        "access permission"
+        "access permission",
+        "ownership joint beneficial",
+        "joint",
+        "beneficial"
       ],
       "evidence": [],
       "comparison_status": "engineering_only",
-      "comparison_summary": "Verify beneficial ownership separately from access permissions."
+      "comparison_summary": "Verify beneficial ownership separately from access permissions.",
+      "question_ids": [
+        "Q-OWN-01",
+        "Q-OWN-02",
+        "Q-OWN-03",
+        "Q-CASH-03",
+        "Q-BUS-04"
+      ]
     },
     {
       "rule_id": "R07",
@@ -429,17 +525,32 @@
         "الأصول الخارجية",
         "الأصول غير المسجلة",
         "الأموال خارج التطبيق",
-        "اكتمال البيانات المالية"
+        "اكتمال البيانات المالية",
+        "الأصول الخارجية غير المسجلة",
+        "الأصول",
+        "الخارجية",
+        "غير",
+        "المسجلة"
       ],
       "keywords_en": [
         "external asset",
         "unrecorded asset",
         "outside Sure",
-        "complete financial scope"
+        "complete financial scope",
+        "external assets unrecorded",
+        "external",
+        "assets",
+        "unrecorded"
       ],
       "evidence": [],
       "comparison_status": "engineering_only",
-      "comparison_summary": "Collect external assets and prevent duplicate counting."
+      "comparison_summary": "Collect external assets and prevent duplicate counting.",
+      "question_ids": [
+        "Q-EXT-01",
+        "Q-EXT-02",
+        "Q-EXT-03",
+        "Q-EXT-04"
+      ]
     },
     {
       "rule_id": "R08",
@@ -457,18 +568,32 @@
         "القيمة المجهولة",
         "بيانات غير مكتملة",
         "الرصيد المفقود",
-        "المجهول ليس صفرا"
+        "المجهول ليس صفرا",
+        "بيانات ناقصة غير معروف",
+        "بيانات",
+        "ناقصة",
+        "غير",
+        "معروف"
       ],
       "keywords_en": [
         "missing data",
         "unknown value",
         "incomplete data",
         "missing balance",
-        "not zero"
+        "not zero",
+        "missing data unknown",
+        "missing",
+        "data",
+        "unknown"
       ],
       "evidence": [],
       "comparison_status": "engineering_only",
-      "comparison_summary": "Unknown is not zero; block unsupported definitive totals."
+      "comparison_summary": "Unknown is not zero; block unsupported definitive totals.",
+      "question_ids": [
+        "Q-BUS-06",
+        "Q-LIAB-04",
+        "Q-EXT-04"
+      ]
     },
     {
       "rule_id": "R09",
@@ -491,7 +616,10 @@
         "الذهب",
         "الفضة",
         "وزن المعدن",
-        "تقييم المعدن الثمين"
+        "تقييم المعدن الثمين",
+        "سبائك الذهب الفضة",
+        "سبائك",
+        "زكاة الذهب"
       ],
       "keywords_en": [
         "bullion",
@@ -499,13 +627,18 @@
         "gold bullion",
         "silver bullion",
         "metal valuation",
-        "metal weight"
+        "metal weight",
+        "bullion gold silver bars",
+        "gold",
+        "silver",
+        "bars"
       ],
       "evidence": [
         {
           "source_id": "MA",
           "summary": "Calculator includes gold and silver.",
-          "verification_status": "excerpt_only"
+          "verification_status": "search_excerpt_rechecked",
+          "verification_note": "Official calculator excerpt rechecked; full distribution guide and detailed jurisprudence not reviewed."
         },
         {
           "source_id": "ZC",
@@ -524,7 +657,15 @@
         }
       ],
       "comparison_status": "shared_principle",
-      "comparison_summary": "All three list gold/silver; purity, valuation and aggregation remain policy-specific."
+      "comparison_summary": "All three list gold/silver; purity, valuation and aggregation remain policy-specific.",
+      "question_ids": [
+        "Q-METAL-01",
+        "Q-METAL-02",
+        "Q-METAL-03",
+        "Q-METAL-04",
+        "Q-METAL-06",
+        "Q-METAL-07"
+      ]
     },
     {
       "rule_id": "R10",
@@ -546,7 +687,10 @@
         "زينة الذهب",
         "زينة الفضة",
         "الأحجار الكريمة",
-        "نقاء الذهب"
+        "نقاء الذهب",
+        "الحلي المجوهرات الزينة الذهب",
+        "الزينة",
+        "الذهب"
       ],
       "keywords_en": [
         "jewelry",
@@ -555,7 +699,11 @@
         "gold jewelry",
         "silver jewelry",
         "gemstone",
-        "purity"
+        "purity",
+        "jewelry jewellery personal adornment gold",
+        "personal",
+        "adornment",
+        "gold"
       ],
       "evidence": [
         {
@@ -570,7 +718,17 @@
         }
       ],
       "comparison_status": "disputed_conditions",
-      "comparison_summary": "ZC lists used and unused gold/silver jewelry; IR distinguishes personal adornment by school. MA calculator lists jewelry but not a full school comparison."
+      "comparison_summary": "ZC lists used and unused gold/silver jewelry; IR distinguishes personal adornment by school. MA calculator lists jewelry but not a full school comparison.",
+      "question_ids": [
+        "Q-METAL-01",
+        "Q-METAL-02",
+        "Q-METAL-03",
+        "Q-METAL-04",
+        "Q-METAL-05",
+        "Q-METAL-05A",
+        "Q-METAL-06",
+        "Q-METAL-07"
+      ]
     },
     {
       "rule_id": "R11",
@@ -592,7 +750,12 @@
         "العقار المؤجر",
         "دخل الإيجار",
         "عقار إعادة البيع",
-        "غرض العقار"
+        "غرض العقار",
+        "العقار العقارات الإيجار السكن الأرض",
+        "العقارات",
+        "الإيجار",
+        "السكن",
+        "الأرض"
       ],
       "keywords_en": [
         "property",
@@ -601,7 +764,16 @@
         "rental income",
         "resale property",
         "trade property",
-        "property purpose"
+        "property purpose",
+        "property real estate rental property residence resale land",
+        "real",
+        "estate",
+        "rental",
+        "residence",
+        "resale",
+        "land",
+        "personal residence",
+        "real estate"
       ],
       "evidence": [
         {
@@ -611,12 +783,22 @@
         },
         {
           "source_id": "MA-CALC",
-          "summary": "Lists investment property broadly, without resolving purpose-specific treatment.",
-          "verification_status": "page_checked"
+          "summary": "General asset guidance; purpose-specific property treatment not established from this page.",
+          "verification_status": "needs_specific_review"
         }
       ],
       "comparison_status": "source_specific",
-      "comparison_summary": "IR differentiates personal residence, rental income and resale property; its long-term investment wording needs clarification. MA broad investment property statement is not sufficient to resolve this; ZC calculator does not specify property."
+      "comparison_summary": "IR differentiates personal residence, rental income and resale property; its long-term investment wording needs clarification. MA broad investment property statement is not sufficient to resolve this; ZC calculator does not specify property.",
+      "question_ids": [
+        "Q-PROP-01",
+        "Q-PROP-02",
+        "Q-PROP-03",
+        "Q-PROP-04",
+        "Q-PROP-04A",
+        "Q-PROP-05",
+        "Q-PROP-06",
+        "Q-PROP-07"
+      ]
     },
     {
       "rule_id": "R12",
@@ -639,7 +821,10 @@
         "الصناديق الاستثمارية",
         "استثمار طويل الأجل",
         "أسهم المتاجرة",
-        "صندوق التقاعد"
+        "صندوق التقاعد",
+        "الاستثمارات الأسهم الصناديق",
+        "الاستثمارات",
+        "الصناديق"
       ],
       "keywords_en": [
         "investment",
@@ -648,7 +833,10 @@
         "long term investment",
         "trading shares",
         "retirement fund",
-        "underlying assets"
+        "underlying assets",
+        "investments stocks shares funds",
+        "investments",
+        "funds"
       ],
       "evidence": [
         {
@@ -668,7 +856,16 @@
         }
       ],
       "comparison_status": "disputed_conditions",
-      "comparison_summary": "ZC lists permissible stocks at current value; IR distinguishes trading and long-term holdings, with conditional proxy; MA lists investments generally."
+      "comparison_summary": "ZC lists permissible stocks at current value; IR distinguishes trading and long-term holdings, with conditional proxy; MA lists investments generally.",
+      "question_ids": [
+        "Q-INV-01",
+        "Q-INV-02",
+        "Q-INV-03",
+        "Q-INV-04",
+        "Q-INV-05",
+        "Q-INV-06",
+        "Q-INV-07"
+      ]
     },
     {
       "rule_id": "R13",
@@ -691,7 +888,11 @@
         "بضائع التجارة",
         "المواد الخام",
         "البضائع الجاهزة",
-        "أصول التشغيل"
+        "أصول التشغيل",
+        "التجارة البضائع المخزون التجاري",
+        "التجارة",
+        "البضائع",
+        "التجاري"
       ],
       "keywords_en": [
         "business",
@@ -699,13 +900,17 @@
         "trade stock",
         "raw materials",
         "finished goods",
-        "operational assets"
+        "operational assets",
+        "business inventory trade stock",
+        "trade",
+        "stock"
       ],
       "evidence": [
         {
           "source_id": "MA",
           "summary": "Trade stock is an input.",
-          "verification_status": "excerpt_only"
+          "verification_status": "search_excerpt_rechecked",
+          "verification_note": "Official calculator excerpt rechecked; full distribution guide and detailed jurisprudence not reviewed."
         },
         {
           "source_id": "ZC",
@@ -719,7 +924,15 @@
         }
       ],
       "comparison_status": "shared_principle",
-      "comparison_summary": "All three list trade stock; ZC distinguishes rotating goods from occasional sales. Valuation details not harmonized."
+      "comparison_summary": "All three list trade stock; ZC distinguishes rotating goods from occasional sales. Valuation details not harmonized.",
+      "question_ids": [
+        "Q-BUS-01",
+        "Q-BUS-02",
+        "Q-BUS-03",
+        "Q-BUS-04",
+        "Q-BUS-05",
+        "Q-BUS-06"
+      ]
     },
     {
       "rule_id": "R14",
@@ -740,14 +953,24 @@
         "المبالغ المستحقة",
         "أموال لك",
         "المبلغ المتوقع سداده",
-        "إمكانية التحصيل"
+        "إمكانية التحصيل",
+        "الذمم المدينة المستحقات القروض",
+        "الذمم",
+        "المدينة",
+        "المستحقات",
+        "القروض"
       ],
       "keywords_en": [
         "receivable",
         "money owed",
         "debt owed to user",
         "repayment expected",
-        "recoverability"
+        "recoverability",
+        "receivables money owed loans",
+        "receivables",
+        "money",
+        "owed",
+        "loans"
       ],
       "evidence": [
         {
@@ -762,7 +985,14 @@
         }
       ],
       "comparison_status": "disputed_conditions",
-      "comparison_summary": "ZC specifies overdue amounts due and expected soon; IR lists expected receivables; MA calculator details require further review."
+      "comparison_summary": "ZC specifies overdue amounts due and expected soon; IR lists expected receivables; MA calculator details require further review.",
+      "question_ids": [
+        "Q-PROP-04A",
+        "Q-REC-01",
+        "Q-REC-02",
+        "Q-REC-03",
+        "Q-REC-04"
+      ]
     },
     {
       "rule_id": "R15",
@@ -773,14 +1003,20 @@
         "السيارة الشخصية",
         "مركبة العمل",
         "مركبة للبيع",
-        "غرض المركبة"
+        "غرض المركبة",
+        "السيارة المركبة السيارات",
+        "السيارة",
+        "السيارات"
       ],
       "keywords_en": [
         "vehicle",
         "personal vehicle",
         "business vehicle",
         "resale vehicle",
-        "vehicle purpose"
+        "vehicle purpose",
+        "vehicle car transportation",
+        "car",
+        "transportation"
       ],
       "explanation_en": "Classify personal, operational or resale purpose.",
       "source_ids": [],
@@ -790,7 +1026,13 @@
       "required_inputs": [],
       "kind": "engineering_classification",
       "comparison_status": "insufficient_evidence",
-      "comparison_summary": "Vehicle-specific treatment not established across sources. Collect purpose; no automatic inclusion or exclusion."
+      "comparison_summary": "Vehicle-specific treatment not established across sources. Collect purpose; no automatic inclusion or exclusion.",
+      "question_ids": [
+        "Q-VEH-01",
+        "Q-VEH-02",
+        "Q-VEH-03",
+        "Q-VEH-04"
+      ]
     },
     {
       "rule_id": "R16",
@@ -801,7 +1043,12 @@
         "الأصول الرقمية",
         "العملات المشفرة",
         "الرموز الرقمية",
-        "رمز المنفعة"
+        "رمز المنفعة",
+        "العملات الرقمية المشفرة بيتكوين",
+        "العملات",
+        "الرقمية",
+        "المشفرة",
+        "بيتكوين"
       ],
       "keywords_en": [
         "crypto",
@@ -810,7 +1057,10 @@
         "token",
         "utility token",
         "investment token",
-        "crypto valuation"
+        "crypto valuation",
+        "crypto cryptocurrency bitcoin tokens",
+        "bitcoin",
+        "tokens"
       ],
       "explanation_en": "Classify token type, purpose and accessibility.",
       "source_ids": [
@@ -828,7 +1078,14 @@
       "required_inputs": [],
       "kind": "religious_candidate",
       "comparison_status": "source_specific",
-      "comparison_summary": "IR distinguishes monetary coins, resale tokens and utility tokens; no matching three-source rule verified."
+      "comparison_summary": "IR distinguishes monetary coins, resale tokens and utility tokens; no matching three-source rule verified.",
+      "question_ids": [
+        "Q-CRYPTO-01",
+        "Q-CRYPTO-02",
+        "Q-CRYPTO-03",
+        "Q-CRYPTO-04",
+        "Q-CRYPTO-05"
+      ]
     },
     {
       "rule_id": "R17",
@@ -839,7 +1096,8 @@
         "المعاش",
         "اشتراكات التقاعد",
         "المبلغ المستحق",
-        "التقاعد الحكومي"
+        "التقاعد الحكومي",
+        "التقاعد المعاش"
       ],
       "keywords_en": [
         "pension",
@@ -847,7 +1105,8 @@
         "defined contribution",
         "defined benefit",
         "state pension",
-        "vested amount"
+        "vested amount",
+        "pension retirement"
       ],
       "explanation_en": "Classify retirement arrangement, ownership and access.",
       "source_ids": [
@@ -877,7 +1136,14 @@
       "required_inputs": [],
       "kind": "religious_candidate",
       "comparison_status": "disputed_or_incomplete",
-      "comparison_summary": "ZC describes retirement assets and conditional deductions; IR pension guidance requires recheck; MA lists pension funds broadly."
+      "comparison_summary": "ZC describes retirement assets and conditional deductions; IR pension guidance requires recheck; MA lists pension funds broadly.",
+      "question_ids": [
+        "Q-PEN-01",
+        "Q-PEN-02",
+        "Q-PEN-03",
+        "Q-PEN-04",
+        "Q-PEN-05"
+      ]
     },
     {
       "rule_id": "R18",
@@ -889,7 +1155,11 @@
         "الزراعة",
         "الماشية",
         "المقتنيات",
-        "أصول غير مدعومة"
+        "أصول غير مدعومة",
+        "أصول أخرى تصنيف",
+        "أصول",
+        "أخرى",
+        "تصنيف"
       ],
       "keywords_en": [
         "other asset",
@@ -897,7 +1167,11 @@
         "agriculture",
         "livestock",
         "collectible",
-        "unsupported asset"
+        "unsupported asset",
+        "other assets classification",
+        "other",
+        "assets",
+        "classification"
       ],
       "explanation_en": "Route unknown and specialized assets for review.",
       "source_ids": [],
@@ -907,7 +1181,13 @@
       "required_inputs": [],
       "kind": "engineering_classification",
       "comparison_status": "unsupported",
-      "comparison_summary": "Specialized agricultural, livestock and other assets require separate research."
+      "comparison_summary": "Specialized agricultural, livestock and other assets require separate research.",
+      "question_ids": [
+        "Q-OTHER-01",
+        "Q-OTHER-02",
+        "Q-OTHER-03",
+        "Q-OTHER-04"
+      ]
     },
     {
       "rule_id": "R19",
@@ -918,14 +1198,22 @@
         "الزكاة السابقة",
         "الدفعة السابقة",
         "فترة التقييم",
-        "سجل الدفع"
+        "سجل الدفع",
+        "دفعات الزكاة السابقة",
+        "دفعات",
+        "الزكاة",
+        "السابقة"
       ],
       "keywords_en": [
         "zakat payment",
         "prior payment",
         "previous payment",
         "assessment period",
-        "payment record"
+        "payment record",
+        "payments prior zakat",
+        "payments",
+        "prior",
+        "zakat"
       ],
       "explanation_en": "Separate prior Zakat payments from calculated obligation.",
       "source_ids": [],
@@ -935,7 +1223,12 @@
       "required_inputs": [],
       "kind": "engineering_classification",
       "comparison_status": "engineering_only",
-      "comparison_summary": "Record payments separately; no automatic religious payment allocation."
+      "comparison_summary": "Record payments separately; no automatic religious payment allocation.",
+      "question_ids": [
+        "Q-BUS-05",
+        "Q-PAY-01",
+        "Q-PAY-02"
+      ]
     }
   ],
   "profiles": [

@@ -7,11 +7,11 @@ module CheckmateSharia
       return nil unless r
       p = @registry.policy(policy_id)
       active = begin
-        p && @registry.active_policy!(policy_id) && p.fetch('rule_versions')[rule_id] == version
+        p && @registry.active_policy!(policy_id) && p.fetch('rule_versions')[r['rule_id']] == version
       rescue Registry::InactivePolicy
         false
       end
-      questions = @registry.questions.select { |question| question.fetch('rule_ids').include?(r['rule_id']) }
+      questions = @registry.questions_for_rule(r['rule_id'], version: version)
 
       {
         'rule_id' => r['rule_id'],
@@ -26,6 +26,7 @@ module CheckmateSharia
         'required_inputs' => r['required_inputs'],
         'parameters' => r['parameters'] || {},
         'source_ids' => r['source_ids'],
+        'question_ids' => questions.map { |question| question['question_id'] },
         'question_mappings' => questions.map do |question|
           {
             'question_id' => question['question_id'],

@@ -1,0 +1,11 @@
+# Task 1 — Knowledge and evidence handoff
+Fayzeh's overlay adapted to the existing backend/shariascope-task1 branch. Existing team contracts, validations, and search/context implementation preserved. No public search interface added.
+
+## Internal contracts
+`Registry#questions_for_rule(rule_id, version: 1)` returns linked question definitions as research metadata, not mandatory inputs. `Registry#questions_for(category:, facts:, required_fields:, scope: 'asset')` remains unchanged; caller supplies normalized, authorized facts and reviewed required fields. Do not infer required fields from all linked questions. Classification records can have no executable required inputs; this does not mean a category is exempt or complete. `EvidenceService#lookup(rule_id:, version: 1, policy_id: nil)` retains the team's existing keys and adds question_ids. Returns nil for unknown rule/version. Source evidence includes URL and verification status. All shipped policies remain disabled; a search match or question mapping is not religious approval.
+
+## Source audit
+Rechecked indexed official material: Muslim Aid guide https://www.muslimaid.org/what-we-do/religious-dues/zakah-guide-summary/ and calculator https://www.muslimaid.org/calculate/zakat/; Zaytuna https://zakatcalculator.zaytuna.edu/; Islamic Relief https://www.islamic-relief.org.uk/giving/islamic-giving/zakat/zakat-calculator/ and asset-specific property, jewellery, crypto and investment pages. Muslim Aid excerpt supports asset categories and weights, not full detailed jurisprudence. No claim of three-way consensus on disputed conditions. Pension and other previously recorded evidence not independently fully rechecked. Property evidence from Muslim Aid needs specific review. Uncited engineering classifications are not religious rulings.
+
+## Verification
+Original local V4 overlay: 31 tests / 407 assertions, zero failures/errors/skips, Ruby 3.3.8. This branch is adapted to the team's newer code; those results do not establish that this branch passes. Run from repository root: `ruby -Itest -e 'Dir["test/checkmate_sharia/*_test.rb"].sort.each { |f| require_relative f }'`. New tests check structural mappings and links, not scholarly correctness of every linked page. Integration tests remain required.

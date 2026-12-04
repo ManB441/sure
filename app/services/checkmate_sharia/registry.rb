@@ -23,6 +23,12 @@ module CheckmateSharia
     def question(id) = @questions[id.to_s]
     def source(id) = @sources[id.to_s]
     def questions = @questions.values
+    # Research metadata only: does not make any linked question mandatory.
+    def questions_for_rule(rule_id, version: 1)
+      r = rule(rule_id, version: version)
+      return [] unless r
+      questions.select { |q| q.fetch('rule_ids').include?(r['rule_id']) }
+    end
     def question_categories = questions.map { |question| question.fetch('category') }.uniq.freeze
     def question_scopes = questions.map { |question| question.fetch('scope') }.uniq.freeze
     def active_policies = policies.select { |p| begin; active_policy!(p['policy_id']); true; rescue InactivePolicy; false; end }
@@ -84,6 +90,9 @@ module CheckmateSharia
           raise InvalidRegistry, "Unknown evidence source #{source_id}" unless source(source_id)
           raise InvalidRegistry, "Evidence source #{source_id} missing from rule #{r['rule_id']}" unless r.fetch('source_ids').include?(source_id)
           raise InvalidRegistry, 'Evidence summary and verification status are required' if item['summary'].to_s.strip.empty? || item['verification_status'].to_s.strip.empty?
+        end
+        if r.key?('question_ids') && r['question_ids'].sort != questions_for_rule(r['rule_id'], version: r['version']).map { |q| q['question_id'] }.sort
+          raise InvalidRegistry, 'Rule-question mapping mismatch'
         end
         if r['executable'] && (r['review_status'] != 'reviewed' || (r['kind'] == 'religious_candidate' && r['source_ids'].empty?))
           raise InvalidRegistry, 'Unreviewed or unsourced executable rule'
