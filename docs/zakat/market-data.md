@@ -1,0 +1,6 @@
+# CHK-28 handoff — market data
+Provider docs: https://gold-api.com/docs ; https://gold-api.com/pricing ; https://gold-api.com/faqs
+
+2026-12-04: XAU endpoint returned JSON with symbol XAU, currency USD, price 3764.01001 and updatedAt 2026-12-04T17:54:15Z. XAG retrieval failed in the research tool; retry in Rails environment. This observation is not a current quote guarantee or a historical test. Pricing page lists 10 historical/OHLC requests per hour on free tier, with API key required for historical access; premium $10/month. Historical access not exercised.
+
+Endpoints: https://api.gold-api.com/price/XAU and https://api.gold-api.com/price/XAG . Verify raw units and provider terms. Use Decimal/BigDecimal; if USD per troy ounce, divide by 31.1034768 for USD per gram. Multiply by policy weight, convert currency with date-appropriate FX. Store source, symbol, raw unit, price, currency, observed_at, fetched_at, valuation_date. Cache current observations; do not use current prices to fill past gaps. Stale, missing or invalid required observations return incomplete. Verify historical API coverage and quota before release. Compare published MA and IR values only for matched date, weight, currency and pricing basis.

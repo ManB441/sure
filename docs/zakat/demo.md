@@ -1,0 +1,8 @@
+# CHK-24 — Research pitch notes
+Our product is an evidence-based Zakat assessment feature inside Sure, not a standalone calculator. Existing financial data removes repetitive manual input. A structured source registry separates shared guidance and legitimate differences. Muslim Aid informs methodological design, Zaytuna supports comparative school research, and Islamic Relief supplies practical asset-specific guidance. A separate market service supplies dated prices, avoiding fixed monetary thresholds. ShariaScope retrieves documented evidence without generating rulings. Explain what is actually implemented at demo time; do not claim a complete policy until reviewed, tested and activated.
+
+## Pitch and judge questions — V3
+Explain the separation between institutional religious evidence, policy-specific rules, and dated market values. Demonstrate a property-purpose question and contextual evidence search before the calculator if useful. Show only a real integrated calculator if verified; otherwise label any numerical fixture synthetic and explain the activation blocker. Why three sources? Complementary research and cross-checking, not voting or averaging. Why not AI? Deterministic rule selection and inspectable evidence. Why historical prices? Reproducible date-specific assessments. Why incomplete? Unknown or unsupported information cannot establish a zero obligation. Never claim institutional endorsement or all-school coverage.
+
+## V4 update
+V4: explain three-source comparison, not a new madhhab. Never claim a default or a working calculation unless the team verifies activation and integration.
