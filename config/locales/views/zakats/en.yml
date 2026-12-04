@@ -1,0 +1,127 @@
+---
+en:
+  zakats:
+    show:
+      title: Zakat calculator
+      prototype_label: Interactive prototype
+      sample_notice: All amounts below are mock USD data. This prototype does not read or change your Sure records.
+      progress: Calculator progress
+      steps:
+        intro: Intro
+        scope: Profile
+        report: Asset Review
+        result: Summary
+      next: Next
+      ready: Ready
+      needs_input: Needs your input
+      clarify: Clarify this amount
+      edit_answer: Change answer
+      save_answer: Save answer
+      change_scope: Change scope
+      continue_to_calculation: Continue to calculation
+      calculate: Calculate Zakat
+      back_to_report: Back to asset report
+      back: Back
+      report:
+        heading: Financial report and asset verification
+        for_profile: "For: %{profile}"
+        needs_clarification: Needs clarification
+        resolve_first: Answer each item marked “Needs your input” to continue.
+      intro:
+        heading: What is Zakat?
+        definition: "Zakat is one of the Five Pillars of Islam: an obligatory annual charitable contribution of 2.5% on qualifying wealth held above the Nisab threshold for one lunar year (Hawl)."
+        sources: This guide draws on published guidance from Muslim Aid and Islamic Relief, with Zaytuna College's policy as a Nisab reference. Where scholars differ, choose the guidance you follow.
+        facts:
+          rate:
+            title: 2.5%
+            description: of your qualifying wealth
+          nisab:
+            title: Nisab
+            description: the minimum threshold before Zakat is due
+          hawl:
+            title: 1 lunar year
+            description: qualifying wealth must be held for this period
+      scope:
+        heading: Who is this calculation for?
+        description: Choose an individual profile or the family. Profiles and account counts follow the accounts you can access in Sure; the financial report uses sample amounts in this prototype.
+        individual_section: Individual user
+        family_section: Entire family
+        accounts_count:
+          one: "%{count} account"
+          other: "%{count} accounts"
+        family_count:
+          one: "Family · %{count} account combined"
+          other: "Family · all household accounts combined · %{count} accounts"
+        family: Entire family
+      categories:
+        cash:
+          name: Cash and savings
+          description: Sample balances from cash and bank savings.
+          result_label: Cash and savings
+        gold:
+          name: Gold and silver
+          description: Sample value recorded for precious metals.
+          question: Which portion should count under the guidance you follow?
+          choice_label: Choose the treatment that matches your guidance
+          options:
+            include_all: Include all gold and silver, including jewelry (Hanafi view)
+            exclude_personal: Exclude personal-use jewelry where your school exempts it
+            custom: Enter the amount you consider zakatable
+          input_label: Amount of gold and silver to include
+          input_help: Enter an amount only for the custom option. Leave blank when your choice includes all or none.
+          result_label: Gold and silver included
+        investments:
+          name: Investments
+          description: Sample value recorded for investments and shares.
+          question: How much of this investment value is zakatable under the method you follow?
+          choice_label: How are these investments held?
+          options:
+            trading: Bought to trade or resell (include full sample value)
+            long_term: Long-term investment (enter the zakatable share after screening)
+            custom: Enter the amount you consider zakatable
+          input_label: Zakatable investment amount
+          input_help: Enter the amount to include, from 0 to %{amount}.
+          result_label: Investments included
+        property:
+          name: Property
+          description: Sample property value. Personal use, trade, and rental property can be treated differently.
+          question: What amount, if any, should be included for this property?
+          choice_label: What is this property used for?
+          options:
+            personal_use: Primary home or personal use (exclude in this demo)
+            resale: Held for trade or resale (include full sample value)
+            rental_other: Rental or another purpose (enter the amount under your guidance)
+          input_label: Zakatable property amount
+          input_help: Enter the amount to include, from 0 to %{amount}.
+          result_label: Property included
+        debts:
+          name: Debts
+          description: Sample outstanding debt. Only enter a deductible amount under the guidance you follow.
+          question: How much of this debt should be deducted on your Zakat date?
+          choice_label: How should this debt be treated?
+          options:
+            no_deduction: Do not deduct this debt
+            due_within_year: Deduct the amount due within the next 12 months (enter below)
+            custom: Enter a different deductible amount
+          input_label: Deductible debt amount
+          input_help: Enter an amount for the next-12-months or custom option. Leave blank for no deduction.
+          result_label: Debt deduction
+      result:
+        heading: Zakat calculation
+        description: Select a Nisab basis and confirm whether a lunar year has passed. Thresholds below are illustrative demo values.
+        nisab_label: Choose a Nisab basis
+        gold_nisab: Gold Nisab
+        silver_nisab: Silver Nisab
+        sample_threshold: "Sample threshold: %{amount}"
+        nisab_note: Gold and silver thresholds change with market prices and differ by the weight standard used. Replace these sample values before using a real calculation.
+        hawl_label: Has your eligible wealth remained at or above Nisab for a full lunar year?
+        hawl_yes: Yes, a lunar year has passed
+        hawl_no: No, or I am not sure
+        hawl_note: This demo asks you to confirm the condition; it does not verify historical balances or calculate the lunar date.
+        breakdown_heading: Calculation breakdown
+        net_total: Net zakatable wealth
+        nisab: Selected Nisab
+        due_label: Estimated Zakat due at 2.5%
+        below_nisab: Your sample net wealth is below the selected sample Nisab.
+        hawl_not_met: The lunar-year condition has not been confirmed, so this demo does not show Zakat due.
+        disclaimer: This is a demonstration, not a religious ruling or financial advice. Confirm rules and market values with a qualified adviser.
