@@ -145,7 +145,7 @@ en:
         hawl_no: No, or I am not sure
         hawl_note: Sure does not yet verify a full lunar year from historical daily balances. Confirm this from your own records.
         live_price_note: "ZakatFlow spot prices dated %{date} (%{currency}); the threshold is converted to your family currency."
-        prices_unavailable: ZakatFlow's live price service could not provide a Nisab price. No fallback price is used, so the estimate cannot be completed right now.
+        fallback_price_note: "Live Nisab prices were unavailable. This estimate is using ZakatFlow's approximate defaults: gold $4,900/oz and silver $73/oz. These are not current market quotes; verify them before relying on the estimate."
         breakdown_heading: Calculation breakdown
         total: Total zakatable wealth
         nisab: Selected live Nisab
