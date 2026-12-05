@@ -52,7 +52,7 @@ module Zakats
     private
       def eligible_rows
         @eligible_rows ||= @rows.select do |row|
-          row[:status] == :ready && row[:hawl_ratio].to_d.positive?
+          row[:status] == :ready && !row[:hawl_ratio].to_d.zero?
         end
       end
 
