@@ -50,7 +50,8 @@ module Zakats
         when "Property"
           choice_row(row, account, amount, :property, {
             "home" => [0, :home_exempt], "rental" => [0, :rental_principal_exempt],
-            "trade" => [amount, :property_for_sale], "land_banking" => [amount, :land_banking]
+            "trade" => [amount, :property_for_sale], "land_banking" => [amount, :land_banking],
+            "other_include" => [amount, :property_other_included], "other_ignore" => [0, :property_other_ignored]
           })
         when "Vehicle"
           choice_row(row, account, amount, :vehicle, {
