@@ -1,0 +1,245 @@
+{
+  "questions": [
+    {
+      "id": "ownership",
+      "kinds": [
+        "cash",
+        "property",
+        "vehicle",
+        "equipment",
+        "inventory",
+        "gold",
+        "silver",
+        "metal",
+        "investment",
+        "receivable",
+        "trade_cash"
+      ],
+      "field": "ownership",
+      "options": [
+        "sole",
+        "joint",
+        "third_party",
+        "unknown"
+      ],
+      "show_when": null
+    },
+    {
+      "id": "cash_access",
+      "kinds": [
+        "cash"
+      ],
+      "field": "accessible",
+      "options": [
+        true,
+        false,
+        "unknown"
+      ],
+      "show_when": null
+    },
+    {
+      "id": "cash_interest",
+      "kinds": [
+        "cash",
+        "trade_cash"
+      ],
+      "field": "interest_free",
+      "options": [
+        true,
+        false,
+        "unknown"
+      ],
+      "show_when": null
+    },
+    {
+      "id": "purpose",
+      "kinds": [
+        "property",
+        "vehicle",
+        "equipment",
+        "inventory"
+      ],
+      "field": "purpose",
+      "options": [
+        "personal",
+        "operations",
+        "rental",
+        "resale",
+        "unknown"
+      ],
+      "show_when": null
+    },
+    {
+      "id": "acquisition",
+      "kinds": [
+        "property",
+        "vehicle",
+        "equipment",
+        "inventory",
+        "gold",
+        "silver",
+        "metal",
+        "investment"
+      ],
+      "field": "acquired_for_trade",
+      "options": [
+        true,
+        false,
+        "unknown"
+      ],
+      "show_when": {
+        "purpose": [
+          "resale",
+          "trade"
+        ]
+      }
+    },
+    {
+      "id": "rental",
+      "kinds": [
+        "property",
+        "vehicle",
+        "equipment"
+      ],
+      "field": "income_accounted",
+      "options": [
+        true,
+        false,
+        "unknown"
+      ],
+      "show_when": {
+        "purpose": [
+          "rental"
+        ]
+      }
+    },
+    {
+      "id": "metal",
+      "kinds": [
+        "metal"
+      ],
+      "field": "metal",
+      "options": [
+        "gold",
+        "silver",
+        "unknown"
+      ],
+      "show_when": null
+    },
+    {
+      "id": "metal_purpose",
+      "kinds": [
+        "gold",
+        "silver",
+        "metal"
+      ],
+      "field": "purpose",
+      "options": [
+        "personal_jewelry",
+        "savings",
+        "bullion",
+        "trade",
+        "unknown"
+      ],
+      "show_when": null
+    },
+    {
+      "id": "custom",
+      "kinds": [
+        "gold",
+        "silver",
+        "metal"
+      ],
+      "field": "customary_lawful_used",
+      "options": [
+        true,
+        false,
+        "unknown"
+      ],
+      "show_when": {
+        "purpose": [
+          "personal_jewelry"
+        ]
+      }
+    },
+    {
+      "id": "receivable",
+      "kinds": [
+        "receivable"
+      ],
+      "field": "recoverability",
+      "options": [
+        "recoverable",
+        "delayed",
+        "uncertain",
+        "unknown"
+      ],
+      "show_when": null
+    },
+    {
+      "id": "origin",
+      "kinds": [
+        "receivable"
+      ],
+      "field": "origin",
+      "options": [
+        "cash",
+        "trade",
+        "unknown"
+      ],
+      "show_when": null
+    },
+    {
+      "id": "investment",
+      "kinds": [
+        "investment"
+      ],
+      "field": "purpose",
+      "options": [
+        "resale",
+        "long_term",
+        "unknown"
+      ],
+      "show_when": null
+    },
+    {
+      "id": "external",
+      "kinds": [
+        "assessment"
+      ],
+      "field": "external_assets",
+      "options": [
+        "none",
+        "present",
+        "unknown"
+      ],
+      "show_when": null
+    },
+    {
+      "id": "trade_origin",
+      "kinds": [
+        "trade_cash"
+      ],
+      "field": "trade_origin",
+      "options": [
+        "business",
+        "unknown"
+      ],
+      "show_when": null
+    },
+    {
+      "id": "company_paid",
+      "kinds": [
+        "investment"
+      ],
+      "field": "company_payment",
+      "options": [
+        "paid",
+        "not_paid",
+        "unknown"
+      ],
+      "show_when": null
+    }
+  ],
+  "note": "Choices are raw answers, not verified server attestations. Amounts, weights and dates are separate numeric/date inputs."
+}
