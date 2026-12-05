@@ -138,7 +138,7 @@ module Zakats
       def hawl_ratio_for(row)
         return BigDecimal("0") unless row[:status] == :ready && row[:included_amount].present?
         return BigDecimal("0") if EXCLUDED_HAWL_RULES.include?(row[:rule])
-        return row[:included_amount] / row[:amount] if row[:rule] == :liability_custom_deduction && row[:amount].positive?
+        return row[:included_amount] / row[:amount] if row[:rule] == :liability_custom_deduction && !row[:amount].zero?
         return row[:included_amount] / row[:amount] if PARTIAL_HAWL_RULES.include?(row[:rule]) && row[:amount].positive?
         return BigDecimal("0") if PARTIAL_HAWL_RULES.include?(row[:rule])
 
