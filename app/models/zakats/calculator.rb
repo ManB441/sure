@@ -131,8 +131,6 @@ module Zakats
       end
 
       def nisab_thresholds(prices)
-        return { "gold" => nil, "silver" => nil } if prices.error
-
         gold = Money.new(prices.gold_price_per_ounce, prices.currency).exchange_to(@family.primary_currency_code, date: prices.date).amount
         silver = Money.new(prices.silver_price_per_ounce, prices.currency).exchange_to(@family.primary_currency_code, date: prices.date).amount
         { "gold" => gold * BigDecimal("85") / NisabPrices::OUNCE_IN_GRAMS,
