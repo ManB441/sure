@@ -33,4 +33,3 @@ class ZakatsController < ApplicationController
       params.fetch(:answers, ActionController::Parameters.new).permit!.to_h
     end
 end
-
