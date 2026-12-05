@@ -15,3 +15,8 @@ Ruby 3.3.8: `ruby test/checkmate_sharia/services_test.rb` — 24 runs, 100 asser
 
 ## ShariaScope Task 1 integration run
 Ruby 3.4.13: `rbenv exec ruby test/checkmate_sharia/services_test.rb` — 29 runs, 131 assertions, 0 failures, 0 errors, 0 skips. Added coverage for unknown search categories, empty-query filter determinism, enriched evidence metadata, questionnaire policy defaults, and the structured context retrieval contract. Rails boot, database integration, authorization, live pricing, and Zakat calculation remain untested.
+
+## Wadee Boolean Search work
+Ruby 3.4.13: `rbenv exec ruby test/checkmate_sharia/services_test.rb` — 33 runs, 170 assertions, 0 failures, 0 errors, 0 skips. Added nested Boolean expressions, mixed Arabic/English terms, normalization variants, exact phrase boundaries, duplicate suppression, searchable source/comparison metadata, unsupported operators, invalid encodings, and continued ContextService compatibility.
+
+The same service suite was run through `rbenv exec bundle exec bin/rails test test/checkmate_sharia/services_test.rb` — 33 runs, 170 assertions, 0 failures, 0 errors, 0 skips. A Rails runner check confirmed Rails 8.1.4.1 boots and autoloads both `CheckmateSharia::SearchService` and `CheckmateSharia::ContextService`. No database-backed integration or full Sure regression tests were run.
