@@ -97,7 +97,7 @@
             <% end %>
           </article>
         <% end %>
-        <% if @calculation.nisab_prices.source == :fallback %><p class="mt-5 rounded-lg bg-warning/10 p-4 text-sm text-primary"><%= t(".result.fallback_price_note") %></p><% else %><p class="mt-5 text-sm text-secondary"><%= t(".result.live_price_note", date: l(@calculation.nisab_prices.date), currency: @calculation.nisab_prices.currency) %></p><% end %>
+        <%= render "zakats/nisab_prices", prices: @calculation.nisab_prices, thresholds: @calculation.nisab_thresholds, family_currency: currency %>
         <div class="mt-6 flex justify-end"><% if @accounts.empty? %><p class="text-sm text-secondary"><%= t(".report.select_scope_first") %></p><% elsif @calculation.unresolved %><p class="text-sm text-secondary"><%= t(".report.resolve_first") %></p><% else %><%= render DS::Link.new(text: t(".continue_to_calculation"), href: zakat_path(step: "result", **@scope_params, answers: @answers), variant: :primary) %><% end %></div>
       <% else %>
         <p class="mt-3 text-secondary"><%= t(".result.description") %></p>
@@ -106,7 +106,7 @@
           <fieldset><legend class="font-medium text-primary"><%= t(".result.nisab_label") %></legend><div class="mt-2 grid gap-3 md:grid-cols-2"><% %w[gold silver].each do |kind| %><label class="flex cursor-pointer items-start gap-3 rounded-lg border border-primary p-4"><%= radio_button_tag :nisab, kind, @calculation.nisab_choice == kind, required: true %><span><span class="block font-medium text-primary"><%= t(".result.#{kind}_nisab") %></span><span class="text-sm text-secondary"><%= @calculation.nisab_thresholds[kind] ? number_to_currency(@calculation.nisab_thresholds[kind], unit: Money::Currency.new(currency).symbol, precision: 2) : t(".result.unavailable") %></span></span></label><% end %></div></fieldset>
           <div class="flex justify-end"><%= render DS::Button.new(text: t(".calculate"), type: :submit) %></div>
         <% end %>
-        <% if @calculation.nisab_prices.source == :fallback %><p class="mt-3 rounded-lg bg-warning/10 p-3 text-sm text-primary"><%= t(".result.fallback_price_note") %></p><% end %>
+        <%= render "zakats/nisab_prices", prices: @calculation.nisab_prices, thresholds: @calculation.nisab_thresholds, family_currency: currency %>
         <% unless @calculation.nisab_thresholds[@calculation.nisab_choice].nil? %>
           <div class="mt-6 rounded-lg border border-primary p-4" aria-live="polite">
             <h3 class="font-semibold text-primary"><%= t(".result.breakdown_heading") %></h3>

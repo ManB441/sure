@@ -12,7 +12,7 @@ class Demo::GeneratorTest < ActiveSupport::TestCase
       User.any_instance.stubs(:ai_available?).returns(false)
       generator = Demo::Generator.new(seed: 42)
       %i[create_realistic_categories! create_realistic_accounts! create_realistic_transactions!
-         generate_budget_auto_fill! create_sample_rules! generate_goals! create_monitoring_api_key!].each do |step|
+         generate_budget_auto_fill! create_sample_rules! generate_goals! add_qa_scenarios! create_monitoring_api_key!].each do |step|
         generator.stubs(step)
       end
 
@@ -33,7 +33,7 @@ class Demo::GeneratorTest < ActiveSupport::TestCase
     User.find_by!(email: "user@example.com").update!(email: "existing-user@example.com")
     generator = Demo::Generator.new(seed: 42)
     %i[create_realistic_categories! create_realistic_accounts! create_realistic_transactions!
-       generate_budget_auto_fill! create_sample_rules! generate_goals! create_monitoring_api_key!].each do |step|
+       generate_budget_auto_fill! create_sample_rules! generate_goals! add_qa_scenarios! create_monitoring_api_key!].each do |step|
       generator.stubs(step)
     end
 
@@ -178,6 +178,25 @@ class Demo::GeneratorTest < ActiveSupport::TestCase
 
     totals = InvestmentStatement::Totals.new(@family, account_ids: [ hsa.id ], date_range: deposits.minimum(:date)..Date.current).call
     assert_equal(-deposits.sum(:amount), totals[:contributions])
+  end
+
+  # Reports leave transfers out by kind. Legs left standard counted a card
+  # payment as spending on top of the card charges it paid for.
+  test "demo card payments carry transfer kinds and stay out of spending" do
+    @family.update!(currency: "USD")
+    generator = Demo::Generator.new(seed: 42)
+    generator.send(:create_realistic_categories!, @family)
+    generator.send(:create_realistic_accounts!, @family)
+    checking = @family.accounts.find_by!(name: "Chase Premier Checking")
+    card = @family.accounts.find_by!(name: "Amex Gold Card")
+
+    transfer = generator.send(:create_transfer!, checking, card, 500, "Amex Payment", 3.days.ago.to_date)
+
+    assert_equal "cc_payment", transfer.outflow_transaction.kind
+    assert_equal "funds_movement", transfer.inflow_transaction.kind
+    period = Period.custom(start_date: 1.week.ago.to_date, end_date: Date.current)
+    assert_equal 0, @family.income_statement.expense_totals(period: period).total
+    assert_equal 0, @family.income_statement.income_totals(period: period).total
   end
 
   # The demo family's loans were bare Loan.new records -- no rate, no term, and

@@ -38,10 +38,26 @@ namespace :demo_data do
     start    = Time.now
     seed     = ENV.fetch("SEED", Random.new_seed)
     skip_clear = ENV.fetch("SKIP_CLEAR", "1") == "1"
-    puts "🚀 Loading FULL demo data (seed=#{seed})#{skip_clear ? ' (preserving existing data)' : ' (clearing existing data)'}…"
+    demo_email = Rails.application.config_for(:demo).fetch(:email)
+    existing_demo_user = User.find_by(email: demo_email) if skip_clear
 
-    generator = Demo::Generator.new(seed: seed)
-    generator.generate_default_data!(skip_clear: skip_clear)
+    if existing_demo_user
+      # The base dataset cannot be appended twice (the demo emails are
+      # unique), so a rerun tops up the existing demo family instead.
+      puts "🔁 Demo user #{demo_email} already exists: re-applying QA scenarios to its family only…"
+      family = existing_demo_user.family
+      Demo::QaSupplement.new(family, seed: seed).apply!
+    else
+      puts "🚀 Loading FULL demo data (seed=#{seed})#{skip_clear ? ' (preserving existing data)' : ' (clearing existing data)'}…"
+
+      generator = Demo::Generator.new(seed: seed)
+      family = generator.generate_default_data!(skip_clear: skip_clear, email: demo_email)
+      family = User.find_by!(email: demo_email).family unless family.is_a?(Family)
+    end
+
+    puts "💡 Generating insights…"
+    GenerateInsightsJob.perform_now(family_id: family.id)
+    puts "   #{family.insights.visible.count} visible insights"
 
     validate_demo_data
 

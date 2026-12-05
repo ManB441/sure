@@ -20,10 +20,9 @@ informed by the preset source files:
   shows the calculator's Nisab comparison and lunar rate. Sure does not invoke
   its browser bundle; it maps Sure records to the relevant Shafi'i rules to
   avoid shipping an unbuilt dependency and to keep account visibility in Rails.
-- [`useNisab.ts`](https://github.com/naheed/zakah/blob/main/apps/web/src/hooks/useNisab.ts)
-  and the [public Nisab table migration](https://github.com/naheed/zakah/blob/main/apps/web/supabase/migrations/20260214000000_create_nisab_values.sql)
-  describe the daily spot-price source. Sure reads its public table without
-  sending account information or asking that service to write/seed data.
+- [Gold API](https://gold-api.com/docs) supplies the live XAU (gold) and XAG
+  (silver) spot prices used for Nisab. Sure calls only the public symbol
+  endpoints and does not send account information.
 - [ZakatFlow's methodology contribution notes](https://github.com/naheed/zakah/blob/main/apps/web/docs/CONTRIBUTING_METHODOLOGY.md)
   say methodology presets are awaiting audit. The UI discloses this; this
   feature is not a fatwa or scholar-certified calculator.
@@ -44,14 +43,17 @@ informed by the preset source files:
 ## Implemented rules and Sure mapping
 
 - The default Nisab is 85 g of gold, as in the Shafi'i preset. Users may select
-  the preset's 595 g silver alternative. ZakatFlow publishes gold and silver
-  prices per troy ounce; Sure converts each to grams and converts the threshold
-  to the family's primary currency with Sure's exchange-rate model. The dated
-  row is cached for one hour. If the live feed is unavailable, Sure uses
-  ZakatFlow's published fallback defaults ($4,900 gold and $73 silver per troy
-  ounce), converts them to the family currency, and labels the estimate as
-  approximate. These values are not current market quotes. If currency
-  conversion is unavailable too, no threshold/result is shown.
+  the preset's 595 g silver alternative. Sure reads live XAU/XAG prices from
+  Gold API per troy ounce in USD, converts each to grams with
+  1 troy ounce = 31.1034768 grams, and converts the threshold to the family's
+  primary currency with Sure's dated exchange-rate model. The provider does not
+  quote ILS directly, so USD/ILS conversion always goes through Sure's own
+  rates. Validated quotes are cached server-side for 30 seconds. If a refresh
+  fails, the last confirmed quote from the previous 24 hours is shown and
+  labelled stale with its source timestamp; after 24 hours, or when no valid
+  quote exists, the metal is reported unavailable. There are no approximate
+  fallback prices: an unavailable quote never produces a Nisab threshold. If
+  currency conversion is unavailable too, no threshold/result is shown.
 - The rate is 2.5% when eligible wealth is at or above Nisab and the recorded
   history establishes a Hawl. Sure estimates one lunar year as 354 days. It
   reads stored daily `Balance` snapshots for every currently included asset,
@@ -131,9 +133,10 @@ informed by the preset source files:
 
 ## Technical behavior
 
-The calculation and ZakatFlow Nisab read adapter live under
-`app/models/zakats/`. The controller scopes account records through Sure's
-existing accessibility, reporting, and finance-inclusion scopes. Per-account
-answers are request parameters, so editing/importing account data is reflected
-on the next visit without maintaining a duplicate Zakat balance table. No
-account values or user identifiers are sent to ZakatFlow's price endpoint.
+The calculation and metal-price adapters live under `app/models/zakats/`. The
+controller scopes account records through Sure's existing accessibility,
+reporting, and finance-inclusion scopes. Per-account answers are request
+parameters, so editing/importing account data is reflected on the next visit
+without maintaining a duplicate Zakat balance table. The only outbound price
+requests are the symbol-only `/price/XAU` and `/price/XAG` calls; no account
+values or user identifiers are sent to the price provider.

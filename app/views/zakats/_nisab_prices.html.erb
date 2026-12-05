@@ -1,0 +1,30 @@
+<%# locals: (prices:, thresholds:, family_currency:) %>
+<% variant = { live: :success, stale: :warning, unavailable: :error }.fetch(prices.status) %>
+<div class="mt-5" data-testid="nisab-prices" data-nisab-status="<%= prices.status %>">
+  <%= render DS::Alert.new(title: t("zakats.nisab_prices.status.#{prices.status}"), variant: variant, live: :polite) do %>
+    <% if prices.available? %>
+      <% unit = Money::Currency.new(prices.currency).symbol %>
+      <dl class="grid gap-2 sm:grid-cols-2">
+        <% { gold: [prices.gold_price_per_ounce, prices.gold_price_per_gram], silver: [prices.silver_price_per_ounce, prices.silver_price_per_gram] }.each do |metal, (per_ounce, per_gram)| %>
+          <div>
+            <dt class="text-secondary"><%= t("zakats.nisab_prices.#{metal}") %></dt>
+            <dd class="font-medium text-primary">
+              <%= t("zakats.nisab_prices.per_ounce", price: number_to_currency(per_ounce, unit: unit, precision: 2), currency: prices.currency) %>
+              <span class="block text-xs font-normal text-secondary"><%= t("zakats.nisab_prices.per_gram", price: number_to_currency(per_gram, unit: unit, precision: 2), currency: prices.currency) %></span>
+            </dd>
+          </div>
+        <% end %>
+      </dl>
+      <p class="text-secondary"><%= t("zakats.nisab_prices.updated_at", time: l(prices.updated_at, format: :long), zone: prices.updated_at.zone) %></p>
+      <p class="text-secondary"><%= t("zakats.nisab_prices.source_html", source: link_to(prices.source_name, prices.source_url, class: "underline", target: "_blank", rel: "noopener")) %></p>
+      <% if prices.stale? %><p><%= t("zakats.nisab_prices.stale_explanation") %></p><% end %>
+      <% if thresholds.values.any?(&:nil?) %>
+        <p><%= t("zakats.nisab_prices.conversion_unavailable", from: prices.currency, to: family_currency) %></p>
+      <% elsif prices.currency != family_currency %>
+        <p class="text-secondary"><%= t("zakats.nisab_prices.converted", from: prices.currency, to: family_currency) %></p>
+      <% end %>
+    <% else %>
+      <p><%= t("zakats.nisab_prices.unavailable_explanation") %></p>
+    <% end %>
+  <% end %>
+</div>

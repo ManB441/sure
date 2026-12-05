@@ -31,7 +31,7 @@ en:
             description: ZakatFlow's Shafi'i preset uses the lunar-year rate.
           nisab:
             title: Live Nisab
-            description: Gold or silver thresholds use ZakatFlow's latest published spot-price record.
+            description: Gold or silver thresholds use current spot prices from Gold API, converted to your family currency.
           hawl:
             title: Hawl
             description: Sure checks stored daily balances for an estimated 354-day lunar year.
@@ -53,7 +53,7 @@ en:
         change_scope_for_accounts: Choose another profile or family scope
         select_scope_first: Choose a scope that contains accounts before calculating.
         amount_unavailable: Could not convert this balance to the family currency.
-        resolve_first: Complete the asset questions and ensure a live Nisab price is available before continuing.
+        resolve_first: Complete the asset questions and make sure gold and silver prices are available before continuing.
       account_types:
         depository: Cash
         investment: Investment
@@ -165,11 +165,24 @@ en:
           no_assets: No zakatable asset amounts are included in this scope.
           unresolved: Resolve the asset questions before Sure can check the lunar year.
         hawl_method_note: Automatic estimate using a 354-day approximation. Sure compares stored daily account balances with the selected Nisab value as of today; this is not an exact Hijri-date or historical-price calculation.
-        live_price_note: "ZakatFlow spot prices dated %{date} (%{currency}); the threshold is converted to your family currency."
-        fallback_price_note: "Live Nisab prices were unavailable. This estimate is using ZakatFlow's approximate defaults: gold $4,900/oz and silver $73/oz. These are not current market quotes; verify them before relying on the estimate."
         breakdown_heading: Calculation breakdown
         total: Total zakatable wealth
-        nisab: Selected live Nisab
+        nisab: Selected Nisab
         due_label: Estimated Zakat due at 2.5%
         below_nisab: Your zakatable wealth is below the selected Nisab.
-        disclaimer: Uses ZakatFlow's Shafi'i implementation and its public Nisab price feed. Its methodology presets are awaiting audit. Confirm unusual assets and religious questions with a qualified scholar; this is not financial advice.
+        disclaimer: Uses ZakatFlow's Shafi'i implementation with gold and silver spot prices from Gold API. Its methodology presets are awaiting audit. Confirm unusual assets and religious questions with a qualified scholar; this is not financial advice.
+    nisab_prices:
+      status:
+        live: Live gold and silver prices
+        stale: Prices may be out of date
+        unavailable: Gold and silver prices are unavailable
+      gold: Gold (XAU)
+      silver: Silver (XAG)
+      per_ounce: "%{price} %{currency} per troy ounce"
+      per_gram: "%{price} %{currency} per gram"
+      updated_at: "Last updated by the source: %{time} %{zone}"
+      source_html: "Source: %{source}"
+      stale_explanation: The latest price request failed or the source has not updated recently. The Nisab below uses these last confirmed prices; check current prices before relying on the estimate.
+      unavailable_explanation: Sure could not get confirmed gold and silver prices from Gold API, so the Nisab cannot be calculated and no Zakat estimate is shown. Try again shortly.
+      converted: Prices are quoted in %{from}. The Nisab thresholds are converted to %{to} using Sure's exchange rates.
+      conversion_unavailable: No %{from} to %{to} exchange rate is available, so the Nisab cannot be calculated in your family currency.

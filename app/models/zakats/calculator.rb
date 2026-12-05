@@ -10,6 +10,8 @@ module Zakats
       personal_vehicle_exempt other_asset_ignored trust_inaccessible property_other_ignored
       liability_not_deducted
     ].freeze
+    GOLD_NISAB_GRAMS = BigDecimal("85")
+    SILVER_NISAB_GRAMS = BigDecimal("595")
     Result = Data.define(:accounts, :total, :unresolved, :nisab_prices, :nisab_thresholds, :nisab_choice, :hawl, :above_nisab, :zakat_due, :currency, :scope, :profile)
 
     def initialize(accounts:, family:, scope:, profile:, answers:, nisab_choice:)
@@ -23,7 +25,7 @@ module Zakats
 
     def call
       rows = @accounts.map { |account| account_row(account) }
-      prices = NisabPrices.new.call
+      prices = NisabPrices.new(family: @family).call
       thresholds = nisab_thresholds(prices)
       total = rows.sum(BigDecimal("0")) { |row| row[:included_amount] || BigDecimal("0") }
       unresolved = rows.any? { |row| row[:status] == :needs_input || row[:status] == :unavailable } || thresholds[@nisab_choice].nil?
@@ -155,11 +157,16 @@ module Zakats
         nil
       end
 
+      # Prices are quoted in the source currency (USD) and converted with the
+      # family's exchange rates; without prices or a rate the Nisab stays nil
+      # and the calculation is unresolved.
       def nisab_thresholds(prices)
-        gold = Money.new(prices.gold_price_per_ounce, prices.currency).exchange_to(@family.primary_currency_code, date: prices.date).amount
-        silver = Money.new(prices.silver_price_per_ounce, prices.currency).exchange_to(@family.primary_currency_code, date: prices.date).amount
-        { "gold" => gold * BigDecimal("85") / NisabPrices::OUNCE_IN_GRAMS,
-          "silver" => silver * BigDecimal("595") / NisabPrices::OUNCE_IN_GRAMS }
+        return { "gold" => nil, "silver" => nil } unless prices.available?
+
+        date = prices.updated_at.to_date
+        gold = Money.new(prices.gold_price_per_gram, prices.currency).exchange_to(@family.primary_currency_code, date: date).amount
+        silver = Money.new(prices.silver_price_per_gram, prices.currency).exchange_to(@family.primary_currency_code, date: date).amount
+        { "gold" => gold * GOLD_NISAB_GRAMS, "silver" => silver * SILVER_NISAB_GRAMS }
       rescue Money::ConversionError
         { "gold" => nil, "silver" => nil }
       end

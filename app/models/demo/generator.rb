@@ -129,10 +129,18 @@ class Demo::Generator
       puts "🎯 Seeding goals..."
       generate_goals!(family)
 
+      puts "🧪 Adding QA scenarios (bills, budgets, refunds, partner accounts)..."
+      add_qa_scenarios!(family)
+
       # Only the demo family: every family with these wallets reads the same
-      # addresses from the public explorers on each sync.
-      puts "👛 Linking public on-chain wallets..."
-      link_onchain_demo_wallets!(family)
+      # addresses from the public explorers on each sync. A local dataset that
+      # must stay fully fictional and offline can leave them out.
+      if ENV["DEMO_SKIP_ONCHAIN_WALLETS"] == "1"
+        puts "👛 Skipping public on-chain wallets (DEMO_SKIP_ONCHAIN_WALLETS=1)"
+      else
+        puts "👛 Linking public on-chain wallets..."
+        link_onchain_demo_wallets!(family)
+      end
 
       puts "🔑 Creating monitoring API key..."
       create_monitoring_api_key!(family)
@@ -223,6 +231,10 @@ class Demo::Generator
       end
 
       family
+    end
+
+    def add_qa_scenarios!(family)
+      Demo::QaSupplement.new(family, seed: seed).apply!
     end
 
     def create_monitoring_api_key!(family)
@@ -1067,15 +1079,20 @@ class Demo::Generator
     end
 
     def create_transfer!(from_account, to_account, amount, name, date)
+      # The legs carry the kinds Transfer::Creator gives a recorded transfer.
+      # Reports and budgets leave transfers out by kind, so standard legs
+      # counted every card payment and savings move as income and expense.
+      outflow_kind = Transfer.kind_for_account(to_account, from_account: from_account)
+      outflow_category = from_account.family.investment_contributions_category if outflow_kind == "investment_contribution"
       outflow = from_account.entries.create!(
-        entryable: Transaction.new,
+        entryable: Transaction.new(kind: outflow_kind, category: outflow_category),
         amount: amount,
         name: name,
         currency: from_account.currency,
         date: date
       )
       inflow = to_account.entries.create!(
-        entryable: Transaction.new,
+        entryable: Transaction.new(kind: "funds_movement"),
         amount: -amount,
         name: name,
         currency: to_account.currency,

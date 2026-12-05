@@ -1,0 +1,36 @@
+services:
+  db:
+    image: postgres:18
+    container_name: sure-final1-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: sure_final1
+      POSTGRES_PASSWORD: final1_local_dev_only
+      POSTGRES_DB: sure_final1_development
+    ports:
+      - "127.0.0.1:55433:5432"
+    volumes:
+      - sure-final1-postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sure_final1 -d sure_final1_development"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7
+    container_name: sure-final1-redis
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:56380:6379"
+    volumes:
+      - sure-final1-redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  sure-final1-postgres-data:
+  sure-final1-redis-data:
