@@ -117,7 +117,9 @@ en:
             deduct_full: Deduct the full recorded debt balance (personal adjustment)
             deduct_amount: Deduct only an amount I enter below (personal adjustment)
         debt_amount: Amount of this debt to deduct
+        debt_amount_help: Only needed if you chose to deduct a custom amount.
         included_amount: Zakatable amount in the family currency
+        included_amount_help: Only needed if you chose a split or partly accessible amount.
       rules:
         cash_included: Cash and deposit-account balances count in full.
         crypto_included: Crypto holdings count at their current account value under this preset.
