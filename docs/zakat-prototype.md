@@ -36,6 +36,10 @@ informed by the preset source files:
   explains that the Zakat year begins when Nisab is reached. The Shafi'i
   treatment used here restarts the estimate if eligible wealth falls below
   Nisab during the year.
+- [SeekersGuidance's Shafi'i answer on debts](https://islamqa.org/shafii/qibla-shafii/33932/zakat-debts-zakat-and-sadaqa/)
+  describes the relied-upon Shafi'i position that debts do not exempt a person
+  from Zakat on qualifying wealth. The calculator's default therefore does not
+  deduct liabilities.
 
 ## Implemented rules and Sure mapping
 
@@ -80,9 +84,12 @@ informed by the preset source files:
   recorded value.
 - Other Asset has no direct calculator input. The user chooses to include its
   current value as a general eligible asset or ignore it.
-- Credit Card, Loan, and Other Liability accounts are shown in the review but
-  not deducted. This follows the Shafi'i preset's `no_deduction` policy for
-  liabilities; Sure does not ask for a debt deduction amount.
+- Credit Card, Loan, and Other Liability accounts each show a multiple-choice
+  question. The Shafi'i preset's default is to leave the liability undeducted.
+  Users may instead apply a personal adjustment for the full recorded balance
+  or an amount they enter. Any chosen deduction is subtracted from eligible
+  wealth and included as a negative line in the breakdown. This override is not
+  the preset rule; the UI asks users to verify it with a qualified scholar.
 - Only account types that exist in the selected Sure scope appear. Import is
   not an asset type and is not shown as a category.
 
@@ -93,10 +100,10 @@ informed by the preset source files:
   account has no snapshot at least 354 days ago, a required currency conversion
   is missing, or the latest stored value no longer matches the current account
   balance, Sure reports insufficient history and withholds the due estimate.
-- The estimate treats the currently selected account-purpose choice as
-  applying proportionally to that account's past balance history. It cannot
-  distinguish when individual deposits, new holdings, or partial ownership
-  portions were acquired.
+- The estimate treats the currently selected account-purpose choice and any
+  custom debt adjustment as applying proportionally to that account's past
+  balance history. It cannot distinguish when individual deposits, new
+  holdings, or partial ownership portions were acquired.
 - The calculator has no separate Sure account type for business inventory,
   receivables, livestock, agricultural output, debt owed to the user, or
   detailed company-share screening. Those are not inferred from unrelated
