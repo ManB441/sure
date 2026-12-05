@@ -171,4 +171,3 @@ en:
         due_label: Estimated Zakat due at 2.5%
         below_nisab: Your zakatable wealth is below the selected Nisab.
         disclaimer: Uses ZakatFlow's Shafi'i implementation and its public Nisab price feed. Its methodology presets are awaiting audit. Confirm unusual assets and religious questions with a qualified scholar; this is not financial advice.
-
