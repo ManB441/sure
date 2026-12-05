@@ -109,6 +109,14 @@ en:
           options:
             include: Include its current value
             ignore: Ignore this asset
+        debt:
+          prompt: The Shafi'i preset does not deduct debts. Choose whether to keep that treatment or apply a personal debt adjustment to this estimate.
+          label: How should this debt affect the estimate?
+          options:
+            keep_shafii: Keep the Shafi'i preset (do not deduct this debt)
+            deduct_full: Deduct the full recorded debt balance (personal adjustment)
+            deduct_amount: Deduct only an amount I enter below (personal adjustment)
+        debt_amount: Amount of this debt to deduct
         included_amount: Zakatable amount in the family currency
       rules:
         cash_included: Cash and deposit-account balances count in full.
@@ -135,6 +143,7 @@ en:
         other_asset_included: This asset is included at its recorded value per your choice.
         other_asset_ignored: This asset is excluded per your choice.
         liability_not_deducted: Visible for context; the Shafi'i preset does not deduct this liability.
+        liability_custom_deduction: This is your personal debt adjustment, not the default Shafi'i preset. Confirm its treatment with a qualified scholar.
         currency_unavailable: This account could not be converted to the family currency and is not included.
       result:
         heading: Zakat calculation
