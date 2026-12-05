@@ -68,8 +68,11 @@ module Zakats
             "include" => [amount, :other_asset_included], "ignore" => [0, :other_asset_ignored]
           })
         when "CreditCard", "Loan", "OtherLiability"
-          row[:status] = :ready
-          row[:rule] = :liability_not_deducted
+          choice_row(row, account, amount, :debt, {
+            "keep_shafii" => [BigDecimal("0"), :liability_not_deducted],
+            "deduct_full" => [-amount.abs, :liability_custom_deduction],
+            "deduct_amount" => [negative_amount(@answers[account.id.to_s + "_included_amount"], amount.abs), :liability_custom_deduction]
+          })
         end
         row[:hawl_ratio] = hawl_ratio_for(row)
         row
@@ -127,9 +130,15 @@ module Zakats
         nil
       end
 
+      def negative_amount(value, total)
+        amount = bounded_amount(value, total)
+        amount.nil? ? nil : -amount
+      end
+
       def hawl_ratio_for(row)
         return BigDecimal("0") unless row[:status] == :ready && row[:included_amount].present?
         return BigDecimal("0") if EXCLUDED_HAWL_RULES.include?(row[:rule])
+        return row[:included_amount] / row[:amount] if row[:rule] == :liability_custom_deduction && row[:amount].positive?
         return row[:included_amount] / row[:amount] if PARTIAL_HAWL_RULES.include?(row[:rule]) && row[:amount].positive?
         return BigDecimal("0") if PARTIAL_HAWL_RULES.include?(row[:rule])
 
