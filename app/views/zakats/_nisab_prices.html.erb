@@ -1,30 +1,47 @@
 <%# locals: (prices:, thresholds:, family_currency:) %>
-<% variant = { live: :success, stale: :warning, unavailable: :error }.fetch(prices.status) %>
-<div class="mt-5" data-testid="nisab-prices" data-nisab-status="<%= prices.status %>">
-  <%= render DS::Alert.new(title: t("zakats.nisab_prices.status.#{prices.status}"), variant: variant, live: :polite) do %>
-    <% if prices.available? %>
-      <% unit = Money::Currency.new(prices.currency).symbol %>
-      <dl class="grid gap-2 sm:grid-cols-2">
-        <% { gold: [prices.gold_price_per_ounce, prices.gold_price_per_gram], silver: [prices.silver_price_per_ounce, prices.silver_price_per_gram] }.each do |metal, (per_ounce, per_gram)| %>
-          <div>
+<div class="mt-5 space-y-4" data-testid="nisab-prices">
+  <% prices.each do |metal, price| %>
+    <div data-metal="<%= price.symbol %>" data-nisab-status="<%= price.status %>">
+      <%= render DS::Alert.new(title: t("zakats.nisab_prices.status.#{price.status}", metal: t("zakats.nisab_prices.#{metal}")), variant: price.usable? ? :info : :error, live: :polite) do %>
+        <% if price.usable? %>
+          <dl>
             <dt class="text-secondary"><%= t("zakats.nisab_prices.#{metal}") %></dt>
             <dd class="font-medium text-primary">
-              <%= t("zakats.nisab_prices.per_ounce", price: number_to_currency(per_ounce, unit: unit, precision: 2), currency: prices.currency) %>
-              <span class="block text-xs font-normal text-secondary"><%= t("zakats.nisab_prices.per_gram", price: number_to_currency(per_gram, unit: unit, precision: 2), currency: prices.currency) %></span>
+              <%= t("zakats.nisab_prices.per_ounce", price: number_to_currency(price.price_per_troy_ounce, unit: Money::Currency.new(price.currency).symbol, precision: 2), currency: price.currency) %>
+              <span class="block text-xs font-normal text-secondary"><%= t("zakats.nisab_prices.per_gram", price: number_to_currency(price.price_per_gram, unit: Money::Currency.new(price.currency).symbol, precision: 2), currency: price.currency) %></span>
             </dd>
-          </div>
+          </dl>
+          <p><%= t("zakats.nisab_prices.updated_at", time: l(price.timestamp, format: :long), zone: price.timestamp.zone) %></p>
+          <p><%= t("zakats.nisab_prices.age", seconds: price.age_seconds.to_i) %></p>
+          <p><%= t("zakats.nisab_prices.source", source: price.source) %></p>
+          <% if thresholds[metal].nil? %>
+            <p><%= t("zakats.nisab_prices.conversion_unavailable", from: price.currency, to: family_currency) %></p>
+          <% elsif price.currency != family_currency %>
+            <p><%= t("zakats.nisab_prices.converted", from: price.currency, to: family_currency) %></p>
+          <% end %>
+        <% else %>
+          <p><%= t("zakats.nisab_prices.unavailable_explanation") %></p>
         <% end %>
-      </dl>
-      <p class="text-secondary"><%= t("zakats.nisab_prices.updated_at", time: l(prices.updated_at, format: :long), zone: prices.updated_at.zone) %></p>
-      <p class="text-secondary"><%= t("zakats.nisab_prices.source_html", source: link_to(prices.source_name, prices.source_url, class: "underline", target: "_blank", rel: "noopener")) %></p>
-      <% if prices.stale? %><p><%= t("zakats.nisab_prices.stale_explanation") %></p><% end %>
-      <% if thresholds.values.any?(&:nil?) %>
-        <p><%= t("zakats.nisab_prices.conversion_unavailable", from: prices.currency, to: family_currency) %></p>
-      <% elsif prices.currency != family_currency %>
-        <p class="text-secondary"><%= t("zakats.nisab_prices.converted", from: prices.currency, to: family_currency) %></p>
       <% end %>
-    <% else %>
-      <p><%= t("zakats.nisab_prices.unavailable_explanation") %></p>
-    <% end %>
+      <%= render DS::Disclosure.new(title: t("zakats.nisab_prices.enter_manual", metal: t("zakats.nisab_prices.#{metal}")), variant: :default) do %>
+        <%= styled_form_with url: manual_price_zakat_path, scope: :manual_price, namespace: "manual_#{price.symbol}", class: "space-y-3" do |form| %>
+          <%= hidden_field_tag :metal, price.symbol %>
+          <% return_params = @scope_params.merge(answers: @answers, nisab: @nisab_choice) %>
+          <% return_params.except(:answers).each { |key, value| concat hidden_field_tag(key, value) } %>
+          <% @answers.each { |key, value| concat hidden_field_tag("answers[#{key}]", value) } %>
+          <p class="text-sm text-secondary"><%= t("zakats.nisab_prices.manual_notice") %></p>
+          <%= form.number_field :price, label: t("zakats.nisab_prices.manual_amount"), required: true, min: "0.00000001", step: "any" %>
+          <%= form.select :currency, Money::Currency.all_instances.map { |currency| [currency.iso_code, currency.iso_code] }, { label: t("zakats.nisab_prices.manual_currency"), include_blank: true }, required: true %>
+          <%= form.select :unit, [[t("zakats.nisab_prices.gram"), "gram"], [t("zakats.nisab_prices.troy_ounce"), "troy_ounce"]], { label: t("zakats.nisab_prices.manual_unit"), include_blank: true }, required: true %>
+          <%= form.submit t("zakats.nisab_prices.save_manual") %>
+        <% end %>
+      <% end %>
+    </div>
   <% end %>
+  <%= form_with url: refresh_prices_zakat_path do %>
+    <% @scope_params.merge(nisab: @nisab_choice).each { |key, value| concat hidden_field_tag(key, value) } %>
+    <% @answers.each { |key, value| concat hidden_field_tag("answers[#{key}]", value) } %>
+    <%= render DS::Button.new(text: t("zakats.nisab_prices.retry"), type: :submit, variant: :secondary) %>
+  <% end %>
+  <%= render DS::Button.new(text: t("zakats.nisab_prices.reset"), href: reset_prices_zakat_path, variant: :ghost) %>
 </div>

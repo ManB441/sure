@@ -73,6 +73,14 @@ Sidekiq.configure_server do |config|
     config[:labels] << BackgroundJobHealth::ONE_AI_THREAD_LABEL if BackgroundJobHealth.one_ai_thread_worker?(config)
   end
 
+  config.on(:startup) do
+    ZakatMetalPriceScheduler.sync!
+    Zakat::RefreshMetalPricesJob.perform_later
+  rescue => e
+    DebugLogEntry.capture(category: "zakat_metal_prices", level: "error", message: "Metal price scheduler failed: #{e.class}",
+                          source: "Sidekiq startup", provider_key: "gold_api")
+  end
+
   # Initialize auto-sync scheduler when Sidekiq server starts
   config.on(:startup) do
     AutoSyncScheduler.sync!

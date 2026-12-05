@@ -48,12 +48,16 @@ informed by the preset source files:
   1 troy ounce = 31.1034768 grams, and converts the threshold to the family's
   primary currency with Sure's dated exchange-rate model. The provider does not
   quote ILS directly, so USD/ILS conversion always goes through Sure's own
-  rates. Validated quotes are cached server-side for 30 seconds. If a refresh
-  fails, the last confirmed quote from the previous 24 hours is shown and
-  labelled stale with its source timestamp; after 24 hours, or when no valid
-  quote exists, the metal is reported unavailable. There are no approximate
-  fallback prices: an unavailable quote never produces a Nisab threshold. If
-  currency conversion is unavailable too, no threshold/result is shown.
+  rates. `Zakat::MetalPriceService` maintains independent shared gold and
+  silver caches in Redis. Sidekiq refreshes prices every five minutes by
+  default. Only source timestamps strictly less than three hours old are
+  usable, including weekends and market closures. Failed requests preserve
+  the last valid quote without renewing its timestamp. A missing or expired
+  metal blocks only calculations using that metal. Users may enter a current
+  price with explicit currency and unit for their own calculation session;
+  these prices never enter the shared cache. Completed assessments retain
+  exact price and calculation snapshots. See [metal-price integration and
+  configuration](zakat-metal-prices.md).
 - The rate is 2.5% when eligible wealth is at or above Nisab and the recorded
   history establishes a Hawl. Sure estimates one lunar year as 354 days. It
   reads stored daily `Balance` snapshots for every currently included asset,

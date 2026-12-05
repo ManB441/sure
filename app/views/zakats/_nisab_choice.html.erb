@@ -1,0 +1,21 @@
+<%# locals: (currency:) %>
+<%= form_with url: zakat_path, method: :get, class: "mt-5 space-y-4" do %>
+  <%= hidden_field_tag :step, @step %>
+  <% @scope_params.each { |key, value| concat hidden_field_tag(key, value) } %>
+  <% @answers.each { |key, value| concat hidden_field_tag("answers[#{key}]", value) } %>
+  <fieldset>
+    <legend class="font-medium text-primary"><%= t("zakats.show.result.nisab_label") %></legend>
+    <div class="mt-2 grid gap-3 md:grid-cols-2">
+      <% %w[gold silver].each do |kind| %>
+        <label class="flex cursor-pointer items-start gap-3 rounded-lg border border-primary p-4">
+          <%= radio_button_tag :nisab, kind, @calculation.nisab_choice == kind, required: true %>
+          <span>
+            <span class="block font-medium text-primary"><%= t("zakats.show.result.#{kind}_nisab") %></span>
+            <span class="text-sm text-secondary"><%= @calculation.nisab_thresholds[kind] ? number_to_currency(@calculation.nisab_thresholds[kind], unit: Money::Currency.new(currency).symbol, precision: 2) : t("zakats.show.result.unavailable") %></span>
+          </span>
+        </label>
+      <% end %>
+    </div>
+  </fieldset>
+  <div class="flex justify-end"><%= render DS::Button.new(text: t("zakats.show.calculate"), type: :submit) %></div>
+<% end %>

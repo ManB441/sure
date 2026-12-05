@@ -44,9 +44,8 @@ class Zakats::CalculatorTest < ActiveSupport::TestCase
   end
 
   test "does not calculate with any default prices when prices are unavailable" do
-    stub_prices(Zakats::NisabPrices::Result.new(status: :unavailable, currency: nil, gold_price_per_ounce: nil,
-                                                silver_price_per_ounce: nil, gold_updated_at: nil,
-                                                silver_updated_at: nil, fetched_at: nil, error: :request_failed))
+    unavailable = Zakat::MetalPriceService.new.manual("XAU", price: "0", currency: "USD", unit: "gram")
+    stub_prices({ "gold" => unavailable, "silver" => unavailable })
 
     result = calculate
 
@@ -55,19 +54,12 @@ class Zakats::CalculatorTest < ActiveSupport::TestCase
     assert_equal BigDecimal("0"), result.zakat_due
   end
 
-  test "still calculates with stale prices, which the view labels as stale" do
-    stub_prices(live_prices.with(status: :stale))
-
-    result = calculate
-
-    assert_equal BigDecimal("8500"), result.nisab_thresholds["gold"]
-    assert_equal :stale, result.nisab_prices.status
-  end
-
-  test "passes the family to the price service for diagnostics" do
-    Zakats::NisabPrices.expects(:new).with(family: @family).returns(stub(call: live_prices))
-
-    calculate
+  test "one unavailable metal does not block a calculation using the other" do
+    prices = live_prices
+    prices["gold"] = Zakat::MetalPriceService.new.manual("XAU", price: "0", currency: "USD", unit: "gram")
+    stub_prices(prices)
+    assert_not calculate(nisab_choice: "silver").unresolved
+    assert calculate(nisab_choice: "gold").unresolved
   end
 
   private
@@ -81,11 +73,8 @@ class Zakats::CalculatorTest < ActiveSupport::TestCase
     end
 
     def live_prices
-      updated_at = Time.utc(2026, 12, 5, 11, 59, 0)
-      Zakats::NisabPrices::Result.new(status: :live, currency: "USD",
-                                      gold_price_per_ounce: BigDecimal("3110.34768"),
-                                      silver_price_per_ounce: BigDecimal("31.1034768"),
-                                      gold_updated_at: updated_at, silver_updated_at: updated_at,
-                                      fetched_at: updated_at, error: nil)
+      service = Zakat::MetalPriceService.new
+      { "gold" => service.manual("XAU", price: "100", currency: "USD", unit: "gram"),
+        "silver" => service.manual("XAG", price: "1", currency: "USD", unit: "gram") }
     end
 end

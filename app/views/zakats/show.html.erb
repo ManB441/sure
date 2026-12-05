@@ -26,16 +26,16 @@
     </section>
   <% elsif @step == "scope" %>
     <div class="mx-auto max-w-5xl">
-      <ol class="mb-6 flex items-center gap-1 overflow-x-auto text-xs md:gap-2 md:text-sm" aria-label="<%= t('.progress') %>">
+      <ol class="mb-6 flex items-center gap-1 overflow-x-auto text-xs md:gap-2 md:text-sm" aria-label="<%= t(".progress") %>">
         <% %w[intro scope report result].each_with_index do |step, index| %>
           <% completed = index.zero?; current = index == 1 %>
-          <li class="flex shrink-0 items-center gap-1 <%= current ? 'text-primary' : 'text-secondary' %> md:gap-2"><span class="flex h-8 w-8 items-center justify-center rounded-full <%= completed ? 'bg-success text-inverse' : current ? 'bg-warning/10 text-warning ring-1 ring-warning' : 'bg-container-inset text-secondary' %>"><%= completed ? icon("check", size: "sm") : index + 1 %></span><span><%= t(".steps.#{step}") %></span><% unless index == 3 %><span class="mx-0.5 h-px w-4 bg-tertiary md:mx-1 md:w-16" aria-hidden="true"></span><% end %></li>
+          <li class="flex shrink-0 items-center gap-1 <%= current ? "text-primary" : "text-secondary" %> md:gap-2"><span class="flex h-8 w-8 items-center justify-center rounded-full <%= completed ? "bg-success text-inverse" : current ? "bg-warning/10 text-warning ring-1 ring-warning" : "bg-container-inset text-secondary" %>"><%= completed ? icon("check", size: "sm") : index + 1 %></span><span><%= t(".steps.#{step}") %></span><% unless index == 3 %><span class="mx-0.5 h-px w-4 bg-tertiary md:mx-1 md:w-16" aria-hidden="true"></span><% end %></li>
         <% end %>
       </ol>
       <section class="rounded-2xl border border-primary bg-container p-6 shadow-border-xs md:p-10">
         <h1 class="text-2xl font-semibold text-primary"><%= t(".scope.heading") %></h1><p class="mt-2 text-secondary"><%= t(".scope.description") %></p>
         <%= form_with url: zakat_path, method: :get, class: "mt-7" do %>
-          <%= hidden_field_tag :step, "report" %>
+          <%= hidden_field_tag :step, "report" %><%= hidden_field_tag :nisab, @nisab_choice %>
           <h2 class="mb-3 text-sm font-medium text-secondary"><%= t(".scope.individual_section") %></h2>
           <div class="grid gap-3 sm:grid-cols-2">
             <% @individual_profiles.each do |profile| %>
@@ -64,13 +64,13 @@
           <% question = row[:question] %>
           <% hawl_check = @calculation.hawl.account_checks[account.id] %>
           <article class="mt-4 rounded-lg border border-primary p-4">
-            <div class="flex items-start justify-between gap-4"><div><h3 class="font-medium text-primary"><%= account.name %></h3><p class="mt-1 text-sm text-secondary"><%= t(".account_types.#{category}") %><% if @scope == "family" && account.owner %> · <%= account.owner.display_name %><% end %></p></div><span class="shrink-0 rounded-full px-3 py-1 text-sm <%= status_ready ? 'bg-success/10 text-success' : 'bg-warning/10 text-warning' %>"><%= status_ready ? "✓ #{t('.ready')}" : "? #{t('.needs_input')}" %></span></div>
+            <div class="flex items-start justify-between gap-4"><div><h3 class="font-medium text-primary"><%= account.name %></h3><p class="mt-1 text-sm text-secondary"><%= t(".account_types.#{category}") %><% if @scope == "family" && account.owner %> · <%= account.owner.display_name %><% end %></p></div><span class="shrink-0 rounded-full px-3 py-1 text-sm <%= status_ready ? "bg-success/10 text-success" : "bg-warning/10 text-warning" %>"><%= status_ready ? "✓ #{t('.ready')}" : "? #{t('.needs_input')}" %></span></div>
             <p class="mt-3 text-sm text-secondary"><%= t(".rules.#{row[:rule]}") if row[:rule] %><%= t(".questions.#{question}.prompt") if question %><%= t(".rules.currency_unavailable") if row[:status] == :unavailable %></p>
             <p class="mt-2 font-medium text-primary"><%= row[:amount] ? number_to_currency(row[:amount], unit: Money::Currency.new(currency).symbol, precision: 2) : t(".report.amount_unavailable") %></p>
             <% if hawl_check %><p class="mt-2 text-xs text-secondary"><%= t(".result.account_history", date: l(hawl_check[:oldest_balance_date]), days: hawl_check[:days_available], required: @calculation.hawl.days_required) %></p><% elsif row[:hawl_ratio].to_d.positive? && @calculation.hawl.status == :insufficient_history %><p class="mt-2 text-xs text-warning"><%= t(".result.account_history_missing") %></p><% end %>
             <% if question %>
               <details class="mt-3" <%= "open" if @answers[account.id.to_s].blank? %>><summary class="cursor-pointer text-sm font-medium text-primary"><%= @answers[account.id.to_s].present? ? t(".edit_answer") : t(".clarify") %></summary>
-                <%= form_with url: zakat_path, method: :get, class: "mt-3 space-y-3" do %><%= hidden_field_tag :step, "report" %><% @scope_params.each { |key, value| concat hidden_field_tag(key, value) } %>
+                <%= form_with url: zakat_path, method: :get, class: "mt-3 space-y-3" do %><%= hidden_field_tag :step, "report" %><%= hidden_field_tag :nisab, @nisab_choice %><% @scope_params.each { |key, value| concat hidden_field_tag(key, value) } %>
                   <% @answers.each { |key, value| concat hidden_field_tag("answers[#{key}]", value) if key != account.id.to_s && key != "#{account.id}_included_amount" } %>
                   <%= label_tag "answers_#{account.id}", t(".questions.#{question}.label"), class: "block text-sm font-medium text-primary" %>
                   <fieldset class="mt-2">
@@ -88,7 +88,7 @@
                     <div class="mt-4">
                       <%= label_tag "answers_#{account.id}_included_amount", question == :debt ? t(".questions.debt_amount") : t(".questions.included_amount"), class: "block text-sm font-medium text-primary" %>
                       <p class="mt-1 text-xs text-secondary"><%= t(question == :debt ? ".questions.debt_amount_help" : ".questions.included_amount_help") %></p>
-                      <%= number_field_tag "answers[#{account.id}_included_amount]", @answers["#{account.id}_included_amount"], min: 0, max: question == :debt ? row[:amount].abs : row[:amount], step: "0.01", class: "mt-2 w-full rounded-lg border border-primary bg-container px-3 py-2 text-primary" %>
+                      <%= number_field_tag "answers[#{account.id}_included_amount]", @answers["#{account.id}_included_amount"], min: 0, max: question == :debt ? row[:amount].abs : row[:amount], step: "0.01", autocomplete: "off", class: "mt-2 w-full rounded-lg border border-primary bg-container px-3 py-2 text-primary" %>
                     </div>
                   <% end %>
                   <%= render DS::Button.new(text: t(".save_answer"), type: :submit, size: :sm) %>
@@ -97,15 +97,13 @@
             <% end %>
           </article>
         <% end %>
+        <%= render "zakats/nisab_choice", currency: currency %>
         <%= render "zakats/nisab_prices", prices: @calculation.nisab_prices, thresholds: @calculation.nisab_thresholds, family_currency: currency %>
-        <div class="mt-6 flex justify-end"><% if @accounts.empty? %><p class="text-sm text-secondary"><%= t(".report.select_scope_first") %></p><% elsif @calculation.unresolved %><p class="text-sm text-secondary"><%= t(".report.resolve_first") %></p><% else %><%= render DS::Link.new(text: t(".continue_to_calculation"), href: zakat_path(step: "result", **@scope_params, answers: @answers), variant: :primary) %><% end %></div>
+        <div class="mt-6 flex justify-end"><% if @accounts.empty? %><p class="text-sm text-secondary"><%= t(".report.select_scope_first") %></p><% elsif @calculation.unresolved %><p class="text-sm text-secondary"><%= t(".report.resolve_first") %></p><% else %><%= render DS::Link.new(text: t(".continue_to_calculation"), href: zakat_path(step: "result", **@scope_params, answers: @answers, nisab: @nisab_choice), variant: :primary) %><% end %></div>
       <% else %>
         <p class="mt-3 text-secondary"><%= t(".result.description") %></p>
         <p class="mt-2 text-sm text-secondary"><%= t(".result.hawl_method_note") %></p>
-        <%= form_with url: zakat_path, method: :get, class: "mt-5 space-y-4" do %><%= hidden_field_tag :step, "result" %><% @scope_params.each { |key, value| concat hidden_field_tag(key, value) } %><% @answers.each { |key, value| concat hidden_field_tag("answers[#{key}]", value) } %>
-          <fieldset><legend class="font-medium text-primary"><%= t(".result.nisab_label") %></legend><div class="mt-2 grid gap-3 md:grid-cols-2"><% %w[gold silver].each do |kind| %><label class="flex cursor-pointer items-start gap-3 rounded-lg border border-primary p-4"><%= radio_button_tag :nisab, kind, @calculation.nisab_choice == kind, required: true %><span><span class="block font-medium text-primary"><%= t(".result.#{kind}_nisab") %></span><span class="text-sm text-secondary"><%= @calculation.nisab_thresholds[kind] ? number_to_currency(@calculation.nisab_thresholds[kind], unit: Money::Currency.new(currency).symbol, precision: 2) : t(".result.unavailable") %></span></span></label><% end %></div></fieldset>
-          <div class="flex justify-end"><%= render DS::Button.new(text: t(".calculate"), type: :submit) %></div>
-        <% end %>
+        <%= render "zakats/nisab_choice", currency: currency %>
         <%= render "zakats/nisab_prices", prices: @calculation.nisab_prices, thresholds: @calculation.nisab_thresholds, family_currency: currency %>
         <% unless @calculation.nisab_thresholds[@calculation.nisab_choice].nil? %>
           <div class="mt-6 rounded-lg border border-primary p-4" aria-live="polite">
@@ -122,7 +120,14 @@
             </div>
           </div>
         <% end %>
-        <p class="mt-4 text-xs text-secondary"><%= t(".result.disclaimer") %></p><div class="mt-5"><%= link_to t(".back_to_report"), zakat_path(step: "report", **@scope_params, answers: @answers), class: "text-sm font-medium text-primary underline" %></div>
+        <% unless @calculation.unresolved %>
+          <%= form_with url: complete_zakat_path, class: "mt-5" do %>
+            <% @scope_params.merge(nisab: @nisab_choice).each { |key, value| concat hidden_field_tag(key, value) } %>
+            <% @answers.each { |key, value| concat hidden_field_tag("answers[#{key}]", value) } %>
+            <%= render DS::Button.new(text: t("zakats.nisab_prices.complete"), type: :submit) %>
+          <% end %>
+        <% end %>
+        <p class="mt-4 text-xs text-secondary"><%= t(".result.disclaimer") %></p><div class="mt-5"><%= link_to t(".back_to_report"), zakat_path(step: "report", **@scope_params, answers: @answers, nisab: @nisab_choice), class: "text-sm font-medium text-primary underline" %></div>
       <% end %>
     </section>
   <% end %>

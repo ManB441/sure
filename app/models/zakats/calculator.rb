@@ -14,7 +14,8 @@ module Zakats
     SILVER_NISAB_GRAMS = BigDecimal("595")
     Result = Data.define(:accounts, :total, :unresolved, :nisab_prices, :nisab_thresholds, :nisab_choice, :hawl, :above_nisab, :zakat_due, :currency, :scope, :profile)
 
-    def initialize(accounts:, family:, scope:, profile:, answers:, nisab_choice:)
+    def initialize(accounts:, family:, scope:, profile:, answers:, nisab_choice:, prices: nil)
+      @prices = prices
       @accounts = accounts.to_a
       @family = family
       @scope = scope
@@ -25,7 +26,7 @@ module Zakats
 
     def call
       rows = @accounts.map { |account| account_row(account) }
-      prices = NisabPrices.new(family: @family).call
+      prices = @prices || NisabPrices.new.call
       thresholds = nisab_thresholds(prices)
       total = rows.sum(BigDecimal("0")) { |row| row[:included_amount] || BigDecimal("0") }
       unresolved = rows.any? { |row| row[:status] == :needs_input || row[:status] == :unavailable } || thresholds[@nisab_choice].nil?
@@ -57,23 +58,23 @@ module Zakats
           investment_row(row, account, amount)
         when "Property"
           choice_row(row, account, amount, :property, {
-            "home" => [0, :home_exempt], "rental" => [0, :rental_principal_exempt],
-            "trade" => [amount, :property_for_sale], "land_banking" => [amount, :land_banking],
-            "other_include" => [amount, :property_other_included], "other_ignore" => [0, :property_other_ignored]
+            "home" => [ 0, :home_exempt ], "rental" => [ 0, :rental_principal_exempt ],
+            "trade" => [ amount, :property_for_sale ], "land_banking" => [ amount, :land_banking ],
+            "other_include" => [ amount, :property_other_included ], "other_ignore" => [ 0, :property_other_ignored ]
           })
         when "Vehicle"
           choice_row(row, account, amount, :vehicle, {
-            "personal" => [0, :personal_vehicle_exempt], "trade" => [amount, :vehicle_for_trade]
+            "personal" => [ 0, :personal_vehicle_exempt ], "trade" => [ amount, :vehicle_for_trade ]
           })
         when "OtherAsset"
           choice_row(row, account, amount, :other_asset, {
-            "include" => [amount, :other_asset_included], "ignore" => [0, :other_asset_ignored]
+            "include" => [ amount, :other_asset_included ], "ignore" => [ 0, :other_asset_ignored ]
           })
         when "CreditCard", "Loan", "OtherLiability"
           choice_row(row, account, amount, :debt, {
-            "keep_shafii" => [BigDecimal("0"), :liability_not_deducted],
-            "deduct_full" => [-amount.abs, :liability_custom_deduction],
-            "deduct_amount" => [negative_amount(@answers[account.id.to_s + "_included_amount"], amount.abs), :liability_custom_deduction]
+            "keep_shafii" => [ BigDecimal("0"), :liability_not_deducted ],
+            "deduct_full" => [ -amount.abs, :liability_custom_deduction ],
+            "deduct_amount" => [ negative_amount(@answers[account.id.to_s + "_included_amount"], amount.abs), :liability_custom_deduction ]
           })
         end
         row[:hawl_ratio] = hawl_ratio_for(row)
@@ -84,19 +85,19 @@ module Zakats
         subtype = account.subtype.to_s
         if GOLD_TYPES.include?(subtype)
           choice_row(row, account, amount, :gold, {
-            "investment" => [amount, :investment_gold], "personal_jewelry" => [0, :personal_jewelry_exempt],
-            "split" => [bounded_amount(@answers[account.id.to_s + "_included_amount"], amount), :split_gold]
+            "investment" => [ amount, :investment_gold ], "personal_jewelry" => [ 0, :personal_jewelry_exempt ],
+            "split" => [ bounded_amount(@answers[account.id.to_s + "_included_amount"], amount), :split_gold ]
           })
         elsif RETIREMENT_TYPES.include?(subtype)
           choice_row(row, account, amount, :retirement, {
-            "accessible" => [amount, :accessible_retirement], "exclude" => [0, :inaccessible_retirement],
-            "partial" => [bounded_amount(@answers[account.id.to_s + "_included_amount"], amount), :partly_accessible_retirement]
+            "accessible" => [ amount, :accessible_retirement ], "exclude" => [ 0, :inaccessible_retirement ],
+            "partial" => [ bounded_amount(@answers[account.id.to_s + "_included_amount"], amount), :partly_accessible_retirement ]
           })
         elsif subtype == "trust"
           choice_row(row, account, amount, :trust, {
-            "owned" => [amount, :trust_owned], "accessible" => [amount, :trust_accessible],
-            "inaccessible" => [0, :trust_inaccessible],
-            "partial" => [bounded_amount(@answers[account.id.to_s + "_included_amount"], amount), :partly_accessible_trust]
+            "owned" => [ amount, :trust_owned ], "accessible" => [ amount, :trust_accessible ],
+            "inaccessible" => [ 0, :trust_inaccessible ],
+            "partial" => [ bounded_amount(@answers[account.id.to_s + "_included_amount"], amount), :partly_accessible_trust ]
           })
         else
           row[:included_amount] = amount
@@ -157,18 +158,19 @@ module Zakats
         nil
       end
 
-      # Prices are quoted in the source currency (USD) and converted with the
-      # family's exchange rates; without prices or a rate the Nisab stays nil
-      # and the calculation is unresolved.
       def nisab_thresholds(prices)
-        return { "gold" => nil, "silver" => nil } unless prices.available?
-
-        date = prices.updated_at.to_date
-        gold = Money.new(prices.gold_price_per_gram, prices.currency).exchange_to(@family.primary_currency_code, date: date).amount
-        silver = Money.new(prices.silver_price_per_gram, prices.currency).exchange_to(@family.primary_currency_code, date: date).amount
-        { "gold" => gold * GOLD_NISAB_GRAMS, "silver" => silver * SILVER_NISAB_GRAMS }
-      rescue Money::ConversionError
-        { "gold" => nil, "silver" => nil }
+        { "gold" => GOLD_NISAB_GRAMS, "silver" => SILVER_NISAB_GRAMS }.to_h do |metal, weight|
+          price = prices.fetch(metal)
+          threshold = nil
+          if price.usable?
+            begin
+              threshold = Money.new(price.price_per_gram, price.currency).exchange_to(@family.primary_currency_code, date: price.timestamp.to_date).amount * weight
+            rescue Money::ConversionError
+              threshold = nil
+            end
+          end
+          [ metal, threshold ]
+        end
       end
   end
 end

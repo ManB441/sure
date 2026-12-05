@@ -1,4 +1,5 @@
 class User < ApplicationRecord
+  has_many :zakat_assessments, class_name: "Zakat::Assessment", dependent: :destroy
   has_many :financekit_items, dependent: :destroy
 
   include Encryptable

@@ -3,6 +3,7 @@
 # payload whenever the enqueuing process can't resolve the class constant, and
 # the worker then fails with `undefined method 'jid='` (we-promise/sure#1442).
 # import_market_data is scheduled dynamically by MarketDataScheduler.
+# refresh_zakat_metal_prices is scheduled dynamically by ZakatMetalPriceScheduler.
 
 clean_syncs:
   cron: "0 * * * *" # every hour
