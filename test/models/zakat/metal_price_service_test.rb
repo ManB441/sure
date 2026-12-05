@@ -90,6 +90,17 @@ class Zakat::MetalPriceServiceTest < ActiveSupport::TestCase
     assert_requested request, times: 2
   end
 
+  test "request duration does not make the next five-minute cron tick skip a refresh" do
+    request = stub_request(:get, "https://api.gold-api.com/price/XAU").to_return do
+      travel 2.seconds
+      { status: 200, body: metal_payload }
+    end
+    @metal_service.refresh("XAU")
+    travel_to Time.utc(2026, 12, 5, 12, 5, 0)
+    assert_equal :live, @metal_service.refresh("XAU").status
+    assert_requested request, times: 2
+  end
+
   test "cached data is usable at 2h59m but not exactly three hours and reads never renew it" do
     timestamp = 2.hours.ago - 59.minutes
     stub_metal(updatedAt: timestamp.iso8601)

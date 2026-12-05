@@ -18,7 +18,9 @@ existing Sentinel configuration), independently of the process-local or disabled
 Rails cache. Each symbol has its own quote, refresh deadline and lock. Token-
 checked Lua writes/releases fence out workers whose bounded lock lease expired.
 Older responses never replace newer quotes; equally recent responses may update
-them. Original source timestamps are preserved on every read/failure.
+them. Original source timestamps are preserved on every read/failure. Refresh
+deadlines align to interval boundaries, with a minimum 30-second provider
+cooldown, so request duration cannot make a five-minute cron tick get skipped.
 
 `call("XAU")` reads only the shared cache. `refresh("XAU")` is the background
 retrieval path. It applies at most three HTTP attempts, a total wall-clock timeout

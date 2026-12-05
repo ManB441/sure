@@ -123,7 +123,12 @@ class Zakat::MetalPriceService
         if previous && Time.iso8601(previous.fetch("timestamp")) > Time.iso8601(quote.fetch("timestamp"))
           raise RequestFailure.new(:older_response)
         end
-        new_state = { "quote" => quote, "next_refresh_at" => (now + @config.refresh_interval).to_f }
+        # Align deadlines with the scheduler's clock boundaries. Counting a
+        # full interval after an HTTP response can skip the next cron tick.
+        finished_at = now.to_f
+        next_tick = ((finished_at / @config.refresh_interval).floor + 1) * @config.refresh_interval
+        next_refresh = [ next_tick, finished_at + MIN_REFRESH_INTERVAL ].max
+        new_state = { "quote" => quote, "next_refresh_at" => next_refresh }
         return call(symbol) unless @store.write(symbol, new_state, token: token)
 
         log(:refresh_success, symbol, attempt: attempts, timestamp: quote["timestamp"])
