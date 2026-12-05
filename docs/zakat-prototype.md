@@ -137,4 +137,3 @@ existing accessibility, reporting, and finance-inclusion scopes. Per-account
 answers are request parameters, so editing/importing account data is reflected
 on the next visit without maintaining a duplicate Zakat balance table. No
 account values or user identifiers are sent to ZakatFlow's price endpoint.
-
