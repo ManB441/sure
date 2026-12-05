@@ -100,4 +100,3 @@ module Zakats
       end
   end
 end
-
