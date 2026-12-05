@@ -39,8 +39,11 @@ informed by the preset source files:
   the preset's 595 g silver alternative. ZakatFlow publishes gold and silver
   prices per troy ounce; Sure converts each to grams and converts the threshold
   to the family's primary currency with Sure's exchange-rate model. The dated
-  row is cached for one hour. If the service or currency conversion is
-  unavailable, Sure shows no result instead of using stale hard-coded prices.
+  row is cached for one hour. If the live feed is unavailable, Sure uses
+  ZakatFlow's published fallback defaults ($4,900 gold and $73 silver per troy
+  ounce), converts them to the family currency, and labels the estimate as
+  approximate. These values are not current market quotes. If currency
+  conversion is unavailable too, no threshold/result is shown.
 - The rate is 2.5% when the user confirms a lunar year (hawl) and wealth at or
   above Nisab. Sure currently asks the user to confirm hawl; it does not infer
   it from historical balances.
