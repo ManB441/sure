@@ -3,6 +3,24 @@ require_relative '../../app/services/checkmate_sharia/registry'
 require_relative '../../app/services/checkmate_sharia/evidence_service'
 require_relative '../../app/services/checkmate_sharia/search_service'
 require_relative '../../app/services/checkmate_sharia/context_service'
+
+class CheckmateShariaSearchFixtureRegistry
+  def initialize
+    first = {
+      'rule_id' => 'R01', 'version' => 1, 'category' => 'fixture', 'kind' => 'religious_candidate',
+      'review_status' => 'draft', 'source_ids' => ['SRC'], 'keywords_en' => %w[rental property],
+      'keywords_ar' => [], 'evidence' => []
+    }
+    second = first.merge('rule_id' => 'R02', 'keywords_en' => ['rental property'])
+    @rules = [first, first.dup, second]
+  end
+
+  def rules = @rules
+  def rule_categories = ['fixture']
+  def source(id) = id == 'SRC' ? { 'institution' => 'Example College', 'section' => 'Property Rules' } : nil
+  def policy(id) = id == 'fixture_policy' ? { 'rule_versions' => { 'R01' => 1, 'R02' => 1 } } : nil
+end
+
 class CheckmateShariaTest < Minitest::Test
   def setup
     @registry=CheckmateSharia::Registry.new
@@ -31,26 +49,57 @@ class CheckmateShariaTest < Minitest::Test
     assert_equal (ids('cash')|ids('bullion')).sort,ids('cash OR bullion').sort
     assert_equal (ids('cash')-ids('bullion')).sort,ids('cash AND NOT bullion').sort
   end
+  def test_nested_boolean_expressions_and_mixed_language_terms
+    assert_includes ids('((gold OR silver) AND (nisab OR threshold))'),'R01'
+    assert_includes ids('الذهب AND gold'),'R01'
+    assert_includes ids('cash AND NOT bullion'), 'R03'
+  end
   def test_precedence
     assert_equal (ids('cash')|(ids('gold')&ids('silver'))).sort,ids('cash OR gold AND silver').sort
     assert_equal ((ids('cash')|ids('gold'))&ids('silver')).sort,ids('(cash OR gold) AND silver').sort
   end
   def test_phrase_arabic_filters
     assert_includes ids('"dated price"'),'R01'
+    assert_includes ids('"نصاب الذهب"'),'R01'
     assert_includes ids('الذَّهَب'),'R01'
     assert_equal ['R01'],ids('nisab',category:'nisab',source_id:'ZC',policy_id:'cash_endpoint_v1')
     assert_empty ids('unmatchableword123')
   end
+  def test_arabic_normalization_preserves_supported_variants
+    assert_equal CheckmateSharia::SearchService.normalize('الذهب'),CheckmateSharia::SearchService.normalize('الذَّهَب')
+    assert_equal CheckmateSharia::SearchService.normalize('انفاق'),CheckmateSharia::SearchService.normalize('إِنفاق')
+    assert_equal CheckmateSharia::SearchService.normalize('الى'),CheckmateSharia::SearchService.normalize('إِلَىٰ')
+  end
+  def test_exact_phrase_is_contiguous_and_results_are_unique
+    service=CheckmateSharia::SearchService.new(registry:CheckmateShariaSearchFixtureRegistry.new)
+    assert_equal %w[R01 R02],service.search(query:'rental AND property').map { |rule| rule['rule_id'] }
+    phrase_results=service.search(query:'"rental property"')
+    assert_equal ['R02'],phrase_results.map { |rule| rule['rule_id'] }
+    assert_equal ['SRC'],phrase_results.first['source_ids']
+    assert_equal %w[R01 R02],service.search(query:'college',source_id:'SRC').map { |rule| rule['rule_id'] }
+  end
+  def test_searches_existing_source_and_comparison_metadata
+    assert_includes ids('Zaytuna College',category:'nisab'),'R01'
+    assert_includes ids('disputed_conditions'),'R02'
+  end
   def test_bad_queries
-    ['cash AND','(cash','"cash','cash OR OR gold','()','NOT','x '*81,'x'*513].each { |q| assert_raises(CheckmateSharia::SearchService::InvalidQuery) { ids(q) } }
+    ['cash AND','AND cash','OR gold','(cash','cash)','"cash','cash OR OR gold','cash AND (silver OR)','()','NOT','x '*81,'x'*513,
+     'gold XOR silver','gold NEAR silver','gold && silver','goldabc&&silver','gold || silver','gold ! silver','gold!silver','gold^silver','"   "','"rental\\"'].each do |q|
+      assert_raises(CheckmateSharia::SearchService::InvalidQuery,q) { ids(q) }
+    end
     assert_raises(CheckmateSharia::SearchService::InvalidQuery) { ids('cash',source_id:'bogus') }
     assert_raises(CheckmateSharia::SearchService::InvalidQuery) { ids('cash',category:'invented') }
+    assert_raises(CheckmateSharia::SearchService::InvalidQuery) { ids('cash',policy_id:'invented') }
+    invalid_encoding = [0xFF].pack('C').force_encoding('UTF-8')
+    assert_raises(CheckmateSharia::SearchService::InvalidQuery) { @search.search(query: invalid_encoding) }
+    assert_raises(CheckmateSharia::SearchService::InvalidQuery) { @search.search(query: nil) }
   end
   def test_empty_query_filters_and_deterministic_results
     first=@search.search(query:'',category:'liabilities').map { |r| r['rule_id'] }
     assert_equal first,@search.search(query:'',category:'liabilities').map { |r| r['rule_id'] }
     assert_equal ['R04'],first
     assert_empty @search.search(query:'',source_id:'ZC',category:'crypto')
+    assert_equal @registry.rules.map { |r| r['rule_id'] }.uniq.sort,@search.search(query:'   ').map { |r| r['rule_id'] }
   end
   def test_no_sql_evaluation
     assert_empty ids("' OR 1=1 --")
@@ -193,6 +242,8 @@ class CheckmateShariaV4Test < Minitest::Test
     assert_equal 'missing_information',result['status']
     assert_equal %w[property_purpose rental_income_recorded],result['missing_fields']
     assert_includes result['candidate_rule_ids'],'R11'
+    search = CheckmateSharia::SearchService.new(registry: @r)
+    assert_includes search.search(query: '', category: 'property').map { |rule| rule['rule_id'] }, result['candidate_rule_ids'].first
     assert_includes result['questions'].map { |q| q['question_id'] },'Q-PROP-01'
     assert result['evidence'].all? { |e| e['calculation_authorized']==false }
     assert_equal false,result['calculation_authorized']
