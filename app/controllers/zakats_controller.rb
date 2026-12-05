@@ -20,11 +20,10 @@ class ZakatsController < ApplicationController
     @family_account_count = @accessible_accounts.count
     @answers = permitted_answers
     @nisab_choice = %w[gold silver].include?(params[:nisab]) ? params[:nisab] : "gold"
-    @hawl_met = %w[yes no].include?(params[:hawl_met]) ? params[:hawl_met] : nil
     if %w[report result].include?(@step)
       @calculation = Zakats::Calculator.new(accounts: @accounts, family: Current.family, scope: @scope,
                                              profile: @selected_profile, answers: @answers,
-                                             nisab_choice: @nisab_choice, hawl_met: @hawl_met).call
+                                             nisab_choice: @nisab_choice).call
       @step = "report" if @step == "result" && @calculation.unresolved
     end
   end
