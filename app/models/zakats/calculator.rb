@@ -4,16 +4,21 @@ module Zakats
   class Calculator
     GOLD_TYPES = %w[gold].freeze
     RETIREMENT_TYPES = %w[401k roth_401k 403b 457b tsp ira roth_ira sep_ira simple_ira 529_plan hsa sipp workplace_pension_uk rrsp tfsa fhsa rdsp resp dpsp prpp lira rrif lif lrif pension retirement].freeze
-    Result = Data.define(:accounts, :total, :unresolved, :nisab_prices, :nisab_thresholds, :nisab_choice, :hawl_met, :above_nisab, :zakat_due, :currency, :scope, :profile)
+    PARTIAL_HAWL_RULES = %i[split_gold partly_accessible_retirement partly_accessible_trust].freeze
+    EXCLUDED_HAWL_RULES = %i[
+      personal_jewelry_exempt inaccessible_retirement home_exempt rental_principal_exempt
+      personal_vehicle_exempt other_asset_ignored trust_inaccessible property_other_ignored
+      liability_not_deducted
+    ].freeze
+    Result = Data.define(:accounts, :total, :unresolved, :nisab_prices, :nisab_thresholds, :nisab_choice, :hawl, :above_nisab, :zakat_due, :currency, :scope, :profile)
 
-    def initialize(accounts:, family:, scope:, profile:, answers:, nisab_choice:, hawl_met:)
+    def initialize(accounts:, family:, scope:, profile:, answers:, nisab_choice:)
       @accounts = accounts.to_a
       @family = family
       @scope = scope
       @profile = profile
       @answers = answers.to_h.stringify_keys
       @nisab_choice = %w[gold silver].include?(nisab_choice) ? nisab_choice : "gold"
-      @hawl_met = %w[yes no].include?(hawl_met) ? hawl_met : nil
     end
 
     def call
@@ -23,10 +28,11 @@ module Zakats
       total = rows.sum(BigDecimal("0")) { |row| row[:included_amount] || BigDecimal("0") }
       unresolved = rows.any? { |row| row[:status] == :needs_input || row[:status] == :unavailable } || thresholds[@nisab_choice].nil?
       above_nisab = !unresolved && total >= thresholds.fetch(@nisab_choice)
-      due = above_nisab && @hawl_met == "yes" ? total * BigDecimal("0.025") : BigDecimal("0")
+      hawl = HawlTracker.new(rows: rows, family: @family, total: total, threshold: thresholds[@nisab_choice]).call
+      due = above_nisab && hawl.status == :met ? total * BigDecimal("0.025") : BigDecimal("0")
 
       Result.new(accounts: rows, total: total, unresolved: unresolved, nisab_prices: prices,
-                 nisab_thresholds: thresholds, nisab_choice: @nisab_choice, hawl_met: @hawl_met,
+                 nisab_thresholds: thresholds, nisab_choice: @nisab_choice, hawl: hawl,
                  above_nisab: above_nisab, zakat_due: due, currency: @family.primary_currency_code,
                  scope: @scope, profile: @profile)
     end
@@ -65,6 +71,7 @@ module Zakats
           row[:status] = :ready
           row[:rule] = :liability_not_deducted
         end
+        row[:hawl_ratio] = hawl_ratio_for(row)
         row
       end
 
@@ -118,6 +125,15 @@ module Zakats
         amount.finite? ? amount.clamp(BigDecimal("0"), total) : nil
       rescue ArgumentError
         nil
+      end
+
+      def hawl_ratio_for(row)
+        return BigDecimal("0") unless row[:status] == :ready && row[:included_amount].present?
+        return BigDecimal("0") if EXCLUDED_HAWL_RULES.include?(row[:rule])
+        return row[:included_amount] / row[:amount] if PARTIAL_HAWL_RULES.include?(row[:rule]) && row[:amount].positive?
+        return BigDecimal("0") if PARTIAL_HAWL_RULES.include?(row[:rule])
+
+        BigDecimal("1")
       end
 
       def converted_balance(account)
