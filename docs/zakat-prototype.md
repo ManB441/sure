@@ -32,6 +32,10 @@ informed by the preset source files:
   provide additional context on Nisab, the lunar year, eligible wealth, and
   differences in jewelry and investment treatment. They do not establish that
   every school uses one identical rule.
+- [SeekersGuidance's Shafi'i answer on the Zakat date](https://seekersguidance.org/answers/zakat-shafii-fiqh/can-a-persons-zakat-date-change-is-zakat-due-before-puberty-shafii/)
+  explains that the Zakat year begins when Nisab is reached. The Shafi'i
+  treatment used here restarts the estimate if eligible wealth falls below
+  Nisab during the year.
 
 ## Implemented rules and Sure mapping
 
@@ -44,9 +48,18 @@ informed by the preset source files:
   ounce), converts them to the family currency, and labels the estimate as
   approximate. These values are not current market quotes. If currency
   conversion is unavailable too, no threshold/result is shown.
-- The rate is 2.5% when the user confirms a lunar year (hawl) and wealth at or
-  above Nisab. Sure currently asks the user to confirm hawl; it does not infer
-  it from historical balances.
+- The rate is 2.5% when eligible wealth is at or above Nisab and the recorded
+  history establishes a Hawl. Sure estimates one lunar year as 354 days. It
+  reads stored daily `Balance` snapshots for every currently included asset,
+  reconstructs the combined eligible value day by day, and restarts the count
+  after any recorded day below the selected Nisab. It shows the history start
+  for each included account and automatically withholds a due amount when
+  history is too short or incomplete.
+- The Hawl estimate compares historical balances with the Nisab value as of
+  today. It does not fetch a daily historical gold/silver price series, convert
+  the estimate to an exact Hijri anniversary, or model every movement of
+  separately acquired wealth. A 354-day count and today's Nisab are stated
+  estimates, not a definitive religious ruling.
 - Depository accounts (Sure's Cash) and Crypto accounts count at their current
   account balance. Investment accounts count at their current market value,
   except recognized gold and retirement subtypes that need a user answer.
@@ -75,10 +88,15 @@ informed by the preset source files:
 
 ## Assumptions and known limits
 
-- Account values use Sure's current account balance and family-currency
-  conversion. This is a current estimate, not a historical Hawl ledger. A past
-  import/edit is reflected when it changes the account data Sure exposes, but
-  the app does not yet prove the balance stayed above Nisab for a lunar year.
+- Current account values use Sure's latest balance and family-currency
+  conversion. The Hawl check uses stored account balance snapshots. If an
+  account has no snapshot at least 354 days ago, a required currency conversion
+  is missing, or the latest stored value no longer matches the current account
+  balance, Sure reports insufficient history and withholds the due estimate.
+- The estimate treats the currently selected account-purpose choice as
+  applying proportionally to that account's past balance history. It cannot
+  distinguish when individual deposits, new holdings, or partial ownership
+  portions were acquired.
 - The calculator has no separate Sure account type for business inventory,
   receivables, livestock, agricultural output, debt owed to the user, or
   detailed company-share screening. Those are not inferred from unrelated
@@ -97,6 +115,10 @@ informed by the preset source files:
 - Household totals are a report aggregation over accounts accessible to the
   signed-in user. They do not establish how Zakat liability should be divided
   among family members.
+- Multiple-choice asset clarifications are shown for categories present in the
+  selected scope and for individual accounts that need a purpose/access answer.
+  An empty profile scope has no asset questions to display; users can select a
+  different profile or family view.
 - Monthly estimates, scheduled payment tracking, Arabic translations, and
   scholar review are out of scope for this version.
 
