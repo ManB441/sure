@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شجرة الحول</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Readex+Pro:wght@300;400;500;600&family=Reem+Kufi:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night:#0A1C28; --deep:#123A44; --dawn:#F0B27A; --leaf:#5FA36F;
+    --garnet:#A8323E; --gold:#E9B44C; --ink:#EAF2EE; --muted:#9DB6B2;
+    --soil:#3A271E; --line:rgba(234,242,238,.14);
+    --sky-top:#0A1C28; --sky-bottom:#123A44; --sun:0; --stars:1;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--night);color:var(--ink);font-family:"Readex Pro",system-ui,sans-serif;font-weight:300}
+  body{min-height:100vh}
+  main{max-width:1240px;margin:0 auto;padding:20px 16px 80px}
+  h1,h2,h3{font-family:"Reem Kufi",serif;font-weight:600;margin:0}
+  button{font-family:inherit}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+  /* ---------- hero ---------- */
+  .hero{display:grid;grid-template-columns:340px 1fr;gap:18px;align-items:stretch}
+  .stage{position:relative;border-radius:28px;overflow:hidden;min-height:640px;
+    background:linear-gradient(180deg,var(--sky-top) 0%,var(--sky-bottom) 78%);isolation:isolate}
+  .sunglow{position:absolute;left:50%;bottom:16%;width:900px;height:520px;transform:translateX(-50%);
+    background:radial-gradient(closest-side,rgba(255,206,140,.75),rgba(255,170,110,.25) 55%,transparent);
+    opacity:var(--sun);pointer-events:none;z-index:0}
+  .stars{position:absolute;inset:0;opacity:var(--stars);pointer-events:none;z-index:0}
+  .stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;animation:tw 4s ease-in-out infinite}
+  @keyframes tw{50%{opacity:.25}}
+  .moon{position:absolute;top:56px;left:64px;width:38px;height:38px;border-radius:50%;
+    box-shadow:-9px 5px 0 0 #F6E7C1;transform:rotate(-20deg);opacity:var(--stars)}
+  .title{position:absolute;top:30px;right:34px;z-index:2;max-width:60%}
+  .title h1{font-size:clamp(34px,5vw,58px);line-height:1;letter-spacing:0;color:#F7EBD3}
+  .ayah{font-family:"Amiri",serif;font-size:21px;margin:12px 0 0;color:rgba(247,235,211,.82);line-height:1.6}
+  .ayah small{display:block;font-family:"Readex Pro";font-size:12px;color:var(--muted)}
+  #tree{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+  .stage.glowing #treeLayer{filter:drop-shadow(0 0 18px rgba(255,214,140,.65));transition:filter .6s}
+  .light{position:absolute;z-index:3;width:16px;height:16px;border-radius:50%;pointer-events:none;
+    background:radial-gradient(circle,#fff 0,#FFE3A3 35%,rgba(233,180,76,.0) 70%);
+    box-shadow:0 0 22px 8px rgba(255,214,140,.55)}
+  .blessing{position:absolute;inset:36% 0 auto 0;text-align:center;z-index:4;opacity:0;transform:translateY(10px);
+    transition:opacity .9s ease,transform .9s ease;pointer-events:none}
+  .blessing.show{opacity:1;transform:none}
+  .blessing .b1{font-family:"Reem Kufi";font-size:clamp(30px,4vw,44px);color:#FFF4DC;margin:0;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+  .blessing .b2{margin:8px auto 0;max-width:34ch;color:#FBE9CF;font-size:15px;line-height:1.7}
+
+  /* ---------- panel ---------- */
+  .panel{background:#0E2633;border:1px solid var(--line);border-radius:28px;padding:26px 24px;display:flex;flex-direction:column;gap:22px}
+  .field label{display:block;font-size:13px;color:var(--muted);margin-bottom:8px}
+  .name-input{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);color:#F7EBD3;
+    font-family:"Amiri",serif;font-size:24px;padding:4px 0 8px}
+  .name-input:focus{outline:none;border-bottom-color:var(--gold)}
+  .stage-name{font-size:40px;color:#F7EBD3;line-height:1.1}
+  .day-line{margin:8px 0 0;font-size:17px;color:var(--ink);line-height:1.6}
+  .planted{margin:6px 0 0;font-size:13px;color:var(--muted);line-height:1.7}
+  .track{position:relative;padding-top:6px}
+  .track label{font-size:13px;color:var(--muted)}
+  input[type=range]{width:100%;margin:14px 0 4px;-webkit-appearance:none;appearance:none;height:6px;border-radius:6px;
+    background:linear-gradient(to left,var(--leaf) var(--p,0%),rgba(234,242,238,.12) var(--p,0%));}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#F7EBD3;border:5px solid var(--leaf);cursor:grab}
+  input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#F7EBD3;border:5px solid var(--leaf);cursor:grab}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .chips button{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer}
+  .chips button:hover,.chips button.on{color:#F7EBD3;border-color:rgba(247,235,211,.45)}
+  .ripe{margin-top:auto;border-radius:20px;padding:18px;background:rgba(233,180,76,.07);border:1px dashed rgba(233,180,76,.3);transition:background .5s,border-color .5s}
+  .ripe.ready{background:rgba(233,180,76,.14);border:1px solid rgba(233,180,76,.55)}
+  .ripe p{margin:0;font-size:14px;color:var(--muted);line-height:1.7}
+  .ripe .amount{font-family:"Reem Kufi";font-size:28px;color:#F7DFA6;margin:6px 0 12px}
+  .harvest{width:100%;border:0;border-radius:14px;padding:14px 16px;font-size:17px;font-weight:500;cursor:pointer;
+    background:linear-gradient(180deg,#F2C766,#D99A2B);color:#2B1A08;box-shadow:0 8px 24px -8px rgba(233,180,76,.7)}
+  .harvest:disabled{background:rgba(234,242,238,.08);color:rgba(234,242,238,.4);box-shadow:none;cursor:not-allowed}
+  .ripe.ready .harvest{animation:breathe 2.4s ease-in-out infinite}
+  @keyframes breathe{50%{box-shadow:0 8px 34px -4px rgba(255,205,110,.95)}}
+
+  /* ---------- orchard ---------- */
+  .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:54px 0 16px}
+  .section-head h2{font-size:28px;color:#F7EBD3}
+  .section-head p{margin:0;color:var(--muted);font-size:14px;max-width:52ch;line-height:1.7}
+  .orchard-row{display:flex;gap:14px;overflow-x:auto;padding-bottom:8px}
+  .grove{flex:0 0 190px;border-radius:22px;background:linear-gradient(180deg,#14394A,#1C4A4C);border:1px solid var(--line);padding:10px 12px 14px}
+  .grove svg{width:100%;height:150px;display:block}
+  .grove h3{font-family:"Amiri";font-weight:700;font-size:17px;color:#F7EBD3;margin-top:4px}
+  .grove p{margin:2px 0 0;font-size:12px;color:var(--muted)}
+  .grove.new{animation:arrive 1s ease both}
+  @keyframes arrive{from{opacity:0;transform:translateY(16px) scale(.96)}}
+
+  /* ---------- placement mock (Sure is LTR / English) ---------- */
+  .place-grid{display:grid;grid-template-columns:1fr 300px;gap:18px}
+  .note{color:var(--muted);font-size:14px;line-height:1.8;margin:10px 2px 0}
+  .note b{color:#F7EBD3;font-weight:500}
+  .app{direction:ltr;background:#F7F7F6;color:#141414;border-radius:20px;overflow:hidden;display:grid;grid-template-columns:150px 1fr;min-height:430px;
+    font-family:"Readex Pro",system-ui;font-weight:400}
+  .app-nav{background:#fff;border-right:1px solid #E7E7E5;padding:18px 10px;display:flex;flex-direction:column;gap:4px;font-size:13px;color:#5d5d5b}
+  .app-nav .logo{font-weight:600;color:#141414;margin:0 8px 14px}
+  .app-nav span{padding:7px 10px;border-radius:8px}
+  .app-nav .on{background:#F1F1EF;color:#141414;font-weight:500}
+  .app-main{padding:22px}
+  .z-hero{display:grid;grid-template-columns:1fr 230px;border-radius:16px;overflow:hidden;background:#0E2633;color:#EAF2EE}
+  .z-copy{padding:22px}
+  .z-copy h4{margin:0;font-size:20px;font-weight:600;color:#F7EBD3}
+  .z-copy p{font-size:13px;line-height:1.6;color:#B9CCC9;margin:8px 0 14px}
+  .bar{height:6px;border-radius:6px;background:rgba(255,255,255,.12);overflow:hidden}
+  .bar i{display:block;height:100%;width:60%;background:#5FA36F}
+  .z-actions{display:flex;gap:8px;margin-top:16px;font-size:12px}
+  .z-actions span{padding:7px 12px;border-radius:8px;background:#F7EBD3;color:#1d1d1b;font-weight:500}
+  .z-actions span+span{background:transparent;color:#F7EBD3;border:1px solid rgba(247,235,211,.35)}
+  .z-tree{background:linear-gradient(180deg,#123A44,#2E5A63)}
+  .z-tree svg{width:100%;height:100%;display:block}
+  .ghost{margin-top:16px;background:#fff;border:1px solid #E7E7E5;border-radius:14px;padding:16px}
+  .ghost b{display:block;font-size:13px;font-weight:500;margin-bottom:10px;color:#444}
+  .ghost i{display:block;height:9px;border-radius:5px;background:#EDEDEB;margin:8px 0}
+  .dash{direction:ltr;background:#fff;color:#141414;border-radius:20px;padding:16px;font-family:"Readex Pro";font-weight:400}
+  .dash .mini{border-radius:12px;overflow:hidden;background:linear-gradient(180deg,#123A44,#2E5A63);height:150px}
+  .dash .mini svg{width:100%;height:100%}
+  .dash h5{margin:12px 0 2px;font-size:14px;font-weight:600}
+  .dash p{margin:0;font-size:12px;color:#6b6b69}
+
+  @media (max-width:900px){
+    .hero{grid-template-columns:1fr}
+    .stage{min-height:520px;order:-1}
+    .place-grid{grid-template-columns:1fr}
+    .app{grid-template-columns:1fr}
+    .app-nav{display:none}
+    .z-hero{grid-template-columns:1fr}
+    .z-tree{height:200px}
+    .title{max-width:80%}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .stars i,.ripe.ready .harvest{animation:none}
+  }
+</style>
+</head>
+<body>
+<main>
+  <section class="hero">
+    <aside class="panel" aria-label="حالة شجرة الحول">
+      <div class="field">
+        <label for="name">سمِّ شجرتك أو أهدِها</label>
+        <input id="name" class="name-input" value="عن روح أبي" maxlength="40" autocomplete="off">
+      </div>
+      <div>
+        <h2 class="stage-name" id="stageName">شتلة</h2>
+        <p class="day-line" id="dayLine"></p>
+        <p class="planted" id="planted"></p>
+      </div>
+      <div class="track">
+        <label for="day">حرّك الأيام لترى النمو (للتجربة فقط)</label>
+        <input id="day" type="range" min="0" max="354" value="120">
+        <div class="chips" id="chips">
+          <button data-d="0">بذرة</button>
+          <button data-d="40">برعم</button>
+          <button data-d="120">شتلة</button>
+          <button data-d="230">شجرة فتيّة</button>
+          <button data-d="354">مثمرة</button>
+        </div>
+      </div>
+      <div class="ripe" id="ripe">
+        <p id="ripeText">يحين الحصاد يوم ٣٥٤، حين يحول الحول ويبقى مالك فوق النصاب.</p>
+        <div class="amount" id="amount" hidden>٢٬٤٥٠ ₪</div>
+        <button class="harvest" id="harvest" disabled>أخرجتُ زكاتي</button>
+      </div>
+    </aside>
+
+    <div class="stage" id="stage">
+      <div class="sunglow"></div>
+      <div class="stars" id="stars"><div class="moon"></div></div>
+      <header class="title">
+        <h1>شجرة الحَوْل</h1>
+        <p class="ayah">﴿كَمَثَلِ حَبَّةٍ أَنبَتَتْ سَبْعَ سَنَابِلَ﴾<small>البقرة ٢٦١</small></p>
+      </header>
+      <svg id="tree" viewBox="-290 -430 580 560" preserveAspectRatio="xMidYMax meet" role="img" aria-label="شجرة تنمو مع أيام الحول"></svg>
+      <div class="blessing" id="blessing">
+        <p class="b1">تقبّل الله منك</p>
+        <p class="b2">ثمر حولك في طريقه لمن يستحقه، وسقطت بذرة حولٍ جديد.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2>بستانك</h2>
+      <p>كل حول تُخرج فيه زكاتك يترك شجرة هنا. لا شيء يذبل ولا يُحذف، والبستان يكبر مع عمرك في العطاء.</p>
+    </div>
+    <div class="orchard-row" id="orchard"></div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2>مكانها داخل Sure</h2>
+      <p>الواجهة الحالية بالإنجليزية، فالنماذج هنا بلغتها.</p>
+    </div>
+    <div class="place-grid">
+      <div>
+        <div class="app">
+          <nav class="app-nav">
+            <div class="logo">Sure</div>
+            <span>Home</span><span>Transactions</span><span>Accounts</span><span>Budgets</span><span>Reports</span><span class="on">Zakat</span>
+          </nav>
+          <div class="app-main">
+            <div class="z-hero">
+              <div class="z-copy">
+                <h4>Your Hawl tree</h4>
+                <p id="mockDay">Day 212 of 354. Planted when your savings reached Nisab.</p>
+                <div class="bar"><i></i></div>
+                <div class="z-actions"><span>Calculate my Zakat</span><span>Open orchard</span></div>
+              </div>
+              <div class="z-tree" id="mockTree"></div>
+            </div>
+            <div class="ghost"><b>Zakat calculator steps (existing)</b><i style="width:80%"></i><i style="width:64%"></i><i style="width:72%"></i></div>
+          </div>
+        </div>
+        <p class="note"><b>صفحة الزكاة:</b> الشجرة أول ما يراه المستخدم في الخطوة الأولى، بدل أيقونة القلب الحالية، وتحتها خطوات الحاسبة كما هي. في خطوة النتيجة يظهر زر الحصاد.</p>
+      </div>
+      <div>
+        <div class="dash">
+          <div class="mini" id="mockMini"></div>
+          <h5>Hawl tree</h5>
+          <p>142 days until harvest</p>
+        </div>
+        <p class="note"><b>الصفحة الرئيسية:</b> بطاقة صغيرة تذكّر بالشجرة من دون إلحاح، وتفتح صفحة الزكاة.</p>
+        <p class="note"><b>البستان:</b> صفحة مستقلة تحت الزكاة فيها أشجار كل الأحوال السابقة.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+const SVGNS = "http://www.w3.org/2000/svg";
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const easeOut = x => 1 - Math.pow(1 - x, 3);
+const ar = n => Number(n).toLocaleString("ar-EG");
+function el(tag, attrs, parent) {
+  const e = document.createElementNS(SVGNS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function hash(str) {
+  let h = 1779033703 ^ str.length;
+  for (let i = 0; i < str.length; i++) { h = Math.imul(h ^ str.charCodeAt(i), 3432918353); h = (h << 13) | (h >>> 19); }
+  return h >>> 0;
+}
+function rng(seed) {
+  return function () {
+    seed |= 0; seed = (seed + 0x6D2B79F5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+const leafPath = s => `M0 0 C${s*.55} ${-s*.35},${s*.5} ${-s*1.2},0 ${-s*1.7} C${-s*.5} ${-s*1.2},${-s*.55} ${-s*.35},0 0Z`;
+function mix(a, b, t) {
+  const pa = a.match(/\w\w/g).map(h => parseInt(h, 16)), pb = b.match(/\w\w/g).map(h => parseInt(h, 16));
+  return "#" + pa.map((v, i) => Math.round(v + (pb[i] - v) * t).toString(16).padStart(2, "0")).join("");
+}
+
+let uid = 0;
+class HawlTree {
+  constructor(svg, seedStr, { wind = 1, roots = true, soil = true, glow = true } = {}) {
+    this.svg = svg; this.wind = reduceMotion ? 0 : wind; this.opts = { roots, soil, glow };
+    this.id = "t" + (uid++);
+    this.g = 0; this.target = 0; this.harvested = false; this.dirty = true;
+    this.span = 0.2;
+    this.build(seedStr);
+  }
+  params(r, kind) {
+    if (kind === "roots") return { baseAngle: 180, maxDepth: 5, trunk: 36, trunkWidth: 7, decay: .74, widthDecay: .62,
+      spread: 30 + r() * 12, lean: (r() - .5) * 10, tripleUntil: 2, tripleChance: .4, start: 0.0, step: .12 };
+    return { baseAngle: 0, maxDepth: 7, trunk: 100 + r() * 20, trunkWidth: 15 + r() * 3, decay: .76 + r() * .04, widthDecay: .68,
+      spread: 19 + r() * 13, lean: (r() - .5) * 10, tripleUntil: 3, tripleChance: .35, start: .05, step: .106,
+      hue: 92 + r() * 46 };
+  }
+  gen(r, P) {
+    const self = this;
+    function make(depth, angle, len, width, birth, attach, cum) {
+      const n = { depth, angle, len, width, birth, attach, cum: cum + angle, kids: [], phase: r() * 6.28 };
+      if (depth < P.maxDepth) {
+        const k = depth < P.tripleUntil && r() < P.tripleChance ? 3 : 2;
+        for (let i = 0; i < k; i++) {
+          let a = k === 2 ? (i === 0 ? -1 : 1) * P.spread * (.6 + r() * .7) : (i - 1) * P.spread * (.8 + r() * .5);
+          a += P.lean * (depth === 0 ? .3 : 1) * .5 + (r() - .5) * 8;
+          const att = (k === 2 && i === 0) || (k === 3 && i === 1) ? 1 : .6 + r() * .4;
+          n.kids.push(make(depth + 1, a, len * P.decay * (.82 + r() * .3), width * P.widthDecay,
+            birth + P.step * (.85 + r() * .3), att, n.cum));
+        }
+      }
+      return n;
+    }
+    return make(0, P.baseAngle + P.lean * .4, P.trunk, P.trunkWidth, P.start, 1, 0);
+  }
+  build(seedStr) {
+    this.seedStr = seedStr;
+    const svg = this.svg; svg.innerHTML = "";
+    const r = rng(hash(seedStr));
+    const P = this.params(r); this.P = P;
+    const defs = el("defs", {}, svg);
+    const fg = el("radialGradient", { id: this.id + "f", cx: ".35", cy: ".35", r: ".75" }, defs);
+    el("stop", { offset: "0", "stop-color": "#FFE7A8" }, fg);
+    el("stop", { offset: ".45", "stop-color": "#E38A43" }, fg);
+    el("stop", { offset: "1", "stop-color": "#A8323E" }, fg);
+    const sg = el("linearGradient", { id: this.id + "s", x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
+    el("stop", { offset: "0", "stop-color": "#5B4030" }, sg);
+    el("stop", { offset: ".2", "stop-color": "#3A271E" }, sg);
+    el("stop", { offset: "1", "stop-color": "#24170F" }, sg);
+    const soilD = "M-300 0 Q0 -18 300 0 L262 74 Q0 168 -262 74Z";
+    el("clipPath", { id: this.id + "c" }, defs).appendChild(el("path", { d: soilD }));
+    const fl = el("filter", { id: this.id + "g", x: "-1", y: "-1", width: "3", height: "3" }, defs);
+    el("feGaussianBlur", { stdDeviation: "3", result: "b" }, fl);
+    const fm = el("feMerge", {}, fl); el("feMergeNode", { in: "b" }, fm); el("feMergeNode", { in: "SourceGraphic" }, fm);
+
+    if (this.opts.soil) {
+      el("path", { d: soilD, fill: `url(#${this.id}s)` }, svg);
+      // grass tufts along the crown of the soil
+      const gr = el("g", { stroke: "#4E8A5C", "stroke-width": 1.6, "stroke-linecap": "round", fill: "none" }, svg);
+      for (let i = 0; i < 46; i++) {
+        const x = -270 + i * 12 + r() * 6, y = -9 * (1 - (x / 300) ** 2);
+        el("path", { d: `M${x} ${y} q${(r()-.5)*4} -6 ${(r()-.5)*7} -${5 + r()*6}` }, gr);
+      }
+    }
+    if (this.opts.roots) {
+      this.rootsG = el("g", { "clip-path": `url(#${this.id}c)`, transform: "translate(0,-6)" }, svg);
+      const rr = rng(hash(seedStr + "roots"));
+      this.roots = this.gen(rr, this.params(rr, "roots"));
+      this.dom(this.roots, el("g", {}, this.rootsG), "rgba(222,184,135,.55)", null);
+    }
+    this.seed = el("ellipse", { cx: 0, cy: 2, rx: 7, ry: 5, fill: "#E9C27A", filter: this.opts.glow ? `url(#${this.id}g)` : "" }, svg);
+    this.layer = el("g", { id: this.opts.glow ? "treeLayer" : "", transform: "translate(0,-6)" }, svg);
+    this.trunk = this.gen(r, P);
+    // leaves & fruit assignment
+    const terminals = [];
+    const walk = n => {
+      if (!n.kids.length) terminals.push(n);
+      if (n.depth >= 2) {
+        const count = n.kids.length ? (n.depth < 4 ? 2 : 3) : 7 + Math.floor(r() * 3);
+        n.leaves = Array.from({ length: count }, () => ({
+          dx: (r() - .5) * 22, dy: (r() - .5) * 18, a: -110 + r() * 220, s: 7 + r() * 6,
+          fill: `hsl(${P.hue + (r() - .5) * 24} ${42 + r() * 18}% ${30 + r() * 20}%)`
+        }));
+      }
+      n.kids.forEach(walk);
+    };
+    walk(this.trunk);
+    for (let i = terminals.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [terminals[i], terminals[j]] = [terminals[j], terminals[i]]; }
+    this.fruitNodes = terminals.slice(0, 13);
+    this.fruitNodes.forEach(n => n.fruit = true);
+    this.fruitLayer = el("g", {}, this.layer);
+    this.dom(this.trunk, this.layer, null, P);
+    this.layer.appendChild(this.fruitLayer);
+    this.dirty = true;
+  }
+  dom(n, parent, rootColor, P) {
+    const g = el("g", {}, parent); n.g = g;
+    const bark = rootColor || mix("5B3B2A", "9A7A55", n.depth / 7);
+    n.line = el("line", { x1: 0, y1: 0, x2: 0, y2: 0, stroke: bark, "stroke-linecap": "round" }, g);
+    n.kids.forEach(k => this.dom(k, g, rootColor, P));
+    if (n.depth === 0 && P) {
+      n.sprout = el("g", {}, g);
+      el("path", { d: leafPath(11), fill: "#7CC08A", transform: "rotate(-62)" }, n.sprout);
+      el("path", { d: leafPath(11), fill: "#69AE79", transform: "rotate(58)" }, n.sprout);
+    }
+    if (n.leaves) {
+      n.leafG = el("g", {}, g);
+      n.leaves.forEach(l => el("path", { d: leafPath(l.s), fill: l.fill, transform: `translate(${l.dx.toFixed(1)},${l.dy.toFixed(1)}) rotate(${l.a.toFixed(0)})` }, n.leafG));
+    }
+    if (n.fruit) {
+      n.anchor = el("g", {}, g);
+      n.fruitG = el("g", {}, this.fruitLayer);
+      const inner = el("g", { transform: "translate(0,12)" }, n.fruitG);
+      el("line", { x1: 0, y1: -9, x2: 0, y2: -4, stroke: "#6B4A35", "stroke-width": 1.2 }, inner);
+      el("circle", { r: 10, fill: `url(#${this.id}f)`, filter: this.opts.glow ? `url(#${this.id}g)` : "" }, inner);
+      el("path", { d: "M-2.6 -6.2 L-1 -9 L0 -6.8 L1 -9 L2.6 -6.2", stroke: "#8A2A33", "stroke-width": 1.3, fill: "none", "stroke-linejoin": "round" }, inner);
+    }
+  }
+  update(n, g, t, parentL, isRoot) {
+    const f = clamp((g - n.birth) / this.span);
+    if (f <= 0) { if (n.vis !== false) { n.g.style.display = "none"; n.vis = false; } return; }
+    if (n.vis === false) { n.g.style.display = ""; n.vis = true; }
+    const e = easeOut(f), L = n.len * e;
+    const sway = isRoot ? 0 : this.wind * Math.sin(t * .0009 + n.phase + n.depth * .5) * (.25 + n.depth * .42);
+    n.g.setAttribute("transform", `translate(0,${(-parentL * n.attach).toFixed(2)}) rotate(${(n.angle + sway).toFixed(2)})`);
+    n.line.setAttribute("y2", (-L).toFixed(2));
+    n.line.setAttribute("stroke-width", (n.width * (.35 + .65 * e) * (.5 + .5 * clamp(g * 1.4))).toFixed(2));
+    for (const k of n.kids) this.update(k, g, t, L, isRoot);
+    if (n.sprout) {
+      const s = easeOut(clamp((g - .04) / .06)) * (1 - clamp((g - .24) / .1));
+      n.sprout.setAttribute("transform", `translate(0,${(-L).toFixed(1)}) scale(${s.toFixed(3)})`);
+    }
+    if (n.leafG) {
+      const lf = easeOut(clamp((g - n.birth - this.span * .25) / .12));
+      n.leafG.setAttribute("transform", `translate(0,${(-L).toFixed(1)}) scale(${lf.toFixed(3)})`);
+    }
+    if (n.anchor) n.anchor.setAttribute("transform", `translate(0,${(-L).toFixed(1)})`);
+  }
+  frame(t) {
+    const before = this.g;
+    const dt = this.last ? Math.min(t - this.last, 100) : 16; this.last = t;
+    if (Math.abs(this.target - this.g) > .0004) this.g += (this.target - this.g) * (reduceMotion ? 1 : 1 - Math.exp(-dt / 420));
+    else this.g = this.target;
+    if (!this.wind && !this.dirty && before === this.g) return;
+    this.dirty = false;
+    this.seed.setAttribute("opacity", (1 - clamp((this.g - .06) / .04)).toFixed(2));
+    if (this.roots) this.update(this.roots, this.g, t, 0, true);
+    this.update(this.trunk, this.g, t, 0, false);
+    const ff = this.harvested ? 0 : easeOut(clamp((this.g - .965) / .035));
+    if (ff > 0) {
+      const inv = this.fruitLayer.getCTM().inverse();
+      for (const n of this.fruitNodes) {
+        if (n.vis === false) { n.fruitG.setAttribute("transform", "scale(0)"); continue; }
+        const m = inv.multiply(n.anchor.getCTM());
+        n.fruitG.setAttribute("transform", `translate(${m.e.toFixed(1)},${m.f.toFixed(1)}) scale(${ff.toFixed(3)})`);
+      }
+    } else this.fruitNodes.forEach(n => n.fruitG.setAttribute("transform", "scale(0)"));
+    if (this.onFrame) this.onFrame(this.g);
+  }
+}
+
+const trees = new Set();
+(function loop(t) { trees.forEach(tr => tr.frame(t)); requestAnimationFrame(loop); })(0);
+
+/* ---------- main tree ---------- */
+const HAWL = 354;
+const $ = id => document.getElementById(id);
+const stage = $("stage"), nameInput = $("name"), dayInput = $("day");
+const main = new HawlTree($("tree"), nameInput.value, { wind: 1 });
+trees.add(main);
+
+const hijri = new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura-nu-arab", { day: "numeric", month: "long", year: "numeric" });
+const hijriYear = d => Number(new Intl.DateTimeFormat("en-u-ca-islamic-umalqura", { year: "numeric" }).formatToParts(d).find(p => p.type === "year").value);
+let currentYear = hijriYear(new Date());
+
+function stageFor(d) {
+  const g = d / HAWL;
+  if (d >= HAWL) return "مثمرة";
+  if (g < .05) return "بذرة";
+  if (g < .2) return "برعم";
+  if (g < .45) return "شتلة";
+  if (g < .8) return "شجرة فتيّة";
+  return "شجرة يانعة";
+}
+function setDay(d) {
+  d = Number(d);
+  dayInput.value = d;
+  dayInput.style.setProperty("--p", (d / HAWL * 100) + "%");
+  main.target = d / HAWL;
+  $("stageName").textContent = stageFor(d);
+  $("dayLine").textContent = d >= HAWL
+    ? "حال الحول، وأثمرت شجرتك."
+    : `اليوم ${ar(d)} من حولك، وبقي ${ar(HAWL - d)} يوماً على الثمر.`;
+  const planted = new Date(Date.now() - d * 864e5);
+  $("planted").textContent = `زُرعت يوم ${hijri.format(planted)}، يوم بلغ مالك النصاب.`;
+  const ripe = d >= HAWL;
+  $("ripe").classList.toggle("ready", ripe);
+  $("harvest").disabled = !ripe || main.harvested;
+  $("amount").hidden = !ripe;
+  $("ripeText").textContent = ripe ? "زكاتك المقدّرة لهذا الحول" : "يحين الحصاد يوم ٣٥٤، حين يحول الحول ويبقى مالك فوق النصاب.";
+  document.querySelectorAll("#chips button").forEach(b => b.classList.toggle("on", stageFor(+b.dataset.d) === stageFor(d)));
+}
+main.onFrame = g => {
+  const root = document.documentElement.style;
+  root.setProperty("--sky-top", mix("0A1C28", "2E4A6B", g));
+  root.setProperty("--sky-bottom", mix("123A44", "E9A873", Math.pow(g, 1.6)));
+  root.setProperty("--sun", Math.pow(g, 2.2).toFixed(3));
+  root.setProperty("--stars", clamp(1 - g * 1.15).toFixed(3));
+};
+dayInput.addEventListener("input", e => setDay(e.target.value));
+$("chips").addEventListener("click", e => { if (e.target.dataset.d) setDay(e.target.dataset.d); });
+let nameTimer;
+nameInput.addEventListener("input", () => {
+  clearTimeout(nameTimer);
+  nameTimer = setTimeout(() => { main.build(nameInput.value.trim() || "شجرة"); }, 250);
+});
+
+// stars
+const stars = $("stars");
+for (let i = 0; i < 70; i++) {
+  const s = document.createElement("i");
+  s.style.cssText = `top:${Math.random() * 60}%;left:${Math.random() * 100}%;animation-delay:${Math.random() * 4}s;opacity:${.35 + Math.random() * .65}`;
+  stars.appendChild(s);
+}
+
+/* ---------- orchard ---------- */
+function addGrove(seed, name, year, paidOn, isNew) {
+  const card = document.createElement("article");
+  card.className = "grove" + (isNew ? " new" : "");
+  const svg = document.createElementNS(SVGNS, "svg");
+  svg.setAttribute("viewBox", "-310 -440 620 500");
+  svg.setAttribute("preserveAspectRatio", "xMidYMax meet");
+  card.appendChild(svg);
+  card.insertAdjacentHTML("beforeend", `<h3></h3><p></p>`);
+  card.querySelector("h3").textContent = name;
+  card.querySelector("p").textContent = `حول ${ar(year).replace(/٬/g, "")}هـ، أُخرجت ${paidOn}`;
+  $("orchard").prepend(card);
+  const t = new HawlTree(svg, seed, { wind: 0, roots: false, glow: false });
+  t.harvested = true; t.g = t.target = 1; t.dirty = true;
+  trees.add(t);
+}
+addGrove("عن روح جدّتي", "عن روح جدّتي", currentYear - 2, "في رمضان", false);
+addGrove("لأمي", "لأمي", currentYear - 1, "في شعبان", false);
+
+/* ---------- harvest ---------- */
+$("harvest").addEventListener("click", () => {
+  if (main.harvested) return;
+  $("harvest").disabled = true;
+  const sr = stage.getBoundingClientRect();
+  const fruits = main.fruitNodes.filter(n => n.vis !== false && n.fruitG);
+  const spots = fruits.map(n => { const r = n.fruitG.getBoundingClientRect(); return [r.left + r.width / 2 - sr.left, r.top + r.height / 2 - sr.top]; });
+  main.harvested = true; main.dirty = true;
+  stage.classList.add("glowing");
+  spots.forEach(([x, y], i) => {
+    const d = document.createElement("div");
+    d.className = "light"; d.style.left = x + "px"; d.style.top = y + "px";
+    stage.appendChild(d);
+    const dx = (Math.random() - .5) * sr.width * .9, dy = -(y + 60 + Math.random() * 120);
+    const a = d.animate([
+      { transform: "translate(-50%,-50%) scale(.6)", opacity: 1 },
+      { transform: `translate(calc(-50% + ${dx * .25}px),calc(-50% + ${dy * .3 - 10}px)) scale(1.5)`, opacity: 1, offset: .35 },
+      { transform: `translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px)) scale(.3)`, opacity: 0 }
+    ], { duration: reduceMotion ? 600 : 2600 + Math.random() * 900, delay: reduceMotion ? 0 : i * 140, easing: "cubic-bezier(.3,.1,.3,1)", fill: "forwards" });
+    a.onfinish = () => d.remove();
+  });
+  setTimeout(() => $("blessing").classList.add("show"), 700);
+
+  // a new seed falls from the canopy
+  setTimeout(() => {
+    const drop = el("ellipse", { cx: 0, cy: 0, rx: 6, ry: 4.5, fill: "#F2D08A" }, main.svg);
+    drop.animate([
+      { transform: "translate(18px,-300px)", opacity: 0 },
+      { transform: "translate(14px,-260px)", opacity: 1, offset: .12 },
+      { transform: "translate(0px,2px)", opacity: 1, offset: .82, easing: "cubic-bezier(.5,0,.8,.4)" },
+      { transform: "translate(0px,-6px)", offset: .9 },
+      { transform: "translate(0px,2px)", opacity: 1 }
+    ], { duration: reduceMotion ? 10 : 1500, fill: "forwards", easing: "cubic-bezier(.45,0,.9,.5)" });
+    setTimeout(() => drop.remove(), 3200);
+  }, 2600);
+
+  // tree joins the orchard; a new Hawl begins
+  setTimeout(() => {
+    addGrove(main.seedStr, nameInput.value.trim() || "شجرة", currentYear, "اليوم", true);
+    main.layer.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 700, fill: "forwards" }).onfinish = () => {
+      currentYear += 1;
+      main.harvested = false;
+      main.build(main.seedStr + ":" + currentYear);
+      main.g = 0;
+      setDay(0);
+      stage.classList.remove("glowing");
+      setTimeout(() => $("blessing").classList.remove("show"), 1800);
+      $("stageName").textContent = "بذرة";
+      $("dayLine").textContent = "بدأ حول جديد. البذرة في التربة.";
+    };
+  }, 4400);
+});
+
+/* ---------- placement mocks ---------- */
+function mockTree(container, seed, g, wind) {
+  const svg = document.createElementNS(SVGNS, "svg");
+  svg.setAttribute("viewBox", "-300 -440 600 470");
+  svg.setAttribute("preserveAspectRatio", "xMidYMax meet");
+  container.appendChild(svg);
+  const t = new HawlTree(svg, seed, { wind, roots: false, glow: false });
+  t.g = t.target = g; t.dirty = true; trees.add(t);
+}
+mockTree($("mockTree"), "عن روح أبي", 212 / HAWL, .6);
+mockTree($("mockMini"), "عن روح أبي", 212 / HAWL, 0);
+
+setDay(120);
+</script>
+</body>
+</html>
