@@ -57,7 +57,8 @@ informed by the preset source files:
 - Property is classified per account. A personal home and rental-property
   principal are excluded; rent already held in cash is counted in that cash
   account. Property held for sale and land banking are included at the recorded
-  value.
+  value. For another purpose the user chooses to include its recorded value or
+  ignore it, with a scholar-review note in the UI.
 - Every Vehicle account asks whether it is for personal use or trade/resale.
   Personal vehicles are excluded; trade/resale vehicles are included at their
   recorded value.
