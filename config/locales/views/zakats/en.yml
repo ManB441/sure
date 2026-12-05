@@ -92,6 +92,8 @@ en:
             rental: Rental property (exclude the property value; rent held as cash is counted separately)
             trade: Held for sale / resale (include market value)
             land_banking: Land held for appreciation (include market value)
+            other_include: Another purpose (include the recorded value)
+            other_ignore: Another purpose (ignore this property)
         vehicle:
           prompt: Is this vehicle for personal use or held for trade/resale?
           label: Select the vehicle's purpose
@@ -123,6 +125,8 @@ en:
         rental_principal_exempt: Rental property principal is excluded; rent held in cash is counted separately.
         property_for_sale: Property held for sale is included at its recorded market value.
         land_banking: Land held for appreciation is included at its recorded market value.
+        property_other_included: This property is included at its recorded value per your choice; check this treatment with a qualified scholar.
+        property_other_ignored: This property is excluded per your choice.
         personal_vehicle_exempt: A personal-use vehicle is excluded.
         vehicle_for_trade: A vehicle held for trade/resale is included at its recorded market value.
         other_asset_included: This asset is included at its recorded value per your choice.
