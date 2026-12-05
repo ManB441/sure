@@ -34,7 +34,7 @@ en:
             description: Gold or silver thresholds use ZakatFlow's latest published spot-price record.
           hawl:
             title: Hawl
-            description: You confirm whether the eligible wealth completed a lunar year at or above Nisab.
+            description: Sure checks stored daily balances for an estimated 354-day lunar year.
         sources: Rules are based on ZakatFlow's Shafi'i preset. Its methodology documentation says the presets are awaiting audit; this is an estimate, not a religious ruling.
       scope:
         heading: Whose accounts should we review?
@@ -48,7 +48,10 @@ en:
         heading: Review your Sure accounts
         for_profile: "Scope: %{profile}"
         mapping_note: Ready items use the Shafi'i preset directly. Answer the questions for assets whose use or accessibility changes whether they count. Sure liabilities remain visible but are not deducted by this preset.
-        no_accounts: No visible, reportable accounts were found for this scope.
+        no_accounts: No visible, reportable accounts were found for this profile.
+        no_accounts_choices: Asset clarification choices appear only for accounts in the selected scope. Choose family scope to review other accounts you can access.
+        change_scope_for_accounts: Choose another profile or family scope
+        select_scope_first: Choose a scope that contains accounts before calculating.
         amount_unavailable: Could not convert this balance to the family currency.
         resolve_first: Complete the asset questions and ensure a live Nisab price is available before continuing.
       account_types:
@@ -135,15 +138,22 @@ en:
         currency_unavailable: This account could not be converted to the family currency and is not included.
       result:
         heading: Zakat calculation
-        description: Choose a live Nisab basis and confirm the lunar-year condition. Thresholds and balances are shown in the family's primary currency.
+        description: Choose a Nisab basis. Sure checks the recorded balances for an estimated lunar year and shows the calculation in the family's primary currency.
         nisab_label: Nisab basis
         gold_nisab: Gold · 85 g
         silver_nisab: Silver · 595 g
         unavailable: Unavailable
-        hawl_label: Has your eligible wealth remained at or above Nisab for a full lunar year?
-        hawl_yes: Yes, a lunar year has passed
-        hawl_no: No, or I am not sure
-        hawl_note: Sure does not yet verify a full lunar year from historical daily balances. Confirm this from your own records.
+        account_history: "Hawl period starting balance recorded on %{date}: %{days} of %{required} days checked."
+        account_history_missing: Sure has no 354-day balance record for this account, so automatic Hawl cannot be established.
+        hawl_status:
+          met: "Hawl estimate met: recorded eligible wealth stayed at or above the selected Nisab for %{required} days."
+          not_met: "Hawl estimate not met: eligible wealth has been at or above Nisab since %{date} for %{days} of %{required} days."
+          not_met_without_date: Eligible wealth did not remain at or above the selected Nisab for a complete 354-day period in the recorded history.
+          insufficient_history: Sure does not have enough matching daily balance history for every included asset to establish the lunar year. No due amount is estimated.
+          below_nisab: Current eligible wealth is below the selected Nisab, so no Zakat is estimated.
+          no_assets: No zakatable asset amounts are included in this scope.
+          unresolved: Resolve the asset questions before Sure can check the lunar year.
+        hawl_method_note: Automatic estimate using a 354-day approximation. Sure compares stored daily account balances with the selected Nisab value as of today; this is not an exact Hijri-date or historical-price calculation.
         live_price_note: "ZakatFlow spot prices dated %{date} (%{currency}); the threshold is converted to your family currency."
         fallback_price_note: "Live Nisab prices were unavailable. This estimate is using ZakatFlow's approximate defaults: gold $4,900/oz and silver $73/oz. These are not current market quotes; verify them before relying on the estimate."
         breakdown_heading: Calculation breakdown
@@ -151,6 +161,5 @@ en:
         nisab: Selected live Nisab
         due_label: Estimated Zakat due at 2.5%
         below_nisab: Your zakatable wealth is below the selected Nisab.
-        hawl_not_met: The lunar-year condition has not been confirmed, so this estimate does not show Zakat due.
         disclaimer: Uses ZakatFlow's Shafi'i implementation and its public Nisab price feed. Its methodology presets are awaiting audit. Confirm unusual assets and religious questions with a qualified scholar; this is not financial advice.
 
