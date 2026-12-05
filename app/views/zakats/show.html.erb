@@ -73,8 +73,24 @@
                 <%= form_with url: zakat_path, method: :get, class: "mt-3 space-y-3" do %><%= hidden_field_tag :step, "report" %><% @scope_params.each { |key, value| concat hidden_field_tag(key, value) } %>
                   <% @answers.each { |key, value| concat hidden_field_tag("answers[#{key}]", value) if key != account.id.to_s && key != "#{account.id}_included_amount" } %>
                   <%= label_tag "answers_#{account.id}", t(".questions.#{question}.label"), class: "block text-sm font-medium text-primary" %>
-                  <%= select_tag "answers[#{account.id}]", options_for_select(t(".questions.#{question}.options").map { |key, label| [label, key] }, @answers[account.id.to_s]), include_blank: true, required: true, class: "w-full rounded-lg border border-primary bg-container px-3 py-2 text-primary" %>
-                  <% if %i[gold retirement trust debt].include?(question) %><%= label_tag "answers_#{account.id}_included_amount", question == :debt ? t(".questions.debt_amount") : t(".questions.included_amount"), class: "block text-sm font-medium text-primary" %><%= number_field_tag "answers[#{account.id}_included_amount]", @answers["#{account.id}_included_amount"], min: 0, max: question == :debt ? row[:amount].abs : row[:amount], step: "0.01", class: "w-full rounded-lg border border-primary bg-container px-3 py-2 text-primary" %><% end %>
+                  <fieldset class="mt-2">
+                    <legend class="sr-only"><%= t(".questions.#{question}.label") %></legend>
+                    <div class="grid gap-2 sm:grid-cols-2">
+                      <% t(".questions.#{question}.options").each do |key, label| %>
+                        <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-primary bg-container px-4 py-3 transition hover:bg-surface-inset has-[:checked]:border-success has-[:checked]:bg-success/10">
+                          <%= radio_button_tag "answers[#{account.id}]", key, @answers[account.id.to_s] == key, required: true, class: "mt-1 accent-success" %>
+                          <span class="text-sm leading-relaxed text-primary"><%= label %></span>
+                        </label>
+                      <% end %>
+                    </div>
+                  </fieldset>
+                  <% if %i[gold retirement trust debt].include?(question) %>
+                    <div class="mt-4">
+                      <%= label_tag "answers_#{account.id}_included_amount", question == :debt ? t(".questions.debt_amount") : t(".questions.included_amount"), class: "block text-sm font-medium text-primary" %>
+                      <p class="mt-1 text-xs text-secondary"><%= t(question == :debt ? ".questions.debt_amount_help" : ".questions.included_amount_help") %></p>
+                      <%= number_field_tag "answers[#{account.id}_included_amount]", @answers["#{account.id}_included_amount"], min: 0, max: question == :debt ? row[:amount].abs : row[:amount], step: "0.01", class: "mt-2 w-full rounded-lg border border-primary bg-container px-3 py-2 text-primary" %>
+                    </div>
+                  <% end %>
                   <%= render DS::Button.new(text: t(".save_answer"), type: :submit, size: :sm) %>
                 <% end %>
               </details>
