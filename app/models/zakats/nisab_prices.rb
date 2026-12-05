@@ -8,8 +8,10 @@ module Zakats
   class NisabPrices
     PROJECT_ID = "pcwdpsoheoiiavkeyeyx"
     PUBLISHABLE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBjd2Rwc29oZW9paWF2a2V5ZXl4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjY4NTc4NTksImV4cCI6MjA4MjQzMzg1OX0.rynCiAyR1LCfUzp2ytXPSAmpVm5AsSi0ta_1Y03uru4"
+    FALLBACK_GOLD_PRICE_PER_OUNCE = BigDecimal("4900")
+    FALLBACK_SILVER_PRICE_PER_OUNCE = BigDecimal("73")
     OUNCE_IN_GRAMS = BigDecimal("31.1034768")
-    Result = Data.define(:date, :currency, :gold_price_per_ounce, :silver_price_per_ounce, :error)
+    Result = Data.define(:date, :currency, :gold_price_per_ounce, :silver_price_per_ounce, :source)
 
     def initialize(date: Date.current)
       @date = date
@@ -17,14 +19,14 @@ module Zakats
 
     def call
       row = Rails.cache.fetch(["zakatflow-nisab", @date], expires_in: 1.hour) { fetch_row }
-      return Result.new(date: nil, currency: nil, gold_price_per_ounce: nil, silver_price_per_ounce: nil, error: :unavailable) unless row
+      return fallback_prices unless row
 
       Result.new(date: Date.iso8601(row.fetch("date")), currency: row.fetch("currency"),
                  gold_price_per_ounce: BigDecimal(row.fetch("gold_price").to_s),
-                 silver_price_per_ounce: BigDecimal(row.fetch("silver_price").to_s), error: nil)
+                 silver_price_per_ounce: BigDecimal(row.fetch("silver_price").to_s), source: :live)
     rescue StandardError => error
       Rails.logger.warn("ZakatFlow Nisab prices unavailable: #{error.class}")
-      Result.new(date: nil, currency: nil, gold_price_per_ounce: nil, silver_price_per_ounce: nil, error: :unavailable)
+      fallback_prices
     end
 
     private
@@ -40,6 +42,11 @@ module Zakats
         return unless response.is_a?(Net::HTTPSuccess)
 
         Array(JSON.parse(response.body)).first
+      end
+
+      def fallback_prices
+        Result.new(date: @date, currency: "USD", gold_price_per_ounce: FALLBACK_GOLD_PRICE_PER_OUNCE,
+                   silver_price_per_ounce: FALLBACK_SILVER_PRICE_PER_OUNCE, source: :fallback)
       end
   end
 end
